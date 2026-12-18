@@ -1,0 +1,377 @@
+/* =========================================
+   TEAMDESK THEME SYSTEM
+========================================= */
+
+main[data-mode] {
+  color-scheme: light;
+
+  --surface: #ffffff;
+  --edge: #dce3ed;
+  --muted: #526176;
+  --accent: #334ee6;
+  --track: #e5e9f2;
+
+  background: #f5f7fb;
+  color: #101828;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* DARK MODE */
+
+main[data-mode="dark"] {
+  color-scheme: dark;
+
+  --surface: #152235;
+  --edge: #304158;
+  --muted: #afc0d5;
+  --accent: #9aafff;
+  --track: #32435c;
+
+  background: #0b1220;
+  color: #f1f5f9;
+}
+
+/* Cards and forms */
+
+[data-mode="dark"] :is(
+  .td-box,
+  .td-btn,
+  .td-field,
+  .bg-white,
+  dialog,
+  table,
+  select,
+  textarea,
+  input:not([type="checkbox"], [type="radio"])
+) {
+  background-color: var(--surface);
+  color: #f1f5f9;
+  border-color: var(--edge);
+}
+
+/* Headings */
+
+[data-mode="dark"] :is(
+  .td-page,
+  .td-head,
+  .td-title,
+  .text-black,
+  .text-slate-950,
+  .text-slate-900,
+  .text-slate-800,
+  .text-slate-700,
+  .text-gray-900,
+  .text-gray-800,
+  .text-gray-700
+) {
+  color: #f1f5f9;
+}
+
+/* Secondary text */
+
+[data-mode="dark"] :is(
+  .text-slate-400,
+  .text-slate-500,
+  .text-slate-600,
+  .text-gray-500,
+  .text-gray-600
+),
+[data-mode="dark"] input::placeholder {
+  color: var(--muted);
+}
+
+/* Borders */
+
+[data-mode="dark"] :is(
+  .border-slate-100,
+  .border-slate-200,
+  .border-slate-300,
+  .border-gray-200,
+  td,
+  th,
+  tr
+) {
+  border-color: var(--edge);
+}
+
+/* Secondary surfaces */
+
+[data-mode="dark"] :is(
+  .bg-slate-50,
+  .bg-slate-100,
+  .bg-gray-50,
+  .bg-gray-100,
+  thead
+) {
+  background-color: #1d2c41;
+}
+
+/* Blue */
+
+[data-mode="dark"] :is(
+  .bg-blue-50,
+  .bg-blue-100,
+  .bg-indigo-50,
+  .bg-indigo-100
+) {
+  background-color: #203964;
+}
+
+[data-mode="dark"] :is(
+  .text-blue-600,
+  .text-blue-700,
+  .text-blue-800,
+  .text-blue-900,
+  .text-indigo-600,
+  .text-indigo-700
+) {
+  color: #a8c8ff;
+}
+
+/* Green */
+
+[data-mode="dark"] :is(
+  .bg-emerald-50,
+  .bg-green-50,
+  .bg-emerald-100,
+  .bg-green-100
+) {
+  background-color: #113c36;
+}
+
+[data-mode="dark"] :is(
+  .text-emerald-600,
+  .text-emerald-700,
+  .text-emerald-800,
+  .text-green-700
+) {
+  color: #69e0bb;
+}
+
+/* Orange */
+
+[data-mode="dark"] :is(
+  .bg-orange-50,
+  .bg-orange-100,
+  .bg-amber-50,
+  .bg-yellow-50
+) {
+  background-color: #49351e;
+}
+
+[data-mode="dark"] :is(
+  .text-orange-600,
+  .text-orange-700,
+  .text-orange-800,
+  .text-amber-700,
+  .text-amber-900
+) {
+  color: #ffcd87;
+}
+
+/* Red */
+
+[data-mode="dark"] :is(
+  .bg-red-50,
+  .bg-red-100,
+  .bg-rose-50
+) {
+  background-color: #492235;
+}
+
+[data-mode="dark"] :is(
+  .text-red-500,
+  .text-red-600,
+  .text-red-700,
+  .text-red-800,
+  .text-rose-600
+) {
+  color: #ff9ea9;
+}
+
+/* Purple */
+
+[data-mode="dark"] :is(
+  .bg-purple-50,
+  .bg-violet-50
+) {
+  background-color: #332751;
+}
+
+[data-mode="dark"] :is(
+  .text-purple-600,
+  .text-violet-600
+) {
+  color: #cfbaff;
+}
+
+/* Primary buttons */
+
+[data-mode="dark"] :is(
+  .td-btn.primary,
+  .bg-blue-600,
+  .bg-blue-700
+) {
+  background-color: #304ed3;
+  color: white;
+  border-color: #5670e4;
+}
+
+/* Hover */
+
+[data-mode="dark"] :is(
+  .hover\:bg-slate-50,
+  .hover\:bg-slate-100,
+  .hover\:bg-blue-50
+):hover {
+  background-color: #263b57;
+}
+
+/* Charts */
+
+[data-mode="dark"] .recharts-text {
+  fill: var(--muted);
+}
+
+[data-mode="dark"] .recharts-cartesian-grid line {
+  stroke: var(--edge);
+}
+
+[data-mode="dark"] .recharts-default-tooltip {
+  background: var(--surface) !important;
+  color: white;
+  border-color: var(--edge) !important;
+}
+
+[data-mode="dark"] .recharts-tooltip-item {
+  color: white !important;
+}
+
+[data-mode="dark"] .recharts-tooltip-cursor {
+  fill: #ffffff12;
+}
+
+/* =========================================
+   EMPLOYEE DASHBOARD
+========================================= */
+
+[data-mode] .emp-link {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+[data-mode] .emp-link:hover {
+  text-decoration: underline;
+}
+
+[data-mode] .emp-note {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Progress bars */
+
+[data-mode] .meter {
+  height: 9px;
+  border-radius: 12px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+[data-mode] .meter span {
+  display: block;
+  height: 100%;
+  border-radius: 12px;
+  transition: width 0.5s ease;
+}
+
+/* Attendance graph */
+
+[data-mode] .hours {
+  display: flex;
+  gap: 8px;
+  height: 160px;
+  align-items: end;
+
+  border-bottom: 1px solid var(--edge);
+
+  background: repeating-linear-gradient(
+    to top,
+    var(--edge) 0 1px,
+    transparent 1px 25%
+  );
+}
+
+[data-mode] .hours div {
+  flex: 1;
+  min-width: 0;
+  max-width: 48px;
+
+  text-align: center;
+  position: relative;
+
+  background: #91a6fa;
+  border-radius: 5px 5px 0 0;
+
+  transition:
+    height 0.4s ease,
+    opacity 0.2s ease;
+}
+
+[data-mode] .hours div:hover {
+  opacity: 0.75;
+}
+
+[data-mode] .hours div:last-child {
+  background: var(--accent);
+}
+
+[data-mode] .hours small {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+}
+
+/* Theme button */
+
+.theme-toggle {
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--track);
+}
+
+.theme-toggle:active {
+  transform: scale(0.92);
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  [data-mode] .hours {
+    height: 130px;
+    gap: 5px;
+  }
+
+  [data-mode] .emp-note {
+    font-size: 13px;
+  }
+
+  [data-mode] .td-title {
+    font-size: 24px;
+  }
+
+  [data-mode] input[type="month"] {
+    max-width: 100%;
+    min-width: 0;
+  }
+}

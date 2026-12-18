@@ -1,0 +1,65 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="64"
+  height="64"
+  viewBox="0 0 64 64"
+  fill="none"
+>
+
+  <defs>
+
+    <linearGradient
+      id="brand"
+      x1="0"
+      y1="0"
+      x2="64"
+      y2="64"
+      gradientUnits="userSpaceOnUse"
+    >
+
+      <stop
+        offset="0%"
+        stop-color="#2563EB"
+      />
+
+      <stop
+        offset="100%"
+        stop-color="#4338CA"
+      />
+
+    </linearGradient>
+
+  </defs>
+
+  <rect
+    width="64"
+    height="64"
+    rx="16"
+    fill="url(#brand)"
+  />
+
+  <path
+    d="M32 13L52 23L32 33L12 23L32 13Z"
+    stroke="white"
+    stroke-width="3.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <path
+    d="M12 32L32 42L52 32"
+    stroke="white"
+    stroke-width="3.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <path
+    d="M12 41L32 51L52 41"
+    stroke="white"
+    stroke-width="3.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+</svg>

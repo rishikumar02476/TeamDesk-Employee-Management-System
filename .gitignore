@@ -1,0 +1,102 @@
+﻿
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Production build
+dist/
+build/
+
+# Logs
+*.log
+
+# Local backups
+backup-497-*/
+TeamDeskFix.txt
+FinalFix.txt
+DepartmentCode.txt
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local testing
+coverage/
+
+
+# ========================================
+# TEAMDESK - PROJECT SECURITY
+# ========================================
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Production builds
+dist/
+build/
+.vite/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+
+# Testing
+coverage/
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+
+# Local backups
+backup-497-*/
+step497.cjs
+
+# Development dumps
+TeamDeskFix.txt
+FinalFix.txt
+DepartmentCode.txt
+
+# Private uploads and exports
+uploads/
+exports/
+payslips/
+
+# Credentials
+*.pem
+*.key
+*.p12
+credentials.json
+service-account.json
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+
+# TeamDesk Temporary Files
+*.backup-*
+AttendanceLeaveCode.txt
+AuthenticationCode.txt
+Step48Code.txt
+TeamDeskFix.txt
+FinalFix.txt
+DepartmentCode.txt
+kFix.txt
+
