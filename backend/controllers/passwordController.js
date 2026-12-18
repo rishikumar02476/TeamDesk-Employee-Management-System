@@ -4,7 +4,7 @@ const bcrypt = require("bcryptjs");
 
 const mongoose = require("mongoose");
 
-const nodemailer = require("nodemailer");
+const mail = require("../utils/teamdeskMail");
 
 const User = require("../models/User");
 
@@ -154,29 +154,7 @@ async function sendCode(email) {
 
   try {
 
-    const transporter =
-      nodemailer.createTransport({
-
-        service: "gmail",
-
-        auth: {
-
-          user: process.env.MAIL_USER,
-
-          pass: process.env.MAIL_PASS.replace(
-            /\s/g,
-            ""
-          ),
-
-        },
-
-        connectionTimeout: 10000,
-
-        greetingTimeout: 10000,
-
-        socketTimeout: 15000,
-
-      });
+    const transporter = mail;
 
     // Send OTP email
 
@@ -396,7 +374,7 @@ function forgot(req, res) {
 
     !process.env.MAIL_USER ||
 
-    !process.env.MAIL_PASS ||
+    !mail.configured() ||
 
     !(process.env.OTP_SECRET?.length >= 32)
 

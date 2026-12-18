@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 
 const bcrypt = require("bcryptjs");
 
-const nodemailer = require("nodemailer");
+const mail = require("../utils/teamdeskMail");
 
 const Employee = require("../models/Employee");
 
@@ -122,7 +122,7 @@ async function invite(req, res, next) {
 
       MAIL_USER,
 
-      MAIL_PASS,
+      
 
       CLIENT_URL,
 
@@ -134,7 +134,7 @@ async function invite(req, res, next) {
 
       !MAIL_USER ||
 
-      !MAIL_PASS ||
+      !mail.configured() ||
 
       !CLIENT_URL
 
@@ -279,26 +279,7 @@ async function invite(req, res, next) {
 
     try {
 
-      const transporter =
-        nodemailer.createTransport({
-
-          service: "gmail",
-
-          auth: {
-
-            user: MAIL_USER,
-
-            pass: MAIL_PASS.replace(/\s/g, ""),
-
-          },
-
-          connectionTimeout: 10000,
-
-          greetingTimeout: 10000,
-
-          socketTimeout: 15000,
-
-        });
+      const transporter = mail;
 
       const activationUrl =
         `${CLIENT_URL}/activate`;
@@ -352,7 +333,7 @@ async function invite(req, res, next) {
 
         502,
 
-        "Email delivery failed. Check Gmail App Password and SMTP access."
+        "Email delivery failed. Check the email service configuration."
 
       );
 

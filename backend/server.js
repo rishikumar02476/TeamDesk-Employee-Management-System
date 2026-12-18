@@ -11,6 +11,21 @@ const mongoose = require("mongoose");
 // ========================================
 
 dotenv.config();
+const path = require("node:path");
+const fs = require("node:fs");
+const production = process.env.NODE_ENV === "production";
+const dist = path.resolve(__dirname, "../frontend/dist");
+if (production) {
+  const origin = new URL(process.env.CLIENT_URL || process.env.RENDER_EXTERNAL_URL);
+  if (origin.protocol !== "https:") throw Error("HTTPS frontend URL required");
+  process.env.CLIENT_URL = origin.origin;
+  for (const key of ["JWT_SECRET","OTP_SECRET"]) {
+    if ((process.env[key] || "").length < 32) throw Error("Missing or short "+key);
+  }
+  if (process.env.JWT_SECRET === process.env.OTP_SECRET) throw Error("Use distinct secrets");
+  if (!fs.existsSync(path.join(dist, "index.html"))) throw Error("Build frontend first");
+  if (!require("./utils/teamdeskMail").configured()) throw Error("Set MAIL_USER and BREVO_API_KEY");
+}
 
 // ========================================
 // DATABASE CONNECTION
@@ -81,6 +96,7 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.disable("x-powered-by");
+if (production && process.env.RENDER === "true") app.set("trust proxy", 1);
 
 // ========================================
 // MIDDLEWARE
@@ -116,7 +132,7 @@ app.use(
 // HOME API
 // ========================================
 
-app.get("/", (req, res) => {
+if (!production) app.get("/", (req, res) => {
 
   return res.status(200).json({
 
@@ -235,8 +251,18 @@ app.use(
 // ROUTE NOT FOUND
 // ========================================
 
+if (production) {
+  app.use("/api", (req, res) => res.status(404).json({
+    success: false, message: "API route not found"
+  }));
+  app.use(express.static(dist, {index:false, redirect:false}));
+  app.get(/.*/, (req, res, next) => {
+    if (!req.accepts("html") || req.path.startsWith("/assets/")) return next();
+    res.set("Cache-Control", "no-cache");
+    return res.sendFile(path.join(dist, "index.html"));
+  });
+}
 app.use((req, res) => {
-
   return res.status(404).json({
 
     success: false,
@@ -341,7 +367,7 @@ const startServer = async () => {
 
     // Start Express server
 
-    app.listen(PORT, () => {
+    app.listen(PORT, "0.0.0.0", () => {
 
       console.log("================================");
 
