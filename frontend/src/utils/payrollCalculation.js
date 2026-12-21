@@ -1,5 +1,3 @@
-// Format Indian Currency
-
 export function formatCurrency(amount) {
 
   return new Intl.NumberFormat("en-IN", {
@@ -14,47 +12,31 @@ export function formatCurrency(amount) {
 
 }
 
-// Salary Calculation
-
 export function calculateSalary(salary) {
 
   const grossSalary = Number(salary);
-
-  // Basic Salary
 
   const basicSalary = Math.round(
     grossSalary * 0.5
   );
 
-  // House Rent Allowance
-
   const hra = Math.round(
     basicSalary * 0.4
   );
 
-  // Other Allowances
-
   const otherAllowances =
     grossSalary - basicSalary - hra;
-
-  // PF Deduction
 
   const pf = Math.round(
     basicSalary * 0.12
   );
-
-  // Demo Other Deductions
 
   const otherDeductions = Math.min(
     200,
     Math.max(0, grossSalary - pf)
   );
 
-  // Total Deduction
-
   const totalDeductions = pf + otherDeductions;
-
-  // Net Salary
 
   const netSalary = grossSalary - totalDeductions;
 
@@ -80,8 +62,6 @@ export function calculateSalary(salary) {
 
 }
 
-// Current Month
-
 export function getCurrentMonth() {
 
   const date = new Date();
@@ -96,8 +76,6 @@ export function getCurrentMonth() {
 
 }
 
-// Format Month
-
 export function formatMonth(month) {
 
   return new Date(
@@ -111,8 +89,6 @@ export function formatMonth(month) {
   });
 
 }
-
-// Format Payment Date
 
 export function formatPaymentDate(date) {
 

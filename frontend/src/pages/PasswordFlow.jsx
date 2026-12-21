@@ -34,10 +34,6 @@ import { useAuth } from "../context/AuthContext";
 
 import api from "../config/api";
 
-// ========================================
-// PASSWORD AND ACTIVATION PAGE
-// ========================================
-
 function PasswordFlow({
 
   activation = false,
@@ -68,10 +64,6 @@ function PasswordFlow({
   const cleanEmail =
     email.trim().toLowerCase();
 
-  // ======================================
-  // RESEND OTP COUNTDOWN
-  // ======================================
-
   useEffect(() => {
 
     if (wait <= 0) return;
@@ -85,10 +77,6 @@ function PasswordFlow({
     return () => clearTimeout(timer);
 
   }, [wait]);
-
-  // ======================================
-  // SEND PASSWORD RESET OTP
-  // ======================================
 
   async function sendOTP() {
 
@@ -140,17 +128,11 @@ function PasswordFlow({
 
   }
 
-  // ======================================
-  // SUBMIT FORM
-  // ======================================
-
   async function handleSubmit(event) {
 
     event.preventDefault();
 
     if (busy) return;
-
-    // First screen
 
     if (step === "email") {
 
@@ -172,8 +154,6 @@ function PasswordFlow({
 
     );
 
-    // Check password match
-
     if (password !== confirm) {
 
       setError(true);
@@ -183,8 +163,6 @@ function PasswordFlow({
       return;
 
     }
-
-    // Password length validation
 
     if (
 
@@ -214,8 +192,6 @@ function PasswordFlow({
     setError(false);
 
     try {
-
-      // Select correct API
 
       const endpoint = activation
 
@@ -261,10 +237,6 @@ function PasswordFlow({
 
   }
 
-  // ======================================
-  // INPUT DESIGN
-  // ======================================
-
   const fieldStyle = `
     block w-full
     mt-2 px-4 py-3.5
@@ -289,27 +261,17 @@ function PasswordFlow({
     cursor-pointer
   `;
 
-  // ======================================
-  // BACK NAVIGATION
-  // ======================================
-
   const backLink = user
 
     ? "/"
 
     : "/login";
 
-  // ======================================
-  // PAGE DESIGN
-  // ======================================
-
   return (
 
     <main className="min-h-dvh bg-[#f5f7fb] grid place-items-center p-4 sm:p-6">
 
       <section className="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/60 overflow-hidden">
-
-        {/* Top Branding */}
 
         <div className="bg-linear-to-r from-slate-900 to-blue-700 p-6 sm:p-7 text-white">
 
@@ -341,11 +303,7 @@ function PasswordFlow({
 
         </div>
 
-        {/* Main Content */}
-
         <div className="p-5 sm:p-8 space-y-5">
-
-          {/* Page Icon */}
 
           <div className="flex justify-center">
 
@@ -380,8 +338,6 @@ function PasswordFlow({
             </div>
 
           </div>
-
-          {/* Heading */}
 
           <div className="text-center">
 
@@ -427,8 +383,6 @@ function PasswordFlow({
 
           </div>
 
-          {/* Existing Admin Session */}
-
           {activation && user && (
 
             <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
@@ -455,8 +409,6 @@ function PasswordFlow({
             </div>
 
           )}
-
-          {/* Success Screen */}
 
           {step === "done" ? (
 
@@ -501,8 +453,6 @@ function PasswordFlow({
 
             >
 
-              {/* Email */}
-
               <label className="block text-sm font-semibold text-slate-700">
 
                 Work Email
@@ -539,13 +489,9 @@ function PasswordFlow({
 
               </label>
 
-              {/* Verification and Password Fields */}
-
               {step === "verify" && (
 
                 <>
-
-                  {/* OTP */}
 
                   <label className="block text-sm font-semibold text-slate-700">
 
@@ -582,8 +528,6 @@ function PasswordFlow({
 
                   </p>
 
-                  {/* New Password */}
-
                   <label className="block text-sm font-semibold text-slate-700">
 
                     New Password
@@ -615,8 +559,6 @@ function PasswordFlow({
 
                   </p>
 
-                  {/* Confirm Password */}
-
                   <label className="block text-sm font-semibold text-slate-700">
 
                     Confirm Password
@@ -640,8 +582,6 @@ function PasswordFlow({
                     />
 
                   </label>
-
-                  {/* Password Visibility */}
 
                   <button
 
@@ -677,8 +617,6 @@ function PasswordFlow({
 
               )}
 
-              {/* Feedback */}
-
               {message && (
 
                 <div
@@ -700,8 +638,6 @@ function PasswordFlow({
                 </div>
 
               )}
-
-              {/* Submit Button */}
 
               <button
 
@@ -750,8 +686,6 @@ function PasswordFlow({
                         : "Send OTP"}
 
               </button>
-
-              {/* Resend OTP */}
 
               {!activation && step === "verify" && (
 
@@ -807,8 +741,6 @@ function PasswordFlow({
 
               )}
 
-              {/* Activation Information */}
-
               {activation && (
 
                 <p className="text-center text-sm text-slate-500">
@@ -824,8 +756,6 @@ function PasswordFlow({
             </form>
 
           )}
-
-          {/* Back Button */}
 
           {step !== "done" && (
 

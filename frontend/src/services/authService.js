@@ -4,10 +4,6 @@ import api, {
 
 } from "../config/api";
 
-// ========================================
-// REGISTER USER
-// ========================================
-
 export async function registerUser(userData) {
 
   const response = await api.post(
@@ -21,10 +17,6 @@ export async function registerUser(userData) {
   return response.data;
 
 }
-
-// ========================================
-// LOGIN USER
-// ========================================
 
 export async function loginUser(credentials) {
 
@@ -40,10 +32,6 @@ export async function loginUser(credentials) {
 
 }
 
-// ========================================
-// CURRENT USER PROFILE
-// ========================================
-
 export async function getCurrentUser() {
 
   const response = await api.get(
@@ -56,10 +44,6 @@ export async function getCurrentUser() {
 
 }
 
-// ========================================
-// LOGOUT USER
-// ========================================
-
 export async function logoutUser() {
 
   const response = await authPost(
@@ -71,10 +55,6 @@ export async function logoutUser() {
   return response.data;
 
 }
-
-// ========================================
-// SERVER HEALTH
-// ========================================
 
 export async function checkServerHealth() {
 

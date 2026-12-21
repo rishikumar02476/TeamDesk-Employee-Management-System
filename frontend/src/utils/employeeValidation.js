@@ -14,8 +14,6 @@ function employeeValidation(
 
   const designation = formData.designation.trim();
 
-  // Full Name Validation
-
   if (!name) {
 
     errors.name = "Full name is required.";
@@ -33,8 +31,6 @@ function employeeValidation(
     errors.name = "Name must contain letters.";
 
   }
-
-  // Email Validation
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -65,8 +61,6 @@ function employeeValidation(
     }
 
   }
-
-  // Phone Number Validation
 
   const phoneRegex = /^[6-9]\d{9}$/;
 
@@ -103,15 +97,11 @@ function employeeValidation(
 
   }
 
-  // Department Validation
-
   if (!formData.department) {
 
     errors.department = "Please select a department.";
 
   }
-
-  // Designation Validation
 
   if (!designation) {
 
@@ -122,8 +112,6 @@ function employeeValidation(
     errors.designation = "Enter a valid designation.";
 
   }
-
-  // Salary Validation
 
   const salary = Number(formData.salary);
 
@@ -141,8 +129,6 @@ function employeeValidation(
 
   }
 
-  // Joining Date Validation
-
   if (!formData.joiningDate) {
 
     errors.joiningDate = "Joining date is required.";
@@ -156,8 +142,6 @@ function employeeValidation(
     errors.joiningDate = "Please enter a valid date.";
 
   }
-
-  // Status Validation
 
   if (!["Active", "Inactive", "On Leave"].includes(formData.status)) {
 

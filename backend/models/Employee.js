@@ -3,19 +3,11 @@ const mongoose = require("mongoose");
 
 const employeeSchema = new mongoose.Schema(
   {
-    // ====================================
-    // USER ACCOUNT REFERENCE
-    // ====================================
-
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       default: null,
     },
-
-    // ====================================
-    // EMPLOYEE ID
-    // ====================================
 
     employeeId: {
       type: String,
@@ -28,10 +20,6 @@ const employeeSchema = new mongoose.Schema(
         "Employee ID must be like EMP001",
       ],
     },
-
-    // ====================================
-    // PERSONAL INFORMATION
-    // ====================================
 
     name: {
       type: String,
@@ -92,10 +80,6 @@ const employeeSchema = new mongoose.Schema(
         message: "Date of birth cannot be in the future",
       },
     },
-
-    // ====================================
-    // PROFESSIONAL INFORMATION
-    // ====================================
 
     department: {
       type: String,
@@ -169,10 +153,6 @@ const employeeSchema = new mongoose.Schema(
       default: "Active",
     },
 
-    // ====================================
-    // ADDRESS INFORMATION
-    // ====================================
-
     address: {
       street: {
         type: String,
@@ -214,19 +194,11 @@ const employeeSchema = new mongoose.Schema(
       },
     },
 
-    // ====================================
-    // PROFILE IMAGE
-    // ====================================
-
     profileImage: {
       type: String,
       default: "",
       trim: true,
     },
-
-    // ====================================
-    // EMERGENCY CONTACT
-    // ====================================
 
     emergencyContact: {
       name: {
@@ -255,29 +227,17 @@ const employeeSchema = new mongoose.Schema(
       },
     },
 
-    // ====================================
-    // CREATED BY
-    // ====================================
-
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: [true, "Creator information is required"],
     },
 
-    // ====================================
-    // UPDATED BY
-    // ====================================
-
     updatedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       default: null,
     },
-
-    // ====================================
-    // SOFT DELETE
-    // ====================================
 
     isDeleted: {
       type: Boolean,
@@ -301,26 +261,16 @@ const employeeSchema = new mongoose.Schema(
   }
 );
 
-// ========================================
-// DATABASE INDEXES
-// ========================================
-
-// Filter employees by department and status
-
 employeeSchema.index({
   isDeleted: 1,
   department: 1,
   status: 1,
 });
 
-// Sort employees by joining date
-
 employeeSchema.index({
   isDeleted: 1,
   joiningDate: -1,
 });
-
-// One employee profile per linked user
 
 employeeSchema.index(
   {
@@ -337,10 +287,6 @@ employeeSchema.index(
   }
 );
 
-// ========================================
-// REMOVE INTERNAL FIELDS FROM JSON
-// ========================================
-
 employeeSchema.set("toJSON", {
   transform: function (doc, ret) {
     delete ret.__v;
@@ -348,10 +294,6 @@ employeeSchema.set("toJSON", {
     return ret;
   },
 });
-
-// ========================================
-// CREATE EMPLOYEE MODEL
-// ========================================
 
 const Employee = mongoose.model(
   "Employee",

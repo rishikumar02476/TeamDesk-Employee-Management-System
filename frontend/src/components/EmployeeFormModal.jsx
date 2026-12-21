@@ -273,8 +273,6 @@ function EmployeeFormModal({
       className="m-auto w-[95%] max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
     >
 
-      {/* Header */}
-
       <div className="sticky top-0 bg-white z-10 flex items-center justify-between p-6 border-b border-slate-200">
 
         <div className="flex items-center gap-4">

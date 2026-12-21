@@ -1,7 +1,3 @@
-// ==========================================
-// PDF AND EXCEL DOWNLOAD UTILITY
-// ==========================================
-
 export async function saveExport(
   response,
   name,
@@ -9,15 +5,11 @@ export async function saveExport(
 ) {
   const file = response.data;
 
-  // Validate Download
-
   if (!(file instanceof Blob) || !file.size) {
     throw new Error(
       "Empty or invalid download."
     );
   }
-
-  // Supported File Formats
 
   const formats = {
     pdf: "%PDF-",
@@ -25,8 +17,6 @@ export async function saveExport(
   };
 
   const prefix = formats[type];
-
-  // Check File Signature
 
   if (
     !prefix ||
@@ -38,15 +28,11 @@ export async function saveExport(
     );
   }
 
-  // Create Temporary Download URL
-
   const url = URL.createObjectURL(file);
 
   const link = document.createElement("a");
 
   link.href = url;
-
-  // Clean File Name
 
   link.download =
     name.replace(/[^a-zA-Z0-9_-]/g, "_") +

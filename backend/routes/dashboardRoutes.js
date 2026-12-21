@@ -2,10 +2,6 @@ const express = require("express");
 
 const router = express.Router();
 
-// ========================================
-// IMPORT DASHBOARD CONTROLLERS
-// ========================================
-
 const {
 
   getDashboardOverview,
@@ -18,10 +14,6 @@ const {
 
 } = require("../controllers/dashboardController");
 
-// ========================================
-// IMPORT AUTHENTICATION MIDDLEWARE
-// ========================================
-
 const {
 
   protect,
@@ -30,22 +22,11 @@ const {
 
 } = require("../middleware/authMiddleware");
 
-// ========================================
-// PROTECT ALL DASHBOARD ROUTES
-// ========================================
-
 router.use(protect);
-
-// Only Admin and HR
 
 router.use(
   authorizeRoles("admin", "hr")
 );
-
-// ========================================
-// COMPLETE DASHBOARD
-// GET /api/dashboard
-// ========================================
 
 router.get(
   "/",
@@ -53,21 +34,11 @@ router.get(
   getDashboardOverview
 );
 
-// ========================================
-// DASHBOARD STATISTICS
-// GET /api/dashboard/stats
-// ========================================
-
 router.get(
   "/stats",
 
   getDashboardStats
 );
-
-// ========================================
-// DASHBOARD CHARTS
-// GET /api/dashboard/charts
-// ========================================
 
 router.get(
   "/charts",
@@ -75,19 +46,10 @@ router.get(
   getDashboardCharts
 );
 
-// ========================================
-// RECENT ACTIVITIES
-// GET /api/dashboard/activities
-// ========================================
-
 router.get(
   "/activities",
 
   getDashboardActivities
 );
-
-// ========================================
-// EXPORT ROUTER
-// ========================================
 
 module.exports = router;

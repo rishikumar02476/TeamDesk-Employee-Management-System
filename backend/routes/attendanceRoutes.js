@@ -2,10 +2,6 @@ const express = require("express");
 
 const router = express.Router();
 
-// ========================================
-// ATTENDANCE CONTROLLERS
-// ========================================
-
 const {
 
   checkIn,
@@ -15,10 +11,6 @@ const {
   getTodayAttendance,
 
 } = require("../controllers/attendanceController");
-
-// ========================================
-// ATTENDANCE REPORT CONTROLLERS
-// ========================================
 
 const {
 
@@ -38,10 +30,6 @@ const {
   "../controllers/attendanceReportController"
 );
 
-// ========================================
-// AUTHENTICATION MIDDLEWARE
-// ========================================
-
 const {
 
   protect,
@@ -50,50 +38,26 @@ const {
 
 } = require("../middleware/authMiddleware");
 
-// ========================================
-// PROTECT ALL ATTENDANCE ROUTES
-// ========================================
-
 router.use(protect);
 
 router.use(
   authorizeRoles("admin", "hr", "employee")
 );
 
-// ========================================
-// EMPLOYEE CHECK-IN
-// POST /api/attendance/check-in
-// ========================================
-
 router.post(
   "/check-in",
   checkIn
 );
-
-// ========================================
-// EMPLOYEE CHECK-OUT
-// POST /api/attendance/check-out
-// ========================================
 
 router.post(
   "/check-out",
   checkOut
 );
 
-// ========================================
-// TODAY'S ATTENDANCE
-// GET /api/attendance/today
-// ========================================
-
 router.get(
   "/today",
   getTodayAttendance
 );
-
-// ========================================
-// GET ALL ATTENDANCE
-// GET /api/attendance
-// ========================================
 
 router.get(
   "/",
@@ -103,11 +67,6 @@ router.get(
   getAllAttendance
 );
 
-// ========================================
-// ATTENDANCE STATISTICS
-// GET /api/attendance/stats
-// ========================================
-
 router.get(
   "/stats",
 
@@ -115,11 +74,6 @@ router.get(
 
   getAttendanceStats
 );
-
-// ========================================
-// LATE ARRIVALS
-// GET /api/attendance/late
-// ========================================
 
 router.get(
   "/late",
@@ -129,11 +83,6 @@ router.get(
   getLateArrivals
 );
 
-// ========================================
-// ABSENT EMPLOYEES
-// GET /api/attendance/absent
-// ========================================
-
 router.get(
   "/absent",
 
@@ -142,30 +91,16 @@ router.get(
   getAbsentEmployees
 );
 
-// ========================================
-// EMPLOYEE ATTENDANCE HISTORY
-// GET /api/attendance/history/:employeeId
-// ========================================
-
 router.get(
   "/history/:employeeId",
 
   getEmployeeAttendanceHistory
 );
 
-// ========================================
-// MONTHLY ATTENDANCE REPORT
-// GET /api/attendance/monthly/:employeeId
-// ========================================
-
 router.get(
   "/monthly/:employeeId",
 
   getMonthlyAttendance
 );
-
-// ========================================
-// EXPORT ROUTER
-// ========================================
 
 module.exports = router;

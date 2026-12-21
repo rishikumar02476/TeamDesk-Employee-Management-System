@@ -36,10 +36,6 @@ function AccountSetup({ admin = false }) {
 
   const [success, setSuccess] = useState(false);
 
-  // ======================================
-  // SUBMIT FORM
-  // ======================================
-
   async function handleSubmit(event) {
 
     event.preventDefault();
@@ -78,8 +74,6 @@ function AccountSetup({ admin = false }) {
 
       if (admin) {
 
-        // Send employee invitation
-
         const response = await api.post(
 
           "/auth/invite",
@@ -106,8 +100,6 @@ function AccountSetup({ admin = false }) {
         toast.success("Invitation sent");
 
       } else {
-
-        // Activate account
 
         await api.post(
 
@@ -159,10 +151,6 @@ function AccountSetup({ admin = false }) {
 
   }
 
-  // ======================================
-  // INPUT DESIGN
-  // ======================================
-
   const inputStyle = `
     block w-full mt-2
     rounded-xl border border-slate-300
@@ -197,8 +185,6 @@ function AccountSetup({ admin = false }) {
 
       >
 
-        {/* Branding */}
-
         <div className="flex items-center gap-3">
 
           <div className="w-12 h-12 rounded-2xl bg-blue-600 grid place-items-center text-white">
@@ -225,8 +211,6 @@ function AccountSetup({ admin = false }) {
 
         </div>
 
-        {/* Header */}
-
         <div>
 
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
@@ -250,8 +234,6 @@ function AccountSetup({ admin = false }) {
           </p>
 
         </div>
-
-        {/* Admin Invitation */}
 
         {admin ? (
 
@@ -307,8 +289,6 @@ function AccountSetup({ admin = false }) {
 
           <>
 
-            {/* Employee Email */}
-
             <label className="block font-medium text-slate-700">
 
               Work Email
@@ -330,8 +310,6 @@ function AccountSetup({ admin = false }) {
               />
 
             </label>
-
-            {/* OTP */}
 
             <label className="block font-medium text-slate-700">
 
@@ -367,8 +345,6 @@ function AccountSetup({ admin = false }) {
 
             </p>
 
-            {/* New Password */}
-
             <label className="block font-medium text-slate-700">
 
               Create Password
@@ -399,8 +375,6 @@ function AccountSetup({ admin = false }) {
 
             </p>
 
-            {/* Confirm Password */}
-
             <label className="block font-medium text-slate-700">
 
               Confirm Password
@@ -429,8 +403,6 @@ function AccountSetup({ admin = false }) {
 
         )}
 
-        {/* Error and Success Message */}
-
         {message && (
 
           <div
@@ -452,8 +424,6 @@ function AccountSetup({ admin = false }) {
           </div>
 
         )}
-
-        {/* Submit Button */}
 
         <button
 
@@ -493,8 +463,6 @@ function AccountSetup({ admin = false }) {
               : "Verify & Activate Account"}
 
         </button>
-
-        {/* Back to Login */}
 
         {!admin && (
 

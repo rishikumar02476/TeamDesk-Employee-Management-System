@@ -15,10 +15,6 @@ const {
   calculateSalary,
 } = require("../utils/payrollUtils");
 
-// ========================================
-// CUSTOM PAYROLL ERROR
-// ========================================
-
 const createPayrollError = (
   statusCode,
   message
@@ -32,10 +28,6 @@ const createPayrollError = (
 
   return error;
 };
-
-// ========================================
-// HANDLE PAYROLL ERRORS
-// ========================================
 
 const handlePayrollError = (
   error,
@@ -83,18 +75,10 @@ const handlePayrollError = (
   next(error);
 };
 
-// ========================================
-// VALIDATE MONGODB ID
-// ========================================
-
 const isValidId = (id) => {
 
   return /^[a-fA-F0-9]{24}$/.test(id);
 };
-
-// ========================================
-// ESCAPE SEARCH CHARACTERS
-// ========================================
 
 const escapeRegex = (value) => {
 
@@ -103,10 +87,6 @@ const escapeRegex = (value) => {
     "\\$&"
   );
 };
-
-// ========================================
-// PAGINATION HELPER
-// ========================================
 
 const getPagination = (query) => {
 
@@ -144,10 +124,6 @@ const getPagination = (query) => {
   };
 };
 
-// ========================================
-// PAYROLL FILTER HELPER
-// ========================================
-
 const buildPayrollFilter = (query) => {
 
   const {
@@ -181,8 +157,6 @@ const buildPayrollFilter = (query) => {
     isTrainingRecord: true,
   };
 
-  // Month filter
-
   if (month) {
 
     if (!isValidPayrollMonth(month)) {
@@ -196,8 +170,6 @@ const buildPayrollFilter = (query) => {
     filter.month = month;
   }
 
-  // Search validation
-
   if (
     search.length > 100 ||
     department.length > 100
@@ -208,8 +180,6 @@ const buildPayrollFilter = (query) => {
       "Search or department is too long"
     );
   }
-
-  // Search employees
 
   if (search.trim()) {
 
@@ -234,14 +204,10 @@ const buildPayrollFilter = (query) => {
     ];
   }
 
-  // Department filter
-
   if (department.trim()) {
 
     filter.department = department.trim();
   }
-
-  // Payment status filter
 
   if (paymentStatus) {
 
@@ -263,16 +229,10 @@ const buildPayrollFilter = (query) => {
   return filter;
 };
 
-// ========================================
-// BUILD EMPLOYEE SALARY BREAKDOWN
-// ========================================
-
 const buildSalaryBreakdown = async (
   employeeId,
   month
 ) => {
-
-  // Validate employee ID
 
   if (
     typeof employeeId !== "string" ||
@@ -285,8 +245,6 @@ const buildSalaryBreakdown = async (
     );
   }
 
-  // Validate payroll month
-
   if (!isValidPayrollMonth(month)) {
 
     throw createPayrollError(
@@ -294,8 +252,6 @@ const buildSalaryBreakdown = async (
       "Enter a current or past month in YYYY-MM format"
     );
   }
-
-  // Find employee including salary
 
   const employee = await Employee.findOne({
 
@@ -314,8 +270,6 @@ const buildSalaryBreakdown = async (
     );
   }
 
-  // Employee status validation
-
   if (
     !["Active", "On Leave"].includes(
       employee.status
@@ -328,8 +282,6 @@ const buildSalaryBreakdown = async (
     );
   }
 
-  // Validate salary
-
   if (
     !Number.isSafeInteger(employee.salary) ||
     employee.salary < 0
@@ -341,8 +293,6 @@ const buildSalaryBreakdown = async (
     );
   }
 
-  // Get month information
-
   const {
 
     calendarDays,
@@ -352,8 +302,6 @@ const buildSalaryBreakdown = async (
     endDate,
 
   } = getMonthDetails(month);
-
-  // Calculate eligible days
 
   const eligibleDays = calculateEligibleDays(
     employee.joiningDate,
@@ -371,8 +319,6 @@ const buildSalaryBreakdown = async (
   const joiningDate = getIndianDate(
     employee.joiningDate
   );
-
-  // Fetch approved unpaid leaves
 
   const unpaidLeaves = await Leave.find({
 
@@ -392,8 +338,6 @@ const buildSalaryBreakdown = async (
 
   }).select("leaveDates").lean();
 
-  // Prevent duplicate leave dates
-
   const unpaidDates = new Set();
 
   for (const leave of unpaidLeaves) {
@@ -412,8 +356,6 @@ const buildSalaryBreakdown = async (
   }
 
   const unpaidLeaveDays = unpaidDates.size;
-
-  // Calculate final salary
 
   const salaryDetails = calculateSalary({
 
@@ -443,11 +385,6 @@ const buildSalaryBreakdown = async (
     ...salaryDetails,
   };
 };
-
-// ========================================
-// SALARY PREVIEW
-// GET /api/payroll/preview/:employeeId
-// ========================================
 
 const previewSalary = async (
   req,
@@ -509,11 +446,6 @@ const previewSalary = async (
   }
 };
 
-// ========================================
-// GENERATE MONTHLY PAYROLL
-// POST /api/payroll/generate
-// ========================================
-
 const generatePayroll = async (
   req,
   res,
@@ -561,8 +493,6 @@ const generatePayroll = async (
         employeeId,
         month
       );
-
-    // Prevent duplicate payroll
 
     const existingPayroll =
       await Payroll.findOne({
@@ -621,11 +551,6 @@ const generatePayroll = async (
   }
 };
 
-// ========================================
-// GET ALL PAYROLLS
-// GET /api/payroll
-// ========================================
-
 const getAllPayrolls = async (
   req,
   res,
@@ -655,8 +580,6 @@ const getAllPayrolls = async (
       order = "desc",
 
     } = req.query;
-
-    // Allowed sorting fields
 
     const allowedSortFields = [
 
@@ -701,8 +624,6 @@ const getAllPayrolls = async (
 
     const sortOrder =
       order === "asc" ? 1 : -1;
-
-    // Fetch payroll records
 
     const [
       payrolls,
@@ -779,11 +700,6 @@ const getAllPayrolls = async (
   }
 };
 
-// ========================================
-// GET SINGLE PAYROLL
-// GET /api/payroll/:id
-// ========================================
-
 const getSinglePayroll = async (
   req,
   res,
@@ -810,8 +726,6 @@ const getSinglePayroll = async (
 
       isTrainingRecord: true,
     };
-
-    // Employee can view only own payroll
 
     if (req.user.role === "employee") {
 
@@ -884,12 +798,6 @@ const getSinglePayroll = async (
   }
 };
 
-// ========================================
-// MARK SALARY AS PAID
-// PATCH /api/payroll/:id/pay
-// ADMIN ONLY
-// ========================================
-
 const markSalaryPaid = async (
   req,
   res,
@@ -906,8 +814,6 @@ const markSalaryPaid = async (
 
     } = req.body || {};
 
-    // Payroll ID validation
-
     if (!isValidId(id)) {
 
       return res.status(400).json({
@@ -917,8 +823,6 @@ const markSalaryPaid = async (
         message: "Invalid payroll ID",
       });
     }
-
-    // Payment method validation
 
     const allowedMethods = [
 
@@ -944,8 +848,6 @@ const markSalaryPaid = async (
       });
     }
 
-    // Find payroll
-
     const payroll = await Payroll.findOne({
 
       _id: id,
@@ -962,8 +864,6 @@ const markSalaryPaid = async (
         message: "Payroll not found",
       });
     }
-
-    // Prevent duplicate payment
 
     if (payroll.paymentStatus === "Paid") {
 
@@ -987,12 +887,8 @@ const markSalaryPaid = async (
       });
     }
 
-    // Generate unique demo transaction reference
-
     const transactionId =
       `DEMO-TXN-${payroll._id.toString().toUpperCase()}`;
-
-    // Atomic payment status update
 
     const updatedPayroll =
       await Payroll.findOneAndUpdate(
@@ -1093,11 +989,6 @@ const markSalaryPaid = async (
   }
 };
 
-// ========================================
-// RECALCULATE UNPAID PAYROLL
-// PATCH /api/payroll/:id/recalculate
-// ========================================
-
 const recalculatePayroll = async (
   req,
   res,
@@ -1135,8 +1026,6 @@ const recalculatePayroll = async (
       });
     }
 
-    // Paid payroll cannot be changed
-
     if (payroll.paymentStatus === "Paid") {
 
       return res.status(409).json({
@@ -1150,8 +1039,6 @@ const recalculatePayroll = async (
 
     const previousNetSalary =
       payroll.netSalary;
-
-    // Fetch latest salary details
 
     const salaryDetails =
       await buildSalaryBreakdown(
@@ -1173,8 +1060,6 @@ const recalculatePayroll = async (
         message: "Employee reference mismatch",
       });
     }
-
-    // Recalculate unpaid salary
 
     const updatedPayroll =
       await Payroll.findOneAndUpdate(
@@ -1247,11 +1132,6 @@ const recalculatePayroll = async (
   }
 };
 
-// ========================================
-// GET PAYROLL STATISTICS
-// GET /api/payroll/stats
-// ========================================
-
 const getPayrollStats = async (
   req,
   res,
@@ -1294,8 +1174,6 @@ const getPayrollStats = async (
 
       filter.department = department.trim();
     }
-
-    // MongoDB aggregation
 
     const [stats] = await Payroll.aggregate([
 
@@ -1513,11 +1391,6 @@ const getPayrollStats = async (
   }
 };
 
-// ========================================
-// GET PAYMENT HISTORY
-// GET /api/payroll/history
-// ========================================
-
 const getPaymentHistory = async (
   req,
   res,
@@ -1564,8 +1437,6 @@ const getPaymentHistory = async (
       isTrainingRecord: true,
     };
 
-    // Month filter
-
     if (month) {
 
       if (!isValidPayrollMonth(month)) {
@@ -1580,8 +1451,6 @@ const getPaymentHistory = async (
 
       filter.month = month;
     }
-
-    // Employee can view own history only
 
     if (req.user.role === "employee") {
 
@@ -1625,8 +1494,6 @@ const getPaymentHistory = async (
       filter.employeeId =
         employeeId.trim().toUpperCase();
     }
-
-    // Select required fields
 
     const selectedFields =
       req.user.role === "admin"
@@ -1714,10 +1581,6 @@ const getPaymentHistory = async (
     );
   }
 };
-
-// ========================================
-// EXPORT CONTROLLERS
-// ========================================
 
 module.exports = {
 

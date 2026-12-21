@@ -1,9 +1,5 @@
 const ExcelJS = require("exceljs");
 
-// ========================================
-// EXCEL COLORS
-// ========================================
-
 const colors = {
 
   navy: "FF0F172A",
@@ -35,10 +31,6 @@ const colors = {
   lightOrange: "FFFEF3C7",
 };
 
-// ========================================
-// FILL COLOR HELPER
-// ========================================
-
 const createFill = (color) => {
 
   return {
@@ -52,10 +44,6 @@ const createFill = (color) => {
     },
   };
 };
-
-// ========================================
-// BORDER STYLE
-// ========================================
 
 const borderStyle = {
 
@@ -80,16 +68,8 @@ const borderStyle = {
   },
 };
 
-// ========================================
-// CURRENCY FORMAT
-// ========================================
-
 const currencyFormat =
   '"INR" #,##0;[Red]-"INR" #,##0';
-
-// ========================================
-// FORMAT SUMMARY LABELS
-// ========================================
 
 const formatLabel = (value) => {
 
@@ -103,10 +83,6 @@ const formatLabel = (value) => {
 
     .trim();
 };
-
-// ========================================
-// STATUS COLOR HELPER
-// ========================================
 
 const applyStatusColor = (cell) => {
 
@@ -216,10 +192,6 @@ const applyStatusColor = (cell) => {
   }
 };
 
-// ========================================
-// GENERATE EXCEL WORKBOOK
-// ========================================
-
 const generateExcel = async ({
 
   reportTitle,
@@ -246,10 +218,6 @@ const generateExcel = async ({
   workbook.created = new Date();
 
   workbook.modified = new Date();
-
-  // ====================================
-  // CREATE MAIN WORKSHEET
-  // ====================================
 
   const worksheet = workbook.addWorksheet(
     "Report",
@@ -280,10 +248,6 @@ const generateExcel = async ({
   );
 
   const totalColumns = columns.length;
-
-  // ====================================
-  // COMPANY TITLE
-  // ====================================
 
   worksheet.mergeCells(
     1,
@@ -326,10 +290,6 @@ const generateExcel = async ({
 
   worksheet.getRow(1).height = 42;
 
-  // ====================================
-  // REPORT TITLE
-  // ====================================
-
   worksheet.mergeCells(
     2,
     1,
@@ -369,10 +329,6 @@ const generateExcel = async ({
   };
 
   worksheet.getRow(2).height = 32;
-
-  // ====================================
-  // REPORT GENERATED DATE
-  // ====================================
 
   worksheet.mergeCells(
     3,
@@ -424,10 +380,6 @@ const generateExcel = async ({
 
   worksheet.getRow(3).height = 25;
 
-  // ====================================
-  // TRAINING PROJECT LABEL
-  // ====================================
-
   worksheet.mergeCells(
     4,
     1,
@@ -466,10 +418,6 @@ const generateExcel = async ({
   worksheet.getRow(4).height = 22;
 
   worksheet.getRow(5).height = 10;
-
-  // ====================================
-  // TABLE HEADERS
-  // ====================================
 
   const headerRow = worksheet.getRow(6);
 
@@ -510,10 +458,6 @@ const generateExcel = async ({
 
   headerRow.height = 32;
 
-  // ====================================
-  // ADD TABLE DATA
-  // ====================================
-
   rows.forEach((item, rowIndex) => {
 
     const row = worksheet.getRow(
@@ -530,8 +474,6 @@ const generateExcel = async ({
 
       const value = item[column.key];
 
-      // Preserve numeric values
-
       if (typeof value === "number") {
 
         cell.value = value;
@@ -545,8 +487,6 @@ const generateExcel = async ({
         cell.value = "-";
 
       } else {
-
-        // Store user-provided values as text
 
         cell.value = String(value);
       }
@@ -584,8 +524,6 @@ const generateExcel = async ({
           : "center",
       };
 
-      // Currency formatting
-
       if (
         column.currency &&
         typeof value === "number"
@@ -594,18 +532,12 @@ const generateExcel = async ({
         cell.numFmt = currencyFormat;
       }
 
-      // Status formatting
-
       if (column.status) {
 
         applyStatusColor(cell);
       }
     });
   });
-
-  // ====================================
-  // AUTOMATIC COLUMN WIDTH
-  // ====================================
 
   columns.forEach((column, index) => {
 
@@ -639,10 +571,6 @@ const generateExcel = async ({
       );
   });
 
-  // ====================================
-  // ENABLE EXCEL FILTERS
-  // ====================================
-
   worksheet.autoFilter = {
 
     from: {
@@ -655,10 +583,6 @@ const generateExcel = async ({
       column: totalColumns,
     },
   };
-
-  // ====================================
-  // SUMMARY WORKSHEET
-  // ====================================
 
   const summarySheet = workbook.addWorksheet(
     "Summary",
@@ -720,8 +644,6 @@ const generateExcel = async ({
 
   summarySheet.getRow(2).height = 25;
 
-  // Summary headers
-
   const summaryHeader = summarySheet.getRow(4);
 
   summaryHeader.values = [
@@ -753,8 +675,6 @@ const generateExcel = async ({
       vertical: "middle",
     };
   });
-
-  // Add summary information
 
   const summaryData = {
 
@@ -851,8 +771,6 @@ const generateExcel = async ({
     currentRow++;
   }
 
-  // Add applied filters
-
   for (
     const [key, value] of Object.entries(
       filters
@@ -891,10 +809,6 @@ const generateExcel = async ({
 
     currentRow++;
   }
-
-  // ====================================
-  // GENERATE EXCEL BUFFER
-  // ====================================
 
   const buffer = await workbook.xlsx.writeBuffer();
 

@@ -14,10 +14,6 @@ const {
   formatWorkingHours,
 } = require("../utils/attendanceUtils");
 
-// ========================================
-// CUSTOM REPORT ERROR
-// ========================================
-
 const reportError = (message) => {
 
   const error = new Error(message);
@@ -41,10 +37,6 @@ const handleReportError = (error, res, next) => {
   next(error);
 };
 
-// ========================================
-// ESCAPE SEARCH CHARACTERS
-// ========================================
-
 const escapeRegex = (value) => {
 
   return value.replace(
@@ -52,10 +44,6 @@ const escapeRegex = (value) => {
     "\\$&"
   );
 };
-
-// ========================================
-// DATE VALIDATION
-// ========================================
 
 const isValidDate = (value) => {
 
@@ -74,10 +62,6 @@ const isValidDate = (value) => {
   );
 };
 
-// ========================================
-// DATE RANGE HELPER
-// ========================================
-
 const getDateRange = (query) => {
 
   const {
@@ -85,8 +69,6 @@ const getDateRange = (query) => {
     endDate,
     month,
   } = query;
-
-  // Monthly report
 
   if (month !== undefined) {
 
@@ -126,8 +108,6 @@ const getDateRange = (query) => {
     };
   }
 
-  // Custom date range
-
   if (
     startDate !== undefined ||
     endDate !== undefined
@@ -158,10 +138,6 @@ const getDateRange = (query) => {
 
   return null;
 };
-
-// ========================================
-// PAGINATION HELPER
-// ========================================
 
 const getPagination = (query) => {
 
@@ -198,10 +174,6 @@ const getPagination = (query) => {
   };
 };
 
-// ========================================
-// RESPONSE PAGINATION
-// ========================================
-
 const buildPagination = (
   totalRecords,
   pagination
@@ -234,10 +206,6 @@ const buildPagination = (
   };
 };
 
-// ========================================
-// VALIDATE FILTER TEXT
-// ========================================
-
 const getText = (value) => {
 
   if (value === undefined) {
@@ -256,10 +224,6 @@ const getText = (value) => {
 
   return value.trim();
 };
-
-// ========================================
-// FIND MATCHING EMPLOYEE IDS
-// ========================================
 
 const getMatchingEmployeeIds = async (
   query
@@ -318,11 +282,6 @@ const getMatchingEmployeeIds = async (
   );
 };
 
-// ========================================
-// EMPLOYEE REPORT
-// GET /api/reports/employees
-// ========================================
-
 const getEmployeeReport = async (
   req,
   res,
@@ -360,8 +319,6 @@ const getEmployeeReport = async (
       isDeleted: false,
     };
 
-    // Employee search
-
     if (search) {
 
       const regex = new RegExp(
@@ -381,13 +338,9 @@ const getEmployeeReport = async (
       ];
     }
 
-    // Department filter
-
     if (department) {
       filter.department = department;
     }
-
-    // Status filter
 
     if (status) {
 
@@ -409,8 +362,6 @@ const getEmployeeReport = async (
       filter.status = status;
     }
 
-    // Work mode filter
-
     if (workMode) {
 
       if (
@@ -425,8 +376,6 @@ const getEmployeeReport = async (
 
       filter.workMode = workMode;
     }
-
-    // Filter by joining date
 
     if (dateRange) {
 
@@ -567,11 +516,6 @@ const getEmployeeReport = async (
     );
   }
 };
-
-// ========================================
-// ATTENDANCE REPORT
-// GET /api/reports/attendance
-// ========================================
 
 const getAttendanceReport = async (
   req,
@@ -853,11 +797,6 @@ const getAttendanceReport = async (
   }
 };
 
-// ========================================
-// LEAVE REPORT
-// GET /api/reports/leaves
-// ========================================
-
 const getLeaveReport = async (
   req,
   res,
@@ -949,8 +888,6 @@ const getLeaveReport = async (
         $in: employeeIds,
       };
     }
-
-    // Count only leave days within range
 
     const daysExpression = dateRange
 
@@ -1136,12 +1073,6 @@ const getLeaveReport = async (
   }
 };
 
-// ========================================
-// PAYROLL REPORT
-// GET /api/reports/payroll
-// ADMIN ONLY
-// ========================================
-
 const getPayrollReport = async (
   req,
   res,
@@ -1177,8 +1108,6 @@ const getPayrollReport = async (
 
       isTrainingRecord: true,
     };
-
-    // Payroll month filter
 
     if (dateRange) {
 
@@ -1378,11 +1307,6 @@ const getPayrollReport = async (
     );
   }
 };
-
-// ========================================
-// DEPARTMENT REPORT
-// GET /api/reports/departments
-// ========================================
 
 const getDepartmentReport = async (
   req,
@@ -1654,10 +1578,6 @@ const getDepartmentReport = async (
     );
   }
 };
-
-// ========================================
-// EXPORT CONTROLLERS
-// ========================================
 
 module.exports = {
 

@@ -45,10 +45,6 @@ import {
   Download,
 } from "../components/Workspace";
 
-// ========================================
-// DEPARTMENT COLORS
-// ========================================
-
 const colors = [
   "#8b46f6",
   "#2563eb",
@@ -62,10 +58,6 @@ const colors = [
 
 const linkStyle =
   "text-blue-700 text-sm font-semibold hover:underline";
-
-// ========================================
-// REUSABLE DASHBOARD PANEL
-// ========================================
 
 function Panel({
   icon: Icon,
@@ -102,10 +94,6 @@ function Panel({
 
   );
 }
-
-// ========================================
-// EMPTY ATTENDANCE ILLUSTRATION
-// ========================================
 
 function CalendarIllustration() {
 
@@ -215,10 +203,6 @@ function CalendarIllustration() {
 
   );
 }
-
-// ========================================
-// ATTENDANCE OVERVIEW
-// ========================================
 
 function AttendanceOverview({ rows }) {
 
@@ -378,10 +362,6 @@ function AttendanceOverview({ rows }) {
   );
 }
 
-// ========================================
-// DEPARTMENT DONUT CHART
-// ========================================
-
 function DepartmentOverview({ chart }) {
 
   const departments = chart.departments.filter(
@@ -413,8 +393,6 @@ function DepartmentOverview({ chart }) {
       title="Departments"
       iconColor="text-purple-600"
     >
-
-      {/* Donut Chart */}
 
       <div className="grid place-items-center py-4">
 
@@ -454,8 +432,6 @@ function DepartmentOverview({ chart }) {
         </div>
 
       </div>
-
-      {/* Department Details */}
 
       <div className="max-h-36 overflow-auto">
 
@@ -522,10 +498,6 @@ function DepartmentOverview({ chart }) {
   );
 }
 
-// ========================================
-// MAIN DASHBOARD
-// ========================================
-
 function Dashboard() {
 
   const { user } = useAuth();
@@ -539,8 +511,6 @@ function Dashboard() {
   const isManagement =
     role === "admin" || role === "hr";
 
-  // Dashboard API
-
   const query = useRead(
     isManagement ? "/dashboard" : null
   );
@@ -548,10 +518,6 @@ function Dashboard() {
   const dashboard = query.data?.dashboard;
 
   const attendance = dashboard?.attendanceStats;
-
-  // ======================================
-  // AUTOMATIC GREETING
-  // ======================================
 
   const hour = Number(
 
@@ -582,10 +548,6 @@ function Dashboard() {
   const firstName =
     user?.name?.trim().split(/\s+/)[0] ||
     "there";
-
-  // ======================================
-  // STATISTICS CARDS
-  // ======================================
 
   const cards = [
 
@@ -640,10 +602,6 @@ function Dashboard() {
 
   ];
 
-  // ======================================
-  // ADD EMPLOYEE
-  // ======================================
-
   async function handleSave(fields) {
 
     await createEmployee(fields);
@@ -661,8 +619,6 @@ function Dashboard() {
   return (
 
     <div className="td-page">
-
-      {/* Welcome Section */}
 
       <div className="td-row justify-between">
 
@@ -685,8 +641,6 @@ function Dashboard() {
           </p>
 
         </div>
-
-        {/* Management Actions */}
 
         {isManagement ? (
 
@@ -769,15 +723,11 @@ function Dashboard() {
 
       </div>
 
-      {/* Loading and Errors */}
-
       <Notice query={query} />
 
       {dashboard && (
 
         <>
-
-          {/* Statistics Cards */}
 
           <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-5">
 
@@ -824,8 +774,6 @@ function Dashboard() {
 
           </div>
 
-          {/* Charts Section */}
-
           <div className="grid gap-5 md:grid-cols-[1.55fr_1fr]">
 
             <AttendanceOverview
@@ -838,11 +786,7 @@ function Dashboard() {
 
           </div>
 
-          {/* Bottom Section */}
-
           <div className="grid gap-5 xl:grid-cols-3">
-
-            {/* Recent Employees */}
 
             <Panel
 
@@ -926,8 +870,6 @@ function Dashboard() {
 
             </Panel>
 
-            {/* Recent Activity */}
-
             <Panel
               icon={Building2}
               title="Recent Activity"
@@ -986,8 +928,6 @@ function Dashboard() {
               )}
 
             </Panel>
-
-            {/* Leave Requests */}
 
             <Panel
               icon={CircleCheck}
@@ -1076,8 +1016,6 @@ function Dashboard() {
         </>
 
       )}
-
-      {/* Add Employee Modal */}
 
       {isManagement && open && (
 

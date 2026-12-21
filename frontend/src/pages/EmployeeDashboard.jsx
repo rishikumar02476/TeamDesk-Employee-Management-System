@@ -31,17 +31,9 @@ import {
   Pager,
 } from "../components/Workspace";
 
-// ========================================
-// INDIA TIMEZONE
-// ========================================
-
 const zone = {
   timeZone: "Asia/Kolkata",
 };
-
-// ========================================
-// PROGRESS BAR
-// ========================================
 
 function Meter({
   value,
@@ -66,10 +58,6 @@ function Meter({
     </div>
   );
 }
-
-// ========================================
-// TODAY'S SHIFT
-// ========================================
 
 function Shift({ row, refresh }) {
   const [extraMinutes, setExtraMinutes] =
@@ -105,8 +93,6 @@ function Shift({ row, refresh }) {
   const hours = Math.floor(minutes / 60);
 
   const remainingMinutes = minutes % 60;
-
-  // Check-in and Check-out
 
   async function markAttendance() {
     if (busy) {
@@ -218,8 +204,6 @@ function Shift({ row, refresh }) {
 
       </div>
 
-      {/* Working Duration */}
-
       <div
         className="
           flex flex-col
@@ -265,10 +249,6 @@ function Shift({ row, refresh }) {
   );
 }
 
-// ========================================
-// EMPLOYEE DASHBOARD
-// ========================================
-
 function EmployeeDashboard() {
   const { user } = useAuth();
 
@@ -280,8 +260,6 @@ function EmployeeDashboard() {
     useState("");
 
   const [page, setPage] = useState(1);
-
-  // Update current time
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -301,10 +279,6 @@ function EmployeeDashboard() {
   const month = selectedMonth || currentMonth;
 
   const year = date.slice(0, 4);
-
-  // ========================================
-  // BACKEND API DATA
-  // ========================================
 
   const today = useRead(
     "/attendance/today",
@@ -343,10 +317,6 @@ function EmployeeDashboard() {
     report.data?.employee ||
     balance.data?.employee;
 
-  // ========================================
-  // LEAVE BALANCE
-  // ========================================
-
   const paidLeaves = Object.entries(
     balance.data?.balances || {}
   ).filter(
@@ -360,10 +330,6 @@ function EmployeeDashboard() {
       (Number(value.availableToApply) || 0),
     0
   );
-
-  // ========================================
-  // ATTENDANCE GRAPH
-  // ========================================
 
   const bars = (
     report.data?.attendance || []
@@ -395,10 +361,6 @@ function EmployeeDashboard() {
     ...bars.map((item) => item.minutes)
   );
 
-  // ========================================
-  // GREETING
-  // ========================================
-
   const hour = Number(
     now.toLocaleString("en-GB", {
       ...zone,
@@ -418,8 +380,6 @@ function EmployeeDashboard() {
     user?.name?.trim().split(/\s+/)[0] ||
     "Employee";
 
-  // Refresh all dashboard data
-
   function refreshDashboard() {
     today.reload();
     report.reload();
@@ -430,8 +390,6 @@ function EmployeeDashboard() {
 
   return (
     <div className="td-page">
-
-      {/* Welcome Header */}
 
       <div className="td-row justify-between">
 
@@ -487,8 +445,6 @@ function EmployeeDashboard() {
 
       </div>
 
-      {/* Today's Shift */}
-
       <Notice query={today} />
 
       {row && (
@@ -499,8 +455,6 @@ function EmployeeDashboard() {
         />
       )}
 
-      {/* Attendance and Leave */}
-
       <div
         className="
           grid grid-cols-1
@@ -508,8 +462,6 @@ function EmployeeDashboard() {
           gap-5
         "
       >
-
-        {/* Monthly Attendance */}
 
         <section className="td-box space-y-5">
 
@@ -545,8 +497,6 @@ function EmployeeDashboard() {
 
           {summary && (
             <>
-
-              {/* Attendance Statistics */}
 
               <div className="grid grid-cols-3 gap-2">
 
@@ -587,8 +537,6 @@ function EmployeeDashboard() {
                 </div>
 
               </div>
-
-              {/* Working Hours Graph */}
 
               <p className="emp-note">
                 Hours worked · Last 10 completed shifts
@@ -651,8 +599,6 @@ function EmployeeDashboard() {
                 </div>
               )}
 
-              {/* Attendance Footer */}
-
               <div className="td-row justify-between">
 
                 <div>
@@ -679,8 +625,6 @@ function EmployeeDashboard() {
           )}
 
         </section>
-
-        {/* Leave Balance */}
 
         <section className="td-box space-y-6">
 
@@ -790,8 +734,6 @@ function EmployeeDashboard() {
         </section>
 
       </div>
-
-      {/* Payslip Section */}
 
       <section className="td-box space-y-4">
 

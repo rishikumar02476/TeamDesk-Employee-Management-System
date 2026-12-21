@@ -28,8 +28,6 @@ function EditEmployeeModal({
 
   }, []);
 
-  // Handle Input Changes
-
   function handleChange(e) {
 
     const { name, value } = e.target;
@@ -41,8 +39,6 @@ function EditEmployeeModal({
 
     setError("");
   }
-
-  // Update Employee
 
   function handleSubmit(e) {
 
@@ -107,8 +103,6 @@ function EditEmployeeModal({
       className="m-auto w-[95%] max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
     >
 
-      {/* Modal Header */}
-
       <div className="flex items-center justify-between p-6 border-b border-slate-200">
 
         <div className="flex items-center gap-4">
@@ -152,8 +146,6 @@ function EditEmployeeModal({
 
       <form onSubmit={handleSubmit} className="p-6">
 
-        {/* Employee Preview */}
-
         <div className="flex items-center gap-4 bg-slate-50 rounded-xl p-4 mb-6">
 
           <div
@@ -191,8 +183,6 @@ function EditEmployeeModal({
           </div>
 
         )}
-
-        {/* Personal Information */}
 
         <h3 className="text-lg font-semibold text-slate-900 mb-5">
           Personal Information
@@ -280,8 +270,6 @@ function EditEmployeeModal({
           </div>
 
         </div>
-
-        {/* Professional Information */}
 
         <h3 className="text-lg font-semibold text-slate-900 mt-8 mb-5">
           Employment Information
@@ -376,8 +364,6 @@ function EditEmployeeModal({
           </div>
 
         </div>
-
-        {/* Action Buttons */}
 
         <div className="flex flex-wrap justify-end gap-4 mt-8 pt-5 border-t border-slate-200">
 

@@ -11,8 +11,6 @@ const escapeRegex = (value) => {
 const getAllEmployees = async (req, res, next) => {
   try {
 
-    // 1. Get query parameters
-
     const {
       search = "",
       department = "",
@@ -24,8 +22,6 @@ const getAllEmployees = async (req, res, next) => {
       sortBy = "createdAt",
       order = "desc",
     } = req.query;
-
-    // 2. Validate query parameters
 
     const queryValues = [
       search,
@@ -49,8 +45,6 @@ const getAllEmployees = async (req, res, next) => {
         message: "Invalid query parameters",
       });
     }
-
-    // 3. Pagination validation
 
     if (
       !/^[1-9]\d*$/.test(page) ||
@@ -79,13 +73,9 @@ const getAllEmployees = async (req, res, next) => {
 
     const skip = (pageNumber - 1) * limitNumber;
 
-    // 4. Base filter
-
     const filter = {
       isDeleted: false,
     };
-
-    // 5. Search functionality
 
     const cleanSearch = search.trim();
 
@@ -111,15 +101,11 @@ const getAllEmployees = async (req, res, next) => {
       ];
     }
 
-    // 6. Department filter
-
     if (department.trim()) {
 
       filter.department = department.trim();
 
     }
-
-    // 7. Status filter
 
     const allowedStatuses = [
       "Active",
@@ -141,8 +127,6 @@ const getAllEmployees = async (req, res, next) => {
       filter.status = status;
     }
 
-    // 8. Work mode filter
-
     const allowedWorkModes = [
       "Onsite",
       "Remote",
@@ -160,8 +144,6 @@ const getAllEmployees = async (req, res, next) => {
 
       filter.workMode = workMode;
     }
-
-    // 9. Employment type filter
 
     const allowedEmploymentTypes = [
       "Full Time",
@@ -184,8 +166,6 @@ const getAllEmployees = async (req, res, next) => {
 
       filter.employmentType = employmentType;
     }
-
-    // 10. Sorting validation
 
     const allowedSortFields = [
       "name",
@@ -218,8 +198,6 @@ const getAllEmployees = async (req, res, next) => {
       _id: sortOrder,
     };
 
-    // 11. Fetch employees and count
-
     const [employees, totalEmployees] =
       await Promise.all([
 
@@ -242,13 +220,9 @@ const getAllEmployees = async (req, res, next) => {
         Employee.countDocuments(filter),
       ]);
 
-    // 12. Calculate pagination
-
     const totalPages = Math.ceil(
       totalEmployees / limitNumber
     );
-
-    // 13. Send response
 
     return res.status(200).json({
       success: true,
@@ -280,12 +254,6 @@ const getAllEmployees = async (req, res, next) => {
   }
 };
 
-// ========================================
-// GET SINGLE EMPLOYEE
-// GET /api/employees/:id
-// ACCESS: ADMIN AND HR
-// ========================================
-
 const getSingleEmployee = async (req, res, next) => {
   try {
 
@@ -293,13 +261,9 @@ const getSingleEmployee = async (req, res, next) => {
 
     const cleanId = id.trim();
 
-    // Base filter
-
     const filter = {
       isDeleted: false,
     };
-
-    // Search using MongoDB ObjectId
 
     if (/^[a-fA-F0-9]{24}$/.test(cleanId)) {
 
@@ -307,15 +271,11 @@ const getSingleEmployee = async (req, res, next) => {
 
     }
 
-    // Search using Employee ID
-
     else if (/^EMP[0-9]{3,}$/i.test(cleanId)) {
 
       filter.employeeId = cleanId.toUpperCase();
 
     }
-
-    // Invalid ID
 
     else {
       return res.status(400).json({
@@ -323,8 +283,6 @@ const getSingleEmployee = async (req, res, next) => {
         message: "Invalid employee ID",
       });
     }
-
-    // Find employee
 
     const employee = await Employee.findOne(filter)
 
@@ -339,16 +297,12 @@ const getSingleEmployee = async (req, res, next) => {
 
       .lean();
 
-    // Check employee exists
-
     if (!employee) {
       return res.status(404).json({
         success: false,
         message: "Employee not found",
       });
     }
-
-    // Send response
 
     return res.status(200).json({
       success: true,
@@ -363,26 +317,16 @@ const getSingleEmployee = async (req, res, next) => {
   }
 };
 
-// ========================================
-// GET EMPLOYEE STATISTICS
-// GET /api/employees/stats
-// ACCESS: ADMIN AND HR
-// ========================================
-
 const getEmployeeStats = async (req, res, next) => {
   try {
 
     const [stats] = await Employee.aggregate([
-
-      // Ignore deleted employees
 
       {
         $match: {
           isDeleted: false,
         },
       },
-
-      // Calculate statistics
 
       {
         $group: {
@@ -473,8 +417,6 @@ const getEmployeeStats = async (req, res, next) => {
           },
         },
       },
-
-      // Remove internal ID
 
       {
         $project: {

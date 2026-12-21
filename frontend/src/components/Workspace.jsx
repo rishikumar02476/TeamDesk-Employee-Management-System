@@ -6,10 +6,6 @@ import api from "../config/api";
 
 import { saveExport } from "../utils/downloadFile";
 
-// ========================================
-// REUSABLE API HOOK
-// ========================================
-
 export function useRead(path, params = {}) {
 
   const [version, setVersion] = useState(0);
@@ -82,10 +78,6 @@ export function useRead(path, params = {}) {
   };
 }
 
-// ========================================
-// LOADING AND ERROR MESSAGE
-// ========================================
-
 export function Notice({ query }) {
 
   if (query.loading) {
@@ -127,10 +119,6 @@ export function Notice({ query }) {
 
   return null;
 }
-
-// ========================================
-// PDF AND EXCEL DOWNLOAD
-// ========================================
 
 export function Download({
   path,
@@ -214,10 +202,6 @@ export function Download({
   );
 }
 
-// ========================================
-// STATISTICS CARDS
-// ========================================
-
 export function Stats({ items }) {
 
   return (
@@ -247,10 +231,6 @@ export function Stats({ items }) {
     </div>
   );
 }
-
-// ========================================
-// PAGINATION
-// ========================================
 
 export function Pager({
   info,
@@ -292,10 +272,6 @@ export function Pager({
   );
 }
 
-// ========================================
-// INDIAN CURRENCY FORMAT
-// ========================================
-
 export const money = (amount) => {
 
   if (amount == null) return "—";
@@ -306,10 +282,6 @@ export const money = (amount) => {
   );
 
 };
-
-// ========================================
-// CURRENT INDIAN MONTH
-// ========================================
 
 export const monthNow = () =>
 

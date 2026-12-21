@@ -17,10 +17,6 @@ const ATTENDANCE_RULES = {
   MAX_SHIFT_MINUTES: 1440,
 };
 
-// ========================================
-// GET INDIAN DATE AND TIME PARTS
-// ========================================
-
 const getIndianDateTime = (date = new Date()) => {
 
   const formatter = new Intl.DateTimeFormat(
@@ -59,10 +55,6 @@ const getIndianDateTime = (date = new Date()) => {
   return values;
 };
 
-// ========================================
-// GET TODAY DATE IN INDIA
-// ========================================
-
 const getIndianDate = (date = new Date()) => {
 
   const parts = getIndianDateTime(date);
@@ -75,10 +67,6 @@ const getIndianDate = (date = new Date()) => {
     parts.day
   );
 };
-
-// ========================================
-// FORMAT TIME IN INDIA
-// ========================================
 
 const formatIndianTime = (date) => {
 
@@ -101,10 +89,6 @@ const formatIndianTime = (date) => {
     }
   ).format(new Date(date));
 };
-
-// ========================================
-// CALCULATE LATE ARRIVAL
-// ========================================
 
 const calculateLateArrival = (checkIn) => {
 
@@ -134,10 +118,6 @@ const calculateLateArrival = (checkIn) => {
   };
 };
 
-// ========================================
-// CALCULATE WORKING MINUTES
-// ========================================
-
 const calculateWorkingMinutes = (
   checkIn,
   checkOut
@@ -152,10 +132,6 @@ const calculateWorkingMinutes = (
   return Math.floor(difference / 60000);
 };
 
-// ========================================
-// CALCULATE OVERTIME
-// ========================================
-
 const calculateOvertime = (workingMinutes) => {
 
   return Math.max(
@@ -164,10 +140,6 @@ const calculateOvertime = (workingMinutes) => {
       ATTENDANCE_RULES.FULL_DAY_MINUTES
   );
 };
-
-// ========================================
-// CALCULATE ATTENDANCE STATUS
-// ========================================
 
 const calculateAttendanceStatus = (
   workingMinutes
@@ -190,10 +162,6 @@ const calculateAttendanceStatus = (
   return "Short Hours";
 };
 
-// ========================================
-// FORMAT WORKING HOURS
-// ========================================
-
 const formatWorkingHours = (totalMinutes) => {
 
   const hours = Math.floor(totalMinutes / 60);
@@ -202,10 +170,6 @@ const formatWorkingHours = (totalMinutes) => {
 
   return `${hours}h ${minutes}m`;
 };
-
-// ========================================
-// EXPORT ALL FUNCTIONS
-// ========================================
 
 module.exports = {
 

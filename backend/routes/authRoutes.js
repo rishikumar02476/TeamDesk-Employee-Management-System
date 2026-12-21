@@ -8,10 +8,6 @@ const {
 
 } = require("express-rate-limit");
 
-// ========================================
-// AUTH CONTROLLERS
-// ========================================
-
 const {
 
   loginUser,
@@ -19,10 +15,6 @@ const {
   getProfile,
 
 } = require("../controllers/authController");
-
-// ========================================
-// AUTH MIDDLEWARE
-// ========================================
 
 const {
 
@@ -36,10 +28,6 @@ const {
 
 } = require("../middleware/authMiddleware");
 
-// ========================================
-// INVITATION CONTROLLERS
-// ========================================
-
 const {
 
   invite,
@@ -47,10 +35,6 @@ const {
   activate,
 
 } = require("../controllers/inviteController");
-
-// ========================================
-// PASSWORD RESET CONTROLLERS
-// ========================================
 
 const {
 
@@ -60,10 +44,6 @@ const {
 
 } = require("../controllers/passwordController");
 
-// ========================================
-// SETTINGS CONTROLLERS
-// ========================================
-
 const {
 
   updateProfile,
@@ -71,10 +51,6 @@ const {
   changePassword,
 
 } = require("../controllers/settingsController");
-
-// ========================================
-// RATE LIMITING
-// ========================================
 
 function limit(maxRequests) {
 
@@ -102,10 +78,6 @@ function limit(maxRequests) {
 
 }
 
-// ========================================
-// DISABLE AUTH CACHE
-// ========================================
-
 router.use((req, res, next) => {
 
   res.set("Cache-Control", "no-store");
@@ -114,10 +86,6 @@ router.use((req, res, next) => {
 
 });
 
-// ========================================
-// LOGIN
-// ========================================
-
 router.post(
 
   "/login",
@@ -125,10 +93,6 @@ router.post(
   loginUser
 
 );
-
-// ========================================
-// BLOCK PUBLIC REGISTRATION
-// ========================================
 
 router.post("/register", (req, res) => {
 
@@ -144,10 +108,6 @@ router.post("/register", (req, res) => {
 
 });
 
-// ========================================
-// EMPLOYEE INVITATION
-// ========================================
-
 router.post(
 
   "/invite",
@@ -162,10 +122,6 @@ router.post(
 
 );
 
-// ========================================
-// EMPLOYEE ACCOUNT ACTIVATION
-// ========================================
-
 router.post(
 
   "/activate",
@@ -175,10 +131,6 @@ router.post(
   activate
 
 );
-
-// ========================================
-// FORGOT PASSWORD
-// ========================================
 
 router.post(
 
@@ -190,10 +142,6 @@ router.post(
 
 );
 
-// ========================================
-// RESET PASSWORD
-// ========================================
-
 router.post(
 
   "/reset-password",
@@ -204,10 +152,6 @@ router.post(
 
 );
 
-// ========================================
-// REFRESH SESSION
-// ========================================
-
 router.post(
 
   "/refresh",
@@ -216,10 +160,6 @@ router.post(
 
 );
 
-// ========================================
-// LOGOUT
-// ========================================
-
 router.post(
 
   "/logout",
@@ -227,10 +167,6 @@ router.post(
   logout
 
 );
-
-// ========================================
-// GET CURRENT PROFILE
-// ========================================
 
 router.get(
 
@@ -241,10 +177,6 @@ router.get(
   getProfile
 
 );
-
-// ========================================
-// UPDATE PROFILE
-// ========================================
 
 router.patch(
 
@@ -258,10 +190,6 @@ router.patch(
 
 );
 
-// ========================================
-// CHANGE PASSWORD
-// ========================================
-
 router.patch(
 
   "/change-password",
@@ -273,10 +201,6 @@ router.patch(
   changePassword
 
 );
-
-// ========================================
-// ADMIN ONLY
-// ========================================
 
 router.get(
 
@@ -303,10 +227,6 @@ router.get(
   }
 
 );
-
-// ========================================
-// ADMIN AND HR
-// ========================================
 
 router.get(
 

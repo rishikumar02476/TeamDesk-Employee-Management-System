@@ -6,11 +6,6 @@ const generatePayslip = require(
   "../utils/generatePayslip"
 );
 
-// ========================================
-// DOWNLOAD SALARY SLIP
-// GET /api/payroll/:id/payslip
-// ========================================
-
 const downloadPayslip = async (
   req,
   res,
@@ -20,8 +15,6 @@ const downloadPayslip = async (
   try {
 
     const { id } = req.params;
-
-    // Validate payroll ID
 
     if (!/^[a-fA-F0-9]{24}$/.test(id)) {
 
@@ -33,16 +26,12 @@ const downloadPayslip = async (
       });
     }
 
-    // Base filter
-
     const filter = {
 
       _id: id,
 
       isTrainingRecord: true,
     };
-
-    // Employee can access only own payslip
 
     if (req.user.role === "employee") {
 
@@ -68,8 +57,6 @@ const downloadPayslip = async (
       filter.employee = employee._id;
     }
 
-    // Fetch payroll
-
     const payroll = await Payroll.findOne(
       filter
     ).lean();
@@ -85,8 +72,6 @@ const downloadPayslip = async (
       });
     }
 
-    // Check payment status
-
     if (payroll.paymentStatus !== "Paid") {
 
       return res.status(409).json({
@@ -97,8 +82,6 @@ const downloadPayslip = async (
           "Salary slip is available after salary is marked as paid",
       });
     }
-
-    // Validate payment information
 
     if (
       !payroll.paymentDate ||
@@ -115,8 +98,6 @@ const downloadPayslip = async (
       });
     }
 
-    // Validate salary amount
-
     if (
       !Number.isSafeInteger(payroll.netSalary) ||
       payroll.netSalary < 0
@@ -130,18 +111,12 @@ const downloadPayslip = async (
       });
     }
 
-    // Generate PDF
-
     const pdfBuffer = await generatePayslip(
       payroll
     );
 
-    // Generate filename
-
     const fileName =
       `VividNex_Demo_Payslip_${payroll.employeeId}_${payroll.month}.pdf`;
-
-    // Response headers
 
     res.setHeader(
       "Content-Type",
@@ -168,8 +143,6 @@ const downloadPayslip = async (
       "nosniff"
     );
 
-    // Send PDF
-
     return res.status(200).send(pdfBuffer);
 
   } catch (error) {
@@ -177,10 +150,6 @@ const downloadPayslip = async (
     next(error);
   }
 };
-
-// ========================================
-// EXPORT CONTROLLER
-// ========================================
 
 module.exports = {
 

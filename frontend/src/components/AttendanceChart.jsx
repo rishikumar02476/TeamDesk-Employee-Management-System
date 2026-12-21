@@ -108,8 +108,6 @@ function AttendanceChart() {
 
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 min-w-0">
 
-      {/* Chart Header */}
-
       <div className="flex items-center justify-between gap-3 flex-wrap mb-6">
 
         <div className="flex items-center gap-3">
@@ -139,8 +137,6 @@ function AttendanceChart() {
 
         </div>
 
-        {/* Filter */}
-
         <select
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
@@ -159,8 +155,6 @@ function AttendanceChart() {
         </select>
 
       </div>
-
-      {/* Bar Chart */}
 
       <div className="w-full h-[320px]">
 

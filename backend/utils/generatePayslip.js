@@ -12,10 +12,6 @@ const formatMoney = (amount) => {
   );
 };
 
-// ========================================
-// FORMAT PAYROLL MONTH
-// ========================================
-
 const formatMonth = (month) => {
 
   const [year, monthNumber] =
@@ -35,10 +31,6 @@ const formatMonth = (month) => {
   ).format(date);
 };
 
-// ========================================
-// FORMAT PAYMENT DATE
-// ========================================
-
 const formatDate = (date) => {
 
   if (!date) {
@@ -55,10 +47,6 @@ const formatDate = (date) => {
     }
   ).format(new Date(date));
 };
-
-// ========================================
-// GENERATE PROFESSIONAL PAYSLIP
-// ========================================
 
 const generatePayslip = (payroll) => {
 
@@ -95,10 +83,6 @@ const generatePayslip = (payroll) => {
 
     doc.on("error", reject);
 
-    // ====================================
-    // COLORS
-    // ====================================
-
     const colors = {
 
       navy: "#0F172A",
@@ -125,10 +109,6 @@ const generatePayslip = (payroll) => {
 
       background: "#F8FAFC",
     };
-
-    // ====================================
-    // TEXT HELPER
-    // ====================================
 
     const drawText = (
       text,
@@ -174,10 +154,6 @@ const generatePayslip = (payroll) => {
         );
     };
 
-    // ====================================
-    // LINE HELPER
-    // ====================================
-
     const drawLine = (x1, y1, x2, y2) => {
 
       doc
@@ -188,17 +164,9 @@ const generatePayslip = (payroll) => {
         .stroke();
     };
 
-    // ====================================
-    // PAGE BACKGROUND
-    // ====================================
-
     doc
       .rect(0, 0, 596, 842)
       .fill(colors.white);
-
-    // ====================================
-    // COMPANY HEADER
-    // ====================================
 
     doc
       .roundedRect(28, 25, 539, 108, 12)
@@ -268,10 +236,6 @@ const generatePayslip = (payroll) => {
       }
     );
 
-    // ====================================
-    // PAYSLIP TITLE
-    // ====================================
-
     drawText(
       "Salary Slip",
       35,
@@ -302,8 +266,6 @@ const generatePayslip = (payroll) => {
       }
     );
 
-    // Payment badge
-
     doc
       .roundedRect(423, 151, 139, 30, 7)
       .fill(colors.lightGreen);
@@ -326,10 +288,6 @@ const generatePayslip = (payroll) => {
     );
 
     drawLine(35, 205, 560, 205);
-
-    // ====================================
-    // EMPLOYEE INFORMATION
-    // ====================================
 
     drawText(
       "EMPLOYEE INFORMATION",
@@ -424,10 +382,6 @@ const generatePayslip = (payroll) => {
       });
     });
 
-    // ====================================
-    // SALARY BREAKDOWN
-    // ====================================
-
     drawText(
       "SALARY BREAKDOWN",
       35,
@@ -442,8 +396,6 @@ const generatePayslip = (payroll) => {
         width: 300,
       }
     );
-
-    // Earnings header
 
     doc
       .roundedRect(35, 390, 255, 30, 5)
@@ -473,8 +425,6 @@ const generatePayslip = (payroll) => {
       align: "right",
     });
 
-    // Deductions header
-
     doc
       .roundedRect(305, 390, 255, 30, 5)
       .fill(colors.lightRed);
@@ -502,8 +452,6 @@ const generatePayslip = (payroll) => {
 
       align: "right",
     });
-
-    // Earnings rows
 
     const earnings = [
 
@@ -549,8 +497,6 @@ const generatePayslip = (payroll) => {
         }
       );
     });
-
-    // Deduction rows
 
     const deductions = [
 
@@ -598,8 +544,6 @@ const generatePayslip = (payroll) => {
 
     drawLine(305, 509, 560, 509);
 
-    // Gross salary
-
     drawText("Gross Salary", 45, 521, {
 
       size: 10,
@@ -625,8 +569,6 @@ const generatePayslip = (payroll) => {
         align: "right",
       }
     );
-
-    // Total deductions
 
     drawText(
       "Total Deductions",
@@ -657,10 +599,6 @@ const generatePayslip = (payroll) => {
         align: "right",
       }
     );
-
-    // ====================================
-    // SALARY ADJUSTMENTS
-    // ====================================
 
     drawText(
       `Monthly Salary: ${formatMoney(payroll.monthlySalary)}`,
@@ -714,10 +652,6 @@ const generatePayslip = (payroll) => {
       }
     );
 
-    // ====================================
-    // NET SALARY BOX
-    // ====================================
-
     doc
       .roundedRect(35, 589, 525, 78, 10)
       .fill(colors.blue);
@@ -754,10 +688,6 @@ const generatePayslip = (payroll) => {
       }
     );
 
-    // ====================================
-    // AMOUNT IN WORDS
-    // ====================================
-
     drawText(
       "AMOUNT IN WORDS",
       35,
@@ -787,10 +717,6 @@ const generatePayslip = (payroll) => {
         height: 30,
       }
     );
-
-    // ====================================
-    // PAYMENT DETAILS
-    // ====================================
 
     drawLine(35, 727, 560, 727);
 
@@ -827,10 +753,6 @@ const generatePayslip = (payroll) => {
       }
     );
 
-    // ====================================
-    // TRAINING WATERMARK
-    // ====================================
-
     doc.save();
 
     doc
@@ -855,10 +777,6 @@ const generatePayslip = (payroll) => {
       );
 
     doc.restore();
-
-    // ====================================
-    // FOOTER
-    // ====================================
 
     doc
       .roundedRect(35, 783, 525, 35, 6)
@@ -895,8 +813,6 @@ const generatePayslip = (payroll) => {
         align: "center",
       }
     );
-
-    // Finalize PDF
 
     doc.end();
   });

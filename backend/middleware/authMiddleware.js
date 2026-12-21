@@ -6,10 +6,6 @@ const User = require("../models/User");
 
 const Session = require("../models/Session");
 
-// ========================================
-// COOKIE SETTINGS
-// ========================================
-
 const base = {
 
   httpOnly: true,
@@ -23,10 +19,6 @@ const base = {
 
 };
 
-// ========================================
-// JWT VERIFICATION SETTINGS
-// ========================================
-
 const verifyOptions = {
 
   algorithms: ["HS256"],
@@ -36,10 +28,6 @@ const verifyOptions = {
   audience: "teamdesk-api",
 
 };
-
-// ========================================
-// VERIFY FRONTEND ORIGIN
-// ========================================
 
 function browser(req) {
 
@@ -54,10 +42,6 @@ function browser(req) {
   );
 
 }
-
-// ========================================
-// READ COOKIE
-// ========================================
 
 function cookie(req, key) {
 
@@ -81,10 +65,6 @@ function cookie(req, key) {
 
 }
 
-// ========================================
-// HASH REFRESH TOKEN
-// ========================================
-
 function hash(value) {
 
   return crypto
@@ -97,10 +77,6 @@ function hash(value) {
 
 }
 
-// ========================================
-// GENERATE RANDOM REFRESH TOKEN
-// ========================================
-
 function secret() {
 
   return crypto
@@ -110,10 +86,6 @@ function secret() {
     .toString("hex");
 
 }
-
-// ========================================
-// UNAUTHORIZED RESPONSE
-// ========================================
 
 function deny(res) {
 
@@ -126,10 +98,6 @@ function deny(res) {
   });
 
 }
-
-// ========================================
-// ISSUE ACCESS AND REFRESH COOKIES
-// ========================================
 
 function issue(res, session, rawToken) {
 
@@ -159,8 +127,6 @@ function issue(res, session, rawToken) {
 
   );
 
-  // Access token
-
   res.cookie(
 
     "td_session",
@@ -170,8 +136,6 @@ function issue(res, session, rawToken) {
     base
 
   );
-
-  // Refresh token
 
   const refreshOptions = {
 
@@ -200,10 +164,6 @@ function issue(res, session, rawToken) {
 
 }
 
-// ========================================
-// CREATE LOGIN SESSION
-// ========================================
-
 async function start(req, res, user) {
 
   const remember =
@@ -215,8 +175,6 @@ async function start(req, res, user) {
     req,
     "td_refresh"
   );
-
-  // Remove previous browser session
 
   if (oldToken) {
 
@@ -256,10 +214,6 @@ async function start(req, res, user) {
 
 }
 
-// ========================================
-// REFRESH TOKEN ROTATION
-// ========================================
-
 async function refresh(req, res, next) {
 
   try {
@@ -288,8 +242,6 @@ async function refresh(req, res, next) {
     }
 
     const newToken = secret();
-
-    // Atomically replace previous token
 
     const session =
       await Session.findOneAndUpdate(
@@ -330,8 +282,6 @@ async function refresh(req, res, next) {
 
     }
 
-    // Verify user account
-
     const activeUser = await User.exists({
 
       _id: session.user,
@@ -352,8 +302,6 @@ async function refresh(req, res, next) {
 
     }
 
-    // Issue new cookies
-
     issue(res, session, newToken);
 
     return res.status(200).json({
@@ -371,10 +319,6 @@ async function refresh(req, res, next) {
   }
 
 }
-
-// ========================================
-// LOGOUT
-// ========================================
 
 async function logout(req, res, next) {
 
@@ -445,10 +389,6 @@ async function logout(req, res, next) {
 
 }
 
-// ========================================
-// PROTECT PRIVATE ROUTES
-// ========================================
-
 async function protect(req, res, next) {
 
   try {
@@ -469,8 +409,6 @@ async function protect(req, res, next) {
       return deny(res);
 
     }
-
-    // Verify browser modification requests
 
     if (
 
@@ -502,8 +440,6 @@ async function protect(req, res, next) {
 
     );
 
-    // Validate payload
-
     if (
 
       typeof decoded.sub !== "string" ||
@@ -517,8 +453,6 @@ async function protect(req, res, next) {
       return deny(res);
 
     }
-
-    // Verify browser database session
 
     if (!authorization || decoded.sid) {
 
@@ -556,8 +490,6 @@ async function protect(req, res, next) {
       }
 
     }
-
-    // Find logged-in user
 
     const user = await User.findById(
 
@@ -601,10 +533,6 @@ async function protect(req, res, next) {
 
 }
 
-// ========================================
-// ROLE BASED AUTHORIZATION
-// ========================================
-
 const authorizeRoles = (...roles) => {
 
   return (req, res, next) => {
@@ -632,10 +560,6 @@ const authorizeRoles = (...roles) => {
   };
 
 };
-
-// ========================================
-// EXPORT
-// ========================================
 
 module.exports = {
 

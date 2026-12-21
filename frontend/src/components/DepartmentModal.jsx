@@ -212,8 +212,6 @@ function DepartmentModal({
       "
     >
 
-      {/* Header */}
-
       <div
         className="
           sticky top-0 bg-white
@@ -268,8 +266,6 @@ function DepartmentModal({
         </button>
 
       </div>
-
-      {/* Form */}
 
       <form onSubmit={handleSubmit}>
 
@@ -375,8 +371,6 @@ function DepartmentModal({
 
           </div>
 
-          {/* Department Head */}
-
           <label className="block">
 
             <span className={labelStyle}>
@@ -411,8 +405,6 @@ function DepartmentModal({
 
           </label>
 
-          {/* Description */}
-
           <label className="block">
 
             <span className={labelStyle}>
@@ -429,8 +421,6 @@ function DepartmentModal({
             />
 
           </label>
-
-          {/* Colors */}
 
           <div>
 
@@ -476,8 +466,6 @@ function DepartmentModal({
           </div>
 
         </div>
-
-        {/* Action Buttons */}
 
         <div
           className="

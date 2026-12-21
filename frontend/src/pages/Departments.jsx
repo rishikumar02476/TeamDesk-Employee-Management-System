@@ -40,10 +40,6 @@ import {
   getDepartmentError,
 } from "../services/departmentService";
 
-// ========================================
-// DEPARTMENT MANAGEMENT
-// ========================================
-
 function Departments() {
 
   const { user } = useAuth();
@@ -51,15 +47,11 @@ function Departments() {
   const isAdmin =
     user?.role?.toLowerCase() === "admin";
 
-  // Employee Directory
-
   const directory = useOutletContext();
 
   const employees = Array.isArray(directory?.rows)
     ? directory.rows
     : [];
-
-  // Department Context
 
   const {
     departments: departmentRecords,
@@ -72,8 +64,6 @@ function Departments() {
   const departments = Array.isArray(departmentRecords)
     ? departmentRecords
     : [];
-
-  // States
 
   const [search, setSearch] = useState("");
 
@@ -99,10 +89,6 @@ function Departments() {
     useState("");
 
   const [version, setVersion] = useState(0);
-
-  // ========================================
-  // DEPARTMENT COLORS
-  // ========================================
 
   const colorStyles = {
 
@@ -144,10 +130,6 @@ function Departments() {
 
   };
 
-  // ========================================
-  // NORMALIZE TEXT
-  // ========================================
-
   function normalize(value) {
 
     return String(value || "")
@@ -156,10 +138,6 @@ function Departments() {
       .toLowerCase();
 
   }
-
-  // ========================================
-  // GET DEPARTMENT EMPLOYEES
-  // ========================================
 
   function getMembers(name) {
 
@@ -170,10 +148,6 @@ function Departments() {
     );
 
   }
-
-  // ========================================
-  // GET DEPARTMENT HEAD
-  // ========================================
 
   function getDepartmentHead(department) {
 
@@ -193,10 +167,6 @@ function Departments() {
     ) || null;
 
   }
-
-  // ========================================
-  // DELETED DEPARTMENTS
-  // ========================================
 
   useEffect(() => {
 
@@ -249,10 +219,6 @@ function Departments() {
 
   }, [showDeleted, isAdmin, version]);
 
-  // ========================================
-  // REFRESH
-  // ========================================
-
   function refreshData() {
 
     reloadDepartments();
@@ -264,10 +230,6 @@ function Departments() {
     }
 
   }
-
-  // ========================================
-  // ADD DEPARTMENT
-  // ========================================
 
   async function handleAdd(data, preferences) {
 
@@ -291,10 +253,6 @@ function Departments() {
 
   }
 
-  // ========================================
-  // UPDATE DEPARTMENT
-  // ========================================
-
   async function handleUpdate(data, preferences) {
 
     await updateDepartment(
@@ -316,10 +274,6 @@ function Departments() {
     );
 
   }
-
-  // ========================================
-  // DELETE DEPARTMENT
-  // ========================================
 
   async function handleDelete(department) {
 
@@ -366,10 +320,6 @@ function Departments() {
 
   }
 
-  // ========================================
-  // RESTORE DEPARTMENT
-  // ========================================
-
   async function handleRestore(department) {
 
     if (!isAdmin || busy) return;
@@ -408,10 +358,6 @@ function Departments() {
 
   }
 
-  // ========================================
-  // SEARCH AND FILTER
-  // ========================================
-
   const currentDepartments = showDeleted
     ? deletedDepartments
     : departments;
@@ -441,10 +387,6 @@ function Departments() {
       return matchesSearch && matchesStatus;
 
     });
-
-  // ========================================
-  // STATISTICS
-  // ========================================
 
   const stats = [
 
@@ -498,8 +440,6 @@ function Departments() {
 
     <div className="p-4 md:p-6 lg:p-8">
 
-      {/* Add Department Modal */}
-
       {showModal && (
 
         <DepartmentModal
@@ -511,8 +451,6 @@ function Departments() {
 
       )}
 
-      {/* Edit Department Modal */}
-
       {editDepartment && (
 
         <DepartmentModal
@@ -523,8 +461,6 @@ function Departments() {
         />
 
       )}
-
-      {/* Header */}
 
       <div
         className="
@@ -629,8 +565,6 @@ function Departments() {
 
       </div>
 
-      {/* Loading */}
-
       {pageLoading ? (
 
         <div
@@ -689,8 +623,6 @@ function Departments() {
       ) : (
 
         <>
-
-          {/* Statistics Cards */}
 
           {!showDeleted && (
 
@@ -751,8 +683,6 @@ function Departments() {
             </div>
 
           )}
-
-          {/* Search and Filter */}
 
           <div
             className="
@@ -845,8 +775,6 @@ function Departments() {
 
           </div>
 
-          {/* Employee Directory Error */}
-
           {directory?.error && (
 
             <p className="mb-5 p-4 bg-orange-50 text-orange-700 rounded-xl">
@@ -855,8 +783,6 @@ function Departments() {
             </p>
 
           )}
-
-          {/* Department Cards */}
 
           <div
             className="
@@ -898,8 +824,6 @@ function Departments() {
                   />
 
                   <div className="p-5 sm:p-6">
-
-                    {/* Card Header */}
 
                     <div className="flex items-center justify-between">
 
@@ -988,8 +912,6 @@ function Departments() {
 
                     </div>
 
-                    {/* Department Information */}
-
                     <h2
                       className="
                         text-xl font-bold
@@ -1061,8 +983,6 @@ function Departments() {
 
                       <>
 
-                        {/* Department Head */}
-
                         <div className="mt-5 p-4 rounded-xl bg-slate-50">
 
                           <p className="text-xs text-slate-500 mb-3">
@@ -1108,8 +1028,6 @@ function Departments() {
                           </div>
 
                         </div>
-
-                        {/* Total Employees */}
 
                         <div
                           className="
@@ -1198,8 +1116,6 @@ function Departments() {
             })}
 
           </div>
-
-          {/* Empty Departments */}
 
           {filteredDepartments.length === 0 && (
 

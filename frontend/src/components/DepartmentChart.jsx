@@ -46,8 +46,6 @@ function DepartmentChart() {
 
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 min-w-0">
 
-      {/* Header */}
-
       <div className="flex items-center gap-3">
 
         <div className="bg-purple-50 p-3 rounded-xl">
@@ -72,8 +70,6 @@ function DepartmentChart() {
         </div>
 
       </div>
-
-      {/* Donut Chart */}
 
       <div className="relative w-full h-[235px]">
 
@@ -104,8 +100,6 @@ function DepartmentChart() {
 
         </ResponsiveContainer>
 
-        {/* Center Text */}
-
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
 
           <h2 className="text-3xl font-bold text-slate-900">
@@ -123,8 +117,6 @@ function DepartmentChart() {
         </div>
 
       </div>
-
-      {/* Department List */}
 
       <div className="space-y-3">
 

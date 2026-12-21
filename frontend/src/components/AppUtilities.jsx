@@ -20,10 +20,6 @@ import {
 
 import toast from "react-hot-toast";
 
-// ========================================
-// PROFESSIONAL PAGE LOADER
-// ========================================
-
 export function PageLoader() {
 
   return (
@@ -40,8 +36,6 @@ export function PageLoader() {
     >
 
       <div className="text-center">
-
-        {/* TeamDesk Logo */}
 
         <div
           className="
@@ -126,10 +120,6 @@ export function PageLoader() {
   );
 
 }
-
-// ========================================
-// ERROR BOUNDARY
-// ========================================
 
 export class ErrorBoundary extends Component {
 
@@ -315,10 +305,6 @@ export class ErrorBoundary extends Component {
 
 }
 
-// ========================================
-// ROUTE ERROR PROTECTION
-// ========================================
-
 export function RouteErrorBoundary({
   children,
 }) {
@@ -336,10 +322,6 @@ export function RouteErrorBoundary({
   );
 
 }
-
-// ========================================
-// DYNAMIC PAGE TITLE
-// ========================================
 
 const pageTitles = {
 
@@ -366,10 +348,6 @@ const pageTitles = {
   "/settings": "Account Settings",
 
 };
-
-// ========================================
-// ROUTE AND SCROLL MANAGEMENT
-// ========================================
 
 export function RouteManager() {
 
@@ -404,10 +382,6 @@ export function RouteManager() {
   return null;
 
 }
-
-// ========================================
-// INTERNET CONNECTION NOTIFICATION
-// ========================================
 
 export function NetworkStatus() {
 

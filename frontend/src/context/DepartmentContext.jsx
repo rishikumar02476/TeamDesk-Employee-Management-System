@@ -75,8 +75,6 @@ export function DepartmentProvider({
     };
   }, [enabled, version]);
 
-  // Session-only visual preferences
-
   function savePreferences(id, data) {
     setPreferences((previous) => ({
       ...previous,

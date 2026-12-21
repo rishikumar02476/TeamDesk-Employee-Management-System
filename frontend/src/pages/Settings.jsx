@@ -32,10 +32,6 @@ import api from "../config/api";
 
 import AccountSetup from "./AccountSetup";
 
-// ========================================
-// IMAGE RESIZE AND COMPRESSION
-// ========================================
-
 async function prepareImage(file) {
 
   const allowedTypes = [
@@ -132,10 +128,6 @@ async function prepareImage(file) {
 
 }
 
-// ========================================
-// SETTINGS PAGE
-// ========================================
-
 function Settings() {
 
   const { user } = useAuth();
@@ -161,10 +153,6 @@ function Settings() {
   const [done, setDone] = useState(false);
 
   const [show, setShow] = useState(false);
-
-  // ======================================
-  // ROLE INFORMATION
-  // ======================================
 
   const roleNames = {
 
@@ -194,10 +182,6 @@ function Settings() {
 
     .toUpperCase();
 
-  // ======================================
-  // SETTINGS TABS
-  // ======================================
-
   const tabs = [
 
     ["Profile", UserRound],
@@ -218,10 +202,6 @@ function Settings() {
 
   }
 
-  // ======================================
-  // INPUT STYLING
-  // ======================================
-
   const fieldStyle = `
     block w-full mt-2
     px-4 py-3.5
@@ -235,10 +215,6 @@ function Settings() {
     focus:border-blue-500
     transition
   `;
-
-  // ======================================
-  // SELECT PROFILE PHOTO
-  // ======================================
 
   async function handlePhoto(event) {
 
@@ -277,10 +253,6 @@ function Settings() {
 
   }
 
-  // ======================================
-  // SAVE PROFILE OR CHANGE PASSWORD
-  // ======================================
-
   async function handleSave(event) {
 
     event.preventDefault();
@@ -292,10 +264,6 @@ function Settings() {
     setError("");
 
     try {
-
-      // ==================================
-      // UPDATE PROFILE
-      // ==================================
 
       if (tab === "Profile") {
 
@@ -323,15 +291,9 @@ function Settings() {
 
         );
 
-        // Reload profile from database
-
         window.location.reload();
 
       } else {
-
-        // ================================
-        // CHANGE PASSWORD
-        // ================================
 
         const {
 
@@ -424,10 +386,6 @@ function Settings() {
 
   }
 
-  // ======================================
-  // PASSWORD CHANGE SUCCESS
-  // ======================================
-
   if (done) {
 
     return (
@@ -465,8 +423,6 @@ function Settings() {
 
     <section className="td-page">
 
-      {/* Settings Header */}
-
       <div>
 
         <h1 className="td-title">
@@ -483,8 +439,6 @@ function Settings() {
         </p>
 
       </div>
-
-      {/* Navigation Tabs */}
 
       <div className="td-row">
 
@@ -531,8 +485,6 @@ function Settings() {
 
       </div>
 
-      {/* Employee Invitation Tab */}
-
       {tab === "Invite Employee" &&
 
       user.role === "admin" ? (
@@ -542,8 +494,6 @@ function Settings() {
       ) : (
 
         <div className="grid gap-6 xl:grid-cols-[300px_1fr]">
-
-          {/* Profile Summary */}
 
           <aside className="td-box text-center self-start">
 
@@ -595,8 +545,6 @@ function Settings() {
 
             <div className="border-t border-slate-200 mt-6 pt-5 text-left space-y-5">
 
-              {/* Account Status */}
-
               <div className="flex gap-3 items-start">
 
                 <CircleCheck
@@ -623,8 +571,6 @@ function Settings() {
                 </div>
 
               </div>
-
-              {/* Last Login */}
 
               <div className="flex gap-3 items-start">
 
@@ -667,8 +613,6 @@ function Settings() {
 
               </div>
 
-              {/* Joining Platform */}
-
               <div className="flex gap-3 items-start">
 
                 <ShieldCheck
@@ -698,8 +642,6 @@ function Settings() {
 
           </aside>
 
-          {/* Settings Form */}
-
           <form
 
             key={tab}
@@ -709,8 +651,6 @@ function Settings() {
             className="td-box space-y-6"
 
           >
-
-            {/* Profile Tab */}
 
             {tab === "Profile" ? (
 
@@ -732,8 +672,6 @@ function Settings() {
                   </p>
 
                 </div>
-
-                {/* Profile Picture */}
 
                 <div>
 
@@ -797,8 +735,6 @@ function Settings() {
 
                 </div>
 
-                {/* Display Name */}
-
                 <label className="block text-sm font-semibold text-slate-700">
 
                   Display Name
@@ -827,8 +763,6 @@ function Settings() {
 
                 </label>
 
-                {/* Email */}
-
                 <label className="block text-sm font-semibold text-slate-700">
 
                   Work Email
@@ -845,8 +779,6 @@ function Settings() {
 
                 </label>
 
-                {/* Account Role */}
-
                 <label className="block text-sm font-semibold text-slate-700">
 
                   Account Role
@@ -862,8 +794,6 @@ function Settings() {
                   />
 
                 </label>
-
-                {/* Information */}
 
                 <div className="flex gap-3 bg-blue-50 border border-blue-100 rounded-xl p-4">
 
@@ -887,8 +817,6 @@ function Settings() {
             ) : (
 
               <>
-
-                {/* Security Tab */}
 
                 <div className="border-b border-slate-200 pb-5">
 
@@ -915,8 +843,6 @@ function Settings() {
                   </p>
 
                 </div>
-
-                {/* Password Fields */}
 
                 {[
 
@@ -991,8 +917,6 @@ function Settings() {
 
                 ))}
 
-                {/* Show Password */}
-
                 <label className="flex items-center gap-3 cursor-pointer text-sm font-medium text-slate-700">
 
                   <input
@@ -1014,8 +938,6 @@ function Settings() {
                   Show Passwords
 
                 </label>
-
-                {/* Password Guidelines */}
 
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
 
@@ -1043,8 +965,6 @@ function Settings() {
 
                 </div>
 
-                {/* Security Warning */}
-
                 <div className="bg-orange-50 border border-orange-200 rounded-xl p-4">
 
                   <p className="text-sm text-orange-800 leading-6">
@@ -1061,8 +981,6 @@ function Settings() {
 
             )}
 
-            {/* Error Message */}
-
             {error && (
 
               <div
@@ -1078,8 +996,6 @@ function Settings() {
               </div>
 
             )}
-
-            {/* Form Buttons */}
 
             <div className="td-row border-t border-slate-200 pt-5">
 

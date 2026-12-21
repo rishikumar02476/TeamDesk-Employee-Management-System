@@ -17,10 +17,6 @@ const {
   calculateLeaveBalance,
 } = require("../utils/leaveUtils");
 
-// ========================================
-// CUSTOM ERROR
-// ========================================
-
 const createError = (statusCode, message) => {
 
   const error = new Error(message);
@@ -31,10 +27,6 @@ const createError = (statusCode, message) => {
 
   return error;
 };
-
-// ========================================
-// ERROR HANDLER
-// ========================================
 
 const handleLeaveError = (error, res, next) => {
 
@@ -75,10 +67,6 @@ const handleLeaveError = (error, res, next) => {
   next(error);
 };
 
-// ========================================
-// FIND AUTHORIZED EMPLOYEE
-// ========================================
-
 const findEmployee = async (
   user,
   employeeId
@@ -87,8 +75,6 @@ const findEmployee = async (
   const filter = {
     isDeleted: false,
   };
-
-  // Employees can access their own records
 
   if (user.role === "employee") {
 
@@ -122,10 +108,6 @@ const findEmployee = async (
 
   return employee;
 };
-
-// ========================================
-// LOCK EMPLOYEE FOR LEAVE TRANSACTION
-// ========================================
 
 const lockEmployee = async (
   employeeId,
@@ -163,10 +145,6 @@ const lockEmployee = async (
 
   return employee;
 };
-
-// ========================================
-// CALCULATE EMPLOYEE LEAVE USAGE
-// ========================================
 
 const getLeaveUsage = async (
   employee,
@@ -219,11 +197,6 @@ const getLeaveUsage = async (
   return usage;
 };
 
-// ========================================
-// APPLY LEAVE
-// POST /api/leaves
-// ========================================
-
 const applyLeave = async (req, res, next) => {
 
   try {
@@ -242,8 +215,6 @@ const applyLeave = async (req, res, next) => {
 
     } = req.body || {};
 
-    // Validate leave type
-
     if (
       typeof leaveType !== "string" ||
       !Object.keys(LEAVE_POLICY).includes(
@@ -258,8 +229,6 @@ const applyLeave = async (req, res, next) => {
         message: "Invalid leave type",
       });
     }
-
-    // Validate dates
 
     if (
       !isValidDate(startDate) ||
@@ -286,8 +255,6 @@ const applyLeave = async (req, res, next) => {
       });
     }
 
-    // Prevent past leave applications
-
     if (startDate < getIndianDate()) {
 
       return res.status(400).json({
@@ -298,8 +265,6 @@ const applyLeave = async (req, res, next) => {
           "Cannot apply leave for a past date",
       });
     }
-
-    // Same calendar year
 
     if (
       startDate.slice(0, 4) !==
@@ -314,8 +279,6 @@ const applyLeave = async (req, res, next) => {
           "Apply separately for different calendar years",
       });
     }
-
-    // Reason validation
 
     if (
       typeof reason !== "string" ||
@@ -332,14 +295,10 @@ const applyLeave = async (req, res, next) => {
       });
     }
 
-    // Find employee
-
     const selectedEmployee = await findEmployee(
       req.user,
       employeeId
     );
-
-    // Calculate leave dates
 
     const leaveDates = calculateLeaveDates(
       startDate,
@@ -362,8 +321,6 @@ const applyLeave = async (req, res, next) => {
     const year = Number(
       startDate.slice(0, 4)
     );
-
-    // Start transaction
 
     const leave =
       await mongoose.connection.transaction(
@@ -394,8 +351,6 @@ const applyLeave = async (req, res, next) => {
             );
           }
 
-          // Check overlapping requests
-
           const existingLeave =
             await Leave.findOne({
 
@@ -419,8 +374,6 @@ const applyLeave = async (req, res, next) => {
             );
           }
 
-          // Check existing attendance
-
           const attendance =
             await Attendance.findOne({
 
@@ -439,8 +392,6 @@ const applyLeave = async (req, res, next) => {
               "Attendance exists for a selected date"
             );
           }
-
-          // Calculate leave balance
 
           const usage = await getLeaveUsage(
             employee._id,
@@ -467,8 +418,6 @@ const applyLeave = async (req, res, next) => {
               "Insufficient leave balance"
             );
           }
-
-          // Create leave application
 
           const newLeave = new Leave({
 
@@ -517,11 +466,6 @@ const applyLeave = async (req, res, next) => {
     return handleLeaveError(error, res, next);
   }
 };
-
-// ========================================
-// GET ALL LEAVES / OWN LEAVES
-// GET /api/leaves
-// ========================================
 
 const getAllLeaves = async (req, res, next) => {
 
@@ -578,8 +522,6 @@ const getAllLeaves = async (req, res, next) => {
 
     const filter = {};
 
-    // Employee sees only own leaves
-
     if (req.user.role === "employee") {
 
       const employee = await findEmployee(
@@ -593,8 +535,6 @@ const getAllLeaves = async (req, res, next) => {
       filter.employeeId =
         employeeId.trim().toUpperCase();
     }
-
-    // Status filter
 
     if (status) {
 
@@ -617,8 +557,6 @@ const getAllLeaves = async (req, res, next) => {
 
       filter.status = status;
     }
-
-    // Leave type filter
 
     if (leaveType) {
 
@@ -699,11 +637,6 @@ const getAllLeaves = async (req, res, next) => {
     return handleLeaveError(error, res, next);
   }
 };
-
-// ========================================
-// APPROVE OR REJECT LEAVE
-// PATCH /api/leaves/:id/review
-// ========================================
 
 const reviewLeave = async (req, res, next) => {
 
@@ -795,8 +728,6 @@ const reviewLeave = async (req, res, next) => {
             session
           );
 
-          // Prevent self approval
-
           if (
             employee.user &&
             employee.user.toString() ===
@@ -809,8 +740,6 @@ const reviewLeave = async (req, res, next) => {
             );
           }
 
-          // Approval validation
-
           if (status === "Approved") {
 
             if (employee.status !== "Active") {
@@ -820,8 +749,6 @@ const reviewLeave = async (req, res, next) => {
                 "Employee is not active"
               );
             }
-
-            // Check attendance conflict
 
             const existingAttendance =
               await Attendance.findOne({
@@ -841,8 +768,6 @@ const reviewLeave = async (req, res, next) => {
                 "Attendance already exists for selected leave dates"
               );
             }
-
-            // Check leave balance again
 
             const usage = await getLeaveUsage(
               employee._id,
@@ -865,8 +790,6 @@ const reviewLeave = async (req, res, next) => {
                 "Insufficient leave balance"
               );
             }
-
-            // Create attendance records
 
             const attendanceRecords =
               leave.leaveDates.map((date) => ({
@@ -906,8 +829,6 @@ const reviewLeave = async (req, res, next) => {
             );
           }
 
-          // Update leave status
-
           leave.status = status;
 
           leave.reviewedBy = req.user._id;
@@ -939,11 +860,6 @@ const reviewLeave = async (req, res, next) => {
   }
 };
 
-// ========================================
-// CANCEL PENDING LEAVE
-// PATCH /api/leaves/:id/cancel
-// ========================================
-
 const cancelLeave = async (req, res, next) => {
 
   try {
@@ -966,8 +882,6 @@ const cancelLeave = async (req, res, next) => {
 
       status: "Pending",
     };
-
-    // Employee can cancel own pending leave
 
     if (req.user.role === "employee") {
 
@@ -1025,11 +939,6 @@ const cancelLeave = async (req, res, next) => {
     return handleLeaveError(error, res, next);
   }
 };
-
-// ========================================
-// GET EMPLOYEE LEAVE BALANCE
-// GET /api/leaves/balance
-// ========================================
 
 const getLeaveBalance = async (
   req,
@@ -1110,11 +1019,6 @@ const getLeaveBalance = async (
     return handleLeaveError(error, res, next);
   }
 };
-
-// ========================================
-// LEAVE STATISTICS
-// GET /api/leaves/stats
-// ========================================
 
 const getLeaveStats = async (
   req,
@@ -1221,10 +1125,6 @@ const getLeaveStats = async (
     return handleLeaveError(error, res, next);
   }
 };
-
-// ========================================
-// EXPORT CONTROLLERS
-// ========================================
 
 module.exports = {
 

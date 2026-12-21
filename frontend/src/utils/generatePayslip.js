@@ -9,15 +9,11 @@ import {
   formatPaymentDate,
 } from "./payrollCalculation";
 
-// Format Amount for PDF
-
 function formatAmount(amount) {
 
   return "INR " + Number(amount).toLocaleString("en-IN");
 
 }
-
-// Generate Salary Slip
 
 function generatePayslip(employee, month) {
 
@@ -53,8 +49,6 @@ function generatePayslip(employee, month) {
 
   const grayColor = [100, 116, 139];
 
-  // PDF Metadata
-
   doc.setProperties({
 
     title: `Sample Payslip - ${employee.name}`,
@@ -64,8 +58,6 @@ function generatePayslip(employee, month) {
     author: "TeamDesk Training Project",
 
   });
-
-  // Page Border
 
   doc.setDrawColor(210, 220, 235);
 
@@ -83,13 +75,9 @@ function generatePayslip(employee, month) {
 
   );
 
-  // Header Background
-
   doc.setFillColor(...primaryColor);
 
   doc.rect(10, 10, 190, 36, "F");
-
-  // Brand Initials
 
   doc.setFillColor(...blueColor);
 
@@ -107,8 +95,6 @@ function generatePayslip(employee, month) {
 
   });
 
-  // Company Name
-
   doc.setFont("helvetica", "bold");
 
   doc.setFontSize(16);
@@ -124,8 +110,6 @@ function generatePayslip(employee, month) {
     24
 
   );
-
-  // Company Location
 
   doc.setFont("helvetica", "normal");
 
@@ -155,8 +139,6 @@ function generatePayslip(employee, month) {
 
   );
 
-  // Training Project Label
-
   doc.setFillColor(239, 246, 255);
 
   doc.rect(10, 46, 190, 9, "F");
@@ -178,8 +160,6 @@ function generatePayslip(employee, month) {
     { align: "center" }
 
   );
-
-  // Payslip Heading
 
   doc.setTextColor(...primaryColor);
 
@@ -217,8 +197,6 @@ function generatePayslip(employee, month) {
 
   );
 
-  // Employee Information Heading
-
   doc.setFillColor(241, 245, 249);
 
   doc.roundedRect(16, 80, 178, 10, 2, 2, "F");
@@ -230,8 +208,6 @@ function generatePayslip(employee, month) {
   doc.setTextColor(...primaryColor);
 
   doc.text("Employee Information", 20, 86.5);
-
-  // Employee Information Table
 
   autoTable(doc, {
 
@@ -322,8 +298,6 @@ function generatePayslip(employee, month) {
 
   });
 
-  // Salary Breakdown Heading
-
   let currentY = doc.lastAutoTable.finalY + 8;
 
   doc.setFillColor(241, 245, 249);
@@ -361,8 +335,6 @@ function generatePayslip(employee, month) {
     currentY + 6.5
 
   );
-
-  // Earnings and Deductions Table
 
   autoTable(doc, {
 
@@ -491,8 +463,6 @@ function generatePayslip(employee, month) {
 
   currentY = doc.lastAutoTable.finalY + 9;
 
-  // Add a new page if more space is required
-
   if (currentY + 65 > 267) {
 
     doc.addPage();
@@ -504,8 +474,6 @@ function generatePayslip(employee, month) {
     doc.rect(10, 10, 190, 277);
 
   }
-
-  // Net Salary Banner
 
   doc.setFillColor(220, 252, 231);
 
@@ -559,8 +527,6 @@ function generatePayslip(employee, month) {
 
   currentY += 30;
 
-  // Salary in Words
-
   doc.setFont("helvetica", "bold");
 
   doc.setFontSize(10);
@@ -607,15 +573,11 @@ function generatePayslip(employee, month) {
 
   );
 
-  // Footer and Watermark
-
   const totalPages = doc.getNumberOfPages();
 
   for (let page = 1; page <= totalPages; page++) {
 
     doc.setPage(page);
-
-    // Watermark
 
     doc.saveGraphicsState();
 
@@ -644,8 +606,6 @@ function generatePayslip(employee, month) {
     );
 
     doc.restoreGraphicsState();
-
-    // Footer Line
 
     doc.setDrawColor(203, 213, 225);
 
@@ -715,8 +675,6 @@ function generatePayslip(employee, month) {
 
 }
 
-// Download PDF
-
 export function downloadPayslip(employee, month) {
 
   const doc = generatePayslip(employee, month);
@@ -728,8 +686,6 @@ export function downloadPayslip(employee, month) {
   doc.save(fileName);
 
 }
-
-// Generate PDF Preview URL
 
 export function previewPayslip(employee, month) {
 

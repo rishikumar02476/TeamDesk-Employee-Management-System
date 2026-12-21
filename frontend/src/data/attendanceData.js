@@ -14,15 +14,11 @@ export function getLocalDate(date = new Date()) {
 
 }
 
-// Yesterday Date
-
 const yesterdayDate = new Date();
 
 yesterdayDate.setDate(yesterdayDate.getDate() - 1);
 
 const yesterday = getLocalDate(yesterdayDate);
-
-// Previous Attendance Records
 
 const attendanceData = [
 

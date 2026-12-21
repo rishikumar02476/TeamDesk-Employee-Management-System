@@ -4,10 +4,6 @@ const Employee = require("../models/Employee");
 
 const Counter = require("../models/Counter");
 
-// ========================================
-// GENERATE DEPARTMENT ID
-// ========================================
-
 const generateDepartmentId = async () => {
 
   const counter = await Counter.findByIdAndUpdate(
@@ -31,10 +27,6 @@ const generateDepartmentId = async () => {
   );
 };
 
-// ========================================
-// NORMALIZE DEPARTMENT NAME
-// ========================================
-
 const normalizeName = (name) => {
 
   return name
@@ -43,10 +35,6 @@ const normalizeName = (name) => {
     .toLowerCase();
 };
 
-// ========================================
-// ESCAPE SEARCH CHARACTERS
-// ========================================
-
 const escapeRegex = (value) => {
 
   return value.replace(
@@ -54,10 +42,6 @@ const escapeRegex = (value) => {
     "\\$&"
   );
 };
-
-// ========================================
-// GET EMPLOYEE COUNTS
-// ========================================
 
 const getEmployeeCounts = async () => {
 
@@ -100,11 +84,6 @@ const getEmployeeCounts = async () => {
   return countMap;
 };
 
-// ========================================
-// ADD DEPARTMENT
-// POST /api/departments
-// ========================================
-
 const addDepartment = async (req, res, next) => {
   try {
 
@@ -115,8 +94,6 @@ const addDepartment = async (req, res, next) => {
       location = "",
       status = "Active",
     } = req.body || {};
-
-    // Required fields validation
 
     if (
       typeof name !== "string" ||
@@ -132,8 +109,6 @@ const addDepartment = async (req, res, next) => {
       });
     }
 
-    // Optional fields validation
-
     if (
       typeof description !== "string" ||
       typeof location !== "string" ||
@@ -146,8 +121,6 @@ const addDepartment = async (req, res, next) => {
       });
     }
 
-    // Clean input
-
     const cleanName = name
       .trim()
       .replace(/\s+/g, " ");
@@ -155,8 +128,6 @@ const addDepartment = async (req, res, next) => {
     const cleanCode = code.trim().toUpperCase();
 
     const normalizedName = normalizeName(cleanName);
-
-    // Name validation
 
     if (
       cleanName.length < 2 ||
@@ -170,8 +141,6 @@ const addDepartment = async (req, res, next) => {
       });
     }
 
-    // Code validation
-
     if (!/^[A-Z0-9]{2,10}$/.test(cleanCode)) {
       return res.status(400).json({
         success: false,
@@ -181,8 +150,6 @@ const addDepartment = async (req, res, next) => {
       });
     }
 
-    // Status validation
-
     if (!["Active", "Inactive"].includes(status)) {
       return res.status(400).json({
         success: false,
@@ -190,8 +157,6 @@ const addDepartment = async (req, res, next) => {
         message: "Invalid department status",
       });
     }
-
-    // Duplicate department checking
 
     const existingDepartment =
       await Department.findOne({
@@ -215,8 +180,6 @@ const addDepartment = async (req, res, next) => {
           "Department name or code already exists",
       });
     }
-
-    // Prepare department
 
     const details =
       await Department.checkDetails(
@@ -254,16 +217,10 @@ const addDepartment = async (req, res, next) => {
       createdBy: req.user._id,
     });
 
-    // Validate before generating ID
-
     await department.validate();
-
-    // Generate automatic department ID
 
     department.departmentId =
       await generateDepartmentId();
-
-    // Save department
 
     await department.save();
 
@@ -306,11 +263,6 @@ const addDepartment = async (req, res, next) => {
   }
 };
 
-// ========================================
-// GET ALL DEPARTMENTS
-// GET /api/departments
-// ========================================
-
 const getAllDepartments = async (req, res, next) => {
   try {
 
@@ -320,8 +272,6 @@ const getAllDepartments = async (req, res, next) => {
       page = "1",
       limit = "10",
     } = req.query;
-
-    // Query validation
 
     if (
       [search, status, page, limit].some(
@@ -333,8 +283,6 @@ const getAllDepartments = async (req, res, next) => {
         message: "Invalid query parameters",
       });
     }
-
-    // Pagination validation
 
     if (
       !/^[1-9]\d*$/.test(page) ||
@@ -356,13 +304,9 @@ const getAllDepartments = async (req, res, next) => {
     const skip =
       (pageNumber - 1) * limitNumber;
 
-    // Base filter
-
     const filter = {
       isDeleted: false,
     };
-
-    // Search department
 
     if (search.trim().length > 100) {
       return res.status(400).json({
@@ -398,8 +342,6 @@ const getAllDepartments = async (req, res, next) => {
       ];
     }
 
-    // Status filter
-
     if (status) {
 
       if (!["Active", "Inactive"].includes(status)) {
@@ -411,8 +353,6 @@ const getAllDepartments = async (req, res, next) => {
 
       filter.status = status;
     }
-
-    // Fetch departments and employee counts
 
     const [
       departments,
@@ -441,8 +381,6 @@ const getAllDepartments = async (req, res, next) => {
 
       getEmployeeCounts(),
     ]);
-
-    // Add employee count to every department
 
     const departmentList = departments.map(
       (department) => {
@@ -494,11 +432,6 @@ const getAllDepartments = async (req, res, next) => {
   }
 };
 
-// ========================================
-// GET SINGLE DEPARTMENT
-// GET /api/departments/:id
-// ========================================
-
 const getSingleDepartment = async (
   req,
   res,
@@ -512,15 +445,11 @@ const getSingleDepartment = async (
       isDeleted: false,
     };
 
-    // MongoDB ObjectId
-
     if (/^[a-fA-F0-9]{24}$/.test(id)) {
 
       filter._id = id;
 
     }
-
-    // Department ID
 
     else if (/^DEP[0-9]{3,}$/i.test(id)) {
 
@@ -557,8 +486,6 @@ const getSingleDepartment = async (
       });
     }
 
-    // Calculate employee count
-
     const employeeCounts = await getEmployeeCounts();
 
     const employeeCount =
@@ -584,11 +511,6 @@ const getSingleDepartment = async (
   }
 };
 
-// ========================================
-// GET DEPARTMENT STATISTICS
-// GET /api/departments/stats
-// ========================================
-
 const getDepartmentStats = async (
   req,
   res,
@@ -612,8 +534,6 @@ const getDepartmentStats = async (
       getEmployeeCounts(),
     ]);
 
-    // Calculate department details
-
     const departmentDistribution = departments.map(
       (department) => {
 
@@ -629,8 +549,6 @@ const getDepartmentStats = async (
         };
       }
     );
-
-    // Calculate total employees
 
     const totalEmployees = Array.from(
       employeeCounts.values()
@@ -686,10 +604,6 @@ const getDepartmentStats = async (
     next(error);
   }
 };
-
-// ========================================
-// EXPORT CONTROLLERS
-// ========================================
 
 module.exports = {
   addDepartment,

@@ -22,16 +22,10 @@ const {
 
 } = require("../utils/attendanceUtils");
 
-// ========================================
-// FIND AUTHORIZED EMPLOYEE
-// ========================================
-
 const findAuthorizedEmployee = async (
   user,
   employeeId
 ) => {
-
-  // Employee can access only own attendance
 
   if (user.role === "employee") {
 
@@ -42,8 +36,6 @@ const findAuthorizedEmployee = async (
       isDeleted: false,
     });
   }
-
-  // Admin and HR can manage employees
 
   if (
     user.role === "admin" ||
@@ -68,17 +60,10 @@ const findAuthorizedEmployee = async (
   return null;
 };
 
-// ========================================
-// EMPLOYEE CHECK-IN
-// POST /api/attendance/check-in
-// ========================================
-
 const checkIn = async (req, res, next) => {
   try {
 
     const { employeeId } = req.body || {};
-
-    // Find employee
 
     const employee = await findAuthorizedEmployee(
       req.user,
@@ -95,8 +80,6 @@ const checkIn = async (req, res, next) => {
       });
     }
 
-    // Check employee status
-
     if (employee.status !== "Active") {
       return res.status(403).json({
 
@@ -107,15 +90,9 @@ const checkIn = async (req, res, next) => {
       });
     }
 
-    // Current server time
-
     const now = new Date();
 
-    // Today's Indian date
-
     const today = getIndianDate(now);
-
-    // Prevent check-in before joining
 
     const joiningDate = getIndianDate(
       employee.joiningDate
@@ -130,8 +107,6 @@ const checkIn = async (req, res, next) => {
           "Cannot check in before joining date",
       });
     }
-
-    // Check existing attendance
 
     const existingAttendance =
       await Attendance.findOne({
@@ -153,8 +128,6 @@ const checkIn = async (req, res, next) => {
       });
     }
 
-    // Check unfinished previous shift
-
     const openShift = await Attendance.findOne({
 
       employee: employee._id,
@@ -174,14 +147,10 @@ const checkIn = async (req, res, next) => {
       });
     }
 
-    // Calculate late arrival
-
     const {
       isLate,
       lateMinutes,
     } = calculateLateArrival(now);
-
-    // Save attendance
 
     const attendance = await Attendance.create({
 
@@ -209,8 +178,6 @@ const checkIn = async (req, res, next) => {
 
       checkedInBy: req.user._id,
     });
-
-    // Success response
 
     return res.status(201).json({
 
@@ -246,8 +213,6 @@ const checkIn = async (req, res, next) => {
 
   } catch (error) {
 
-    // Duplicate attendance
-
     if (error.code === 11000) {
       return res.status(409).json({
 
@@ -262,17 +227,10 @@ const checkIn = async (req, res, next) => {
   }
 };
 
-// ========================================
-// EMPLOYEE CHECK-OUT
-// POST /api/attendance/check-out
-// ========================================
-
 const checkOut = async (req, res, next) => {
   try {
 
     const { employeeId } = req.body || {};
-
-    // Find employee
 
     const employee = await findAuthorizedEmployee(
       req.user,
@@ -288,8 +246,6 @@ const checkOut = async (req, res, next) => {
           "Employee not found or account is not linked",
       });
     }
-
-    // Find open attendance
 
     const attendance = await Attendance.findOne({
 
@@ -310,19 +266,13 @@ const checkOut = async (req, res, next) => {
       });
     }
 
-    // Current server time
-
     const now = new Date();
-
-    // Calculate working minutes
 
     const workingMinutes =
       calculateWorkingMinutes(
         attendance.checkIn,
         now
       );
-
-    // Validate working duration
 
     if (
       workingMinutes < 0 ||
@@ -338,19 +288,13 @@ const checkOut = async (req, res, next) => {
       });
     }
 
-    // Calculate overtime
-
     const overtimeMinutes =
       calculateOvertime(workingMinutes);
-
-    // Determine attendance status
 
     const attendanceStatus =
       calculateAttendanceStatus(
         workingMinutes
       );
-
-    // Update attendance atomically
 
     const updatedAttendance =
       await Attendance.findOneAndUpdate(
@@ -393,8 +337,6 @@ const checkOut = async (req, res, next) => {
         message: "Employee already checked out",
       });
     }
-
-    // Success response
 
     return res.status(200).json({
 
@@ -444,11 +386,6 @@ const checkOut = async (req, res, next) => {
   }
 };
 
-// ========================================
-// GET TODAY'S EMPLOYEE ATTENDANCE
-// GET /api/attendance/today
-// ========================================
-
 const getTodayAttendance = async (
   req,
   res,
@@ -477,16 +414,12 @@ const getTodayAttendance = async (
 
     const today = getIndianDate(now);
 
-    // Get today's attendance
-
     const attendance = await Attendance.findOne({
 
       employee: employee._id,
 
       date: today,
     });
-
-    // Attendance not recorded
 
     if (!attendance) {
       return res.status(200).json({
@@ -515,8 +448,6 @@ const getTodayAttendance = async (
         },
       });
     }
-
-    // Calculate live working time
 
     let workingMinutes =
       attendance.workingMinutes;

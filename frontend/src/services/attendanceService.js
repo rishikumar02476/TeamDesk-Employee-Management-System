@@ -2,8 +2,6 @@ import api from "../config/api";
 
 const BASE_URL = "/attendance";
 
-// Employee Check-In
-
 export async function checkInEmployee(data = {}) {
   const response = await api.post(
     `${BASE_URL}/check-in`,
@@ -13,8 +11,6 @@ export async function checkInEmployee(data = {}) {
   return response.data;
 }
 
-// Employee Check-Out
-
 export async function checkOutEmployee(data = {}) {
   const response = await api.post(
     `${BASE_URL}/check-out`,
@@ -23,8 +19,6 @@ export async function checkOutEmployee(data = {}) {
 
   return response.data;
 }
-
-// Today's Attendance
 
 export async function getTodayAttendance(
   params = {},
@@ -38,8 +32,6 @@ export async function getTodayAttendance(
   return response.data;
 }
 
-// All Attendance Records
-
 export async function getAttendance(
   params = {},
   signal
@@ -51,8 +43,6 @@ export async function getAttendance(
 
   return response.data;
 }
-
-// Attendance Statistics
 
 export async function getAttendanceStats(
   params = {},
@@ -66,8 +56,6 @@ export async function getAttendanceStats(
   return response.data;
 }
 
-// Late Employees
-
 export async function getLateEmployees(
   params = {},
   signal
@@ -80,8 +68,6 @@ export async function getLateEmployees(
   return response.data;
 }
 
-// Absent Employees
-
 export async function getAbsentEmployees(
   params = {},
   signal
@@ -93,8 +79,6 @@ export async function getAbsentEmployees(
 
   return response.data;
 }
-
-// Employee Attendance History
 
 export async function getAttendanceHistory(
   employeeId,
@@ -109,8 +93,6 @@ export async function getAttendanceHistory(
   return response.data;
 }
 
-// Monthly Attendance
-
 export async function getMonthlyAttendance(
   employeeId,
   params = {},
@@ -123,8 +105,6 @@ export async function getMonthlyAttendance(
 
   return response.data;
 }
-
-// Error Handling
 
 export function getAttendanceError(error) {
   const response = error.response?.data;

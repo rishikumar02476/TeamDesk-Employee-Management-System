@@ -56,8 +56,6 @@ function RecentActivity() {
 
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 h-full">
 
-      {/* Header */}
-
       <div className="flex items-center gap-3 mb-7">
 
         <div className="bg-indigo-50 p-3 rounded-xl">
@@ -83,8 +81,6 @@ function RecentActivity() {
 
       </div>
 
-      {/* Activity Timeline */}
-
       <div>
 
         {activities.map((item, index) => {
@@ -98,15 +94,11 @@ function RecentActivity() {
               className="relative flex gap-4 pb-6 last:pb-0"
             >
 
-              {/* Timeline Vertical Line */}
-
               {index !== activities.length - 1 && (
 
                 <div className="absolute left-[19px] top-10 bottom-0 w-0.5 bg-slate-200"></div>
 
               )}
-
-              {/* Activity Icon */}
 
               <div
                 className={`
@@ -122,8 +114,6 @@ function RecentActivity() {
                 <Icon size={19} />
 
               </div>
-
-              {/* Activity Details */}
 
               <div>
 

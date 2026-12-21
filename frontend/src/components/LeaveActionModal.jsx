@@ -43,8 +43,6 @@ function LeaveActionModal({
 
   }, []);
 
-  // Submit Action
-
   function handleSubmit(e) {
 
     e.preventDefault();
@@ -88,8 +86,6 @@ function LeaveActionModal({
 
       <div className="relative p-7">
 
-        {/* Close Button */}
-
         <button
           type="button"
           onClick={onClose}
@@ -100,8 +96,6 @@ function LeaveActionModal({
           <X size={22} />
 
         </button>
-
-        {/* Action Icon */}
 
         <div className="flex justify-center">
 
@@ -138,8 +132,6 @@ function LeaveActionModal({
 
         </div>
 
-        {/* Heading */}
-
         <h2
           id="leave-action-title"
           className="text-2xl font-bold text-center text-slate-900 mt-5"
@@ -156,8 +148,6 @@ function LeaveActionModal({
           Review the employee's leave details before confirming.
 
         </p>
-
-        {/* Employee Information */}
 
         <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 mt-6">
 
@@ -252,8 +242,6 @@ function LeaveActionModal({
 
         </div>
 
-        {/* Employee Reason */}
-
         <div className="mt-5">
 
           <h3 className="text-sm font-semibold text-slate-700 mb-2">
@@ -269,8 +257,6 @@ function LeaveActionModal({
           </div>
 
         </div>
-
-        {/* HR Remarks */}
 
         <form onSubmit={handleSubmit}>
 
@@ -312,8 +298,6 @@ function LeaveActionModal({
 
           </div>
 
-          {/* Error */}
-
           {error && (
 
             <div
@@ -328,8 +312,6 @@ function LeaveActionModal({
             </div>
 
           )}
-
-          {/* Buttons */}
 
           <div className="grid grid-cols-2 gap-3 mt-6">
 

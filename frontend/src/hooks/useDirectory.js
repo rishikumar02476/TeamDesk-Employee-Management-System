@@ -5,20 +5,12 @@ import {
   errorMessage,
 } from "../services/employeeService";
 
-// ==========================================
-// EMPLOYEE DIRECTORY CUSTOM HOOK
-// ==========================================
-
 function useDirectory(
   enabled = true,
   admin = false,
   deleted = false
 ) {
-  // Refresh Version
-
   const [version, setVersion] = useState(0);
-
-  // Employee Directory State
 
   const [state, setState] = useState({
     rows: [],
@@ -26,30 +18,20 @@ function useDirectory(
     error: "",
   });
 
-  // ==========================================
-  // FETCH EMPLOYEES FROM BACKEND
-  // ==========================================
-
   useEffect(() => {
     if (!enabled) {
       return;
     }
 
-    // Cancel previous API request when needed
-
     const controller = new AbortController();
 
     const signal = controller.signal;
-
-    // Start Loading
 
     setState({
       rows: [],
       loading: true,
       error: "",
     });
-
-    // Fetch Employee Data
 
     async function fetchEmployees() {
       try {
@@ -59,13 +41,9 @@ function useDirectory(
           signal,
         });
 
-        // Prevent updates after cancellation
-
         if (signal.aborted) {
           return;
         }
-
-        // Successfully Loaded
 
         setState({
           rows: employees,
@@ -74,13 +52,9 @@ function useDirectory(
         });
 
       } catch (error) {
-        // Ignore cancelled requests
-
         if (signal.aborted) {
           return;
         }
-
-        // Handle Backend Error
 
         setState({
           rows: [],
@@ -92,25 +66,15 @@ function useDirectory(
 
     fetchEmployees();
 
-    // Cleanup Function
-
     return () => {
       controller.abort();
     };
 
   }, [enabled, admin, deleted, version]);
 
-  // ==========================================
-  // REFRESH EMPLOYEE DIRECTORY
-  // ==========================================
-
   function reload() {
     setVersion((previous) => previous + 1);
   }
-
-  // ==========================================
-  // RETURN DIRECTORY INFORMATION
-  // ==========================================
 
   return {
     rows: enabled ? state.rows : [],

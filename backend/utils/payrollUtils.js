@@ -2,10 +2,6 @@ const {
   getIndianDate,
 } = require("./attendanceUtils");
 
-// ========================================
-// DEMO PAYROLL POLICY
-// ========================================
-
 const PAYROLL_POLICY = {
 
   BASIC_PERCENTAGE: 50,
@@ -16,10 +12,6 @@ const PAYROLL_POLICY = {
 
   OTHER_DEDUCTIONS: 200,
 };
-
-// ========================================
-// VALIDATE PAYROLL MONTH
-// ========================================
 
 const isValidPayrollMonth = (month) => {
 
@@ -37,10 +29,6 @@ const isValidPayrollMonth = (month) => {
 
   return month <= currentMonth;
 };
-
-// ========================================
-// GET MONTH DETAILS
-// ========================================
 
 const getMonthDetails = (month) => {
 
@@ -70,10 +58,6 @@ const getMonthDetails = (month) => {
   };
 };
 
-// ========================================
-// CALCULATE ELIGIBLE DAYS
-// ========================================
-
 const calculateEligibleDays = (
   joiningDate,
   month
@@ -89,19 +73,13 @@ const calculateEligibleDays = (
     new Date(joiningDate)
   );
 
-  // Employee joined after selected month
-
   if (joining > endDate) {
     return 0;
   }
 
-  // Employee joined before selected month
-
   if (joining <= startDate) {
     return calendarDays;
   }
-
-  // Employee joined during selected month
 
   const joiningDay = Number(
     joining.slice(8, 10)
@@ -109,10 +87,6 @@ const calculateEligibleDays = (
 
   return calendarDays - joiningDay + 1;
 };
-
-// ========================================
-// CALCULATE SALARY
-// ========================================
 
 const calculateSalary = ({
 
@@ -125,8 +99,6 @@ const calculateSalary = ({
   unpaidLeaveDays = 0,
 
 }) => {
-
-  // Input validation
 
   if (
     !Number.isSafeInteger(monthlySalary) ||
@@ -159,38 +131,26 @@ const calculateSalary = ({
     throw new Error("Invalid unpaid leave days");
   }
 
-  // Payable days
-
   const payableDays =
     eligibleDays - unpaidLeaveDays;
-
-  // Salary based on joining date
 
   const eligibleSalary = Math.round(
     (monthlySalary * eligibleDays) /
       calendarDays
   );
 
-  // Joining adjustment
-
   const joiningDeduction =
     monthlySalary - eligibleSalary;
-
-  // Unpaid leave deduction
 
   const unpaidLeaveDeduction = Math.round(
     (monthlySalary * unpaidLeaveDays) /
       calendarDays
   );
 
-  // Adjusted gross salary
-
   const grossSalary = Math.max(
     0,
     eligibleSalary - unpaidLeaveDeduction
   );
-
-  // Basic salary
 
   const basicSalary = Math.round(
     (grossSalary *
@@ -198,28 +158,20 @@ const calculateSalary = ({
       100
   );
 
-  // House Rent Allowance
-
   const hra = Math.round(
     (grossSalary *
       PAYROLL_POLICY.HRA_PERCENTAGE) /
       100
   );
 
-  // Other allowances
-
   const otherAllowances =
     grossSalary - basicSalary - hra;
-
-  // Provident fund
 
   const providentFund = Math.round(
     (basicSalary *
       PAYROLL_POLICY.PF_PERCENTAGE) /
       100
   );
-
-  // Other deductions
 
   const otherDeductions = Math.min(
 
@@ -228,19 +180,13 @@ const calculateSalary = ({
     grossSalary - providentFund
   );
 
-  // Total deductions
-
   const totalDeductions =
     providentFund + otherDeductions;
-
-  // Net salary
 
   const netSalary = Math.max(
     0,
     grossSalary - totalDeductions
   );
-
-  // Return complete salary breakdown
 
   return {
 
@@ -276,10 +222,6 @@ const calculateSalary = ({
   };
 };
 
-// ========================================
-// FORMAT INDIAN CURRENCY
-// ========================================
-
 const formatCurrency = (amount) => {
 
   return new Intl.NumberFormat(
@@ -295,10 +237,6 @@ const formatCurrency = (amount) => {
     }
   ).format(amount);
 };
-
-// ========================================
-// EXPORT FUNCTIONS
-// ========================================
 
 module.exports = {
 

@@ -90,8 +90,6 @@ function EmployeeProfile() {
     };
   }, [id, isAdmin, refresh]);
 
-  // Loading
-
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[70vh] gap-4">
@@ -108,8 +106,6 @@ function EmployeeProfile() {
       </div>
     );
   }
-
-  // Error
 
   if (error || !employee) {
     return (
@@ -246,8 +242,6 @@ function EmployeeProfile() {
   return (
     <div className="p-4 md:p-6 lg:p-8">
 
-      {/* Back Button */}
-
       <button
         onClick={() => navigate("/employees")}
         className="flex items-center gap-2 text-slate-600 font-medium hover:text-blue-600 mb-6 cursor-pointer"
@@ -256,8 +250,6 @@ function EmployeeProfile() {
 
         Back to Employees
       </button>
-
-      {/* Profile Header */}
 
       <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden mb-7">
 
@@ -320,11 +312,7 @@ function EmployeeProfile() {
 
       </div>
 
-      {/* Information Cards */}
-
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-
-        {/* Personal Information */}
 
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
 
@@ -376,8 +364,6 @@ function EmployeeProfile() {
           </div>
 
         </div>
-
-        {/* Employment Information */}
 
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
 
@@ -433,8 +419,6 @@ function EmployeeProfile() {
         </div>
 
       </div>
-
-      {/* Salary Information */}
 
       {isAdmin && employee.salary != null && (
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mt-7">

@@ -29,10 +29,6 @@ import {
   NetworkStatus,
 } from "./components/AppUtilities";
 
-// ========================================
-// AUTHENTICATION PAGES
-// ========================================
-
 const Login = lazy(
   () => import("./pages/Login")
 );
@@ -41,10 +37,6 @@ const PasswordFlow = lazy(
   () => import("./pages/PasswordFlow")
 );
 
-// ========================================
-// DASHBOARDS
-// ========================================
-
 const ManagementDashboard = lazy(
   () => import("./pages/ManagementDashboard")
 );
@@ -52,10 +44,6 @@ const ManagementDashboard = lazy(
 const EmployeeDashboard = lazy(
   () => import("./pages/EmployeeDashboard")
 );
-
-// ========================================
-// APPLICATION PAGES
-// ========================================
 
 const Employees = lazy(
   () => import("./pages/Employees")
@@ -93,10 +81,6 @@ const NotFound = lazy(
   () => import("./pages/NotFound")
 );
 
-// ========================================
-// SAFE LAZY PAGE
-// ========================================
-
 function LazyPage({ children }) {
 
   return (
@@ -115,10 +99,6 @@ function LazyPage({ children }) {
 
 }
 
-// ========================================
-// APPLICATION ROUTES
-// ========================================
-
 function SessionRoutes() {
 
   const { user } = useAuth();
@@ -134,10 +114,6 @@ function SessionRoutes() {
   const isManagement = isAdmin || isHR;
 
   const isStaff = isManagement || isEmployee;
-
-  // ======================================
-  // ROLE BASED ACCESS
-  // ======================================
 
   function allow(condition, component) {
 
@@ -158,10 +134,6 @@ function SessionRoutes() {
     );
 
   }
-
-  // ======================================
-  // ROLE BASED DASHBOARD
-  // ======================================
 
   function getDashboard() {
 
@@ -222,8 +194,6 @@ function SessionRoutes() {
       }
     >
 
-      {/* Login Page */}
-
       <Route
         path="/login"
         element={
@@ -232,8 +202,6 @@ function SessionRoutes() {
           </LazyPage>
         }
       />
-
-      {/* Account Activation */}
 
       <Route
         path="/activate"
@@ -249,8 +217,6 @@ function SessionRoutes() {
         }
       />
 
-      {/* Forgot Password */}
-
       <Route
         path="/forgot-password"
         element={allow(
@@ -258,8 +224,6 @@ function SessionRoutes() {
           <PasswordFlow key="reset" />
         )}
       />
-
-      {/* Protected Application */}
 
       <Route
         path="/"
@@ -278,14 +242,10 @@ function SessionRoutes() {
         }
       >
 
-        {/* Dashboard */}
-
         <Route
           index
           element={getDashboard()}
         />
-
-        {/* Employees */}
 
         <Route
           path="employees"
@@ -295,8 +255,6 @@ function SessionRoutes() {
           )}
         />
 
-        {/* Employee Profile */}
-
         <Route
           path="employees/:id"
           element={allow(
@@ -304,8 +262,6 @@ function SessionRoutes() {
             <EmployeeProfile />
           )}
         />
-
-        {/* Departments */}
 
         <Route
           path="departments"
@@ -315,8 +271,6 @@ function SessionRoutes() {
           )}
         />
 
-        {/* Attendance */}
-
         <Route
           path="attendance"
           element={allow(
@@ -324,8 +278,6 @@ function SessionRoutes() {
             <Attendance />
           )}
         />
-
-        {/* Leave Management */}
 
         <Route
           path="leave"
@@ -335,8 +287,6 @@ function SessionRoutes() {
           )}
         />
 
-        {/* Payroll */}
-
         <Route
           path="payroll"
           element={allow(
@@ -345,8 +295,6 @@ function SessionRoutes() {
           )}
         />
 
-        {/* Reports */}
-
         <Route
           path="reports"
           element={allow(
@@ -354,8 +302,6 @@ function SessionRoutes() {
             <Reports />
           )}
         />
-
-        {/* Settings */}
 
         <Route
           path="settings"
@@ -371,8 +317,6 @@ function SessionRoutes() {
         />
 
       </Route>
-
-      {/* Professional 404 Page */}
 
       <Route
         path="*"
@@ -393,10 +337,6 @@ function SessionRoutes() {
 
 }
 
-// ========================================
-// MAIN APPLICATION
-// ========================================
-
 function App() {
 
   return (
@@ -407,15 +347,9 @@ function App() {
 
         <AuthProvider>
 
-          {/* Dynamic Title and Scroll */}
-
           <RouteManager />
 
-          {/* Network Notifications */}
-
           <NetworkStatus />
-
-          {/* Toast Notifications */}
 
           <Toaster
             position="top-right"
@@ -474,8 +408,6 @@ function App() {
 
             }}
           />
-
-          {/* Application Routes */}
 
           <SessionRoutes />
 

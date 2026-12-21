@@ -1,13 +1,7 @@
 const mongoose = require("mongoose");
 
-// ========================================
-// DEPARTMENT SCHEMA
-// ========================================
-
 const departmentSchema = new mongoose.Schema(
   {
-    // Department ID
-
     departmentId: {
       type: String,
       required: true,
@@ -20,8 +14,6 @@ const departmentSchema = new mongoose.Schema(
         "Invalid department ID",
       ],
     },
-
-    // Department Name
 
     name: {
       type: String,
@@ -44,8 +36,6 @@ const departmentSchema = new mongoose.Schema(
       ],
     },
 
-    // Normalized name for duplicate checking
-
     normalizedName: {
       type: String,
       required: true,
@@ -54,8 +44,6 @@ const departmentSchema = new mongoose.Schema(
       trim: true,
       select: false,
     },
-
-    // Department Code
 
     code: {
       type: String,
@@ -77,8 +65,6 @@ const departmentSchema = new mongoose.Schema(
       ],
     },
 
-    // Department Description
-
     description: {
       type: String,
 
@@ -91,8 +77,6 @@ const departmentSchema = new mongoose.Schema(
         "Description cannot exceed 500 characters",
       ],
     },
-
-    // Department Location
 
     location: {
       type: String,
@@ -107,8 +91,6 @@ const departmentSchema = new mongoose.Schema(
       ],
     },
 
-    // Department Status
-
     status: {
       type: String,
 
@@ -120,8 +102,6 @@ const departmentSchema = new mongoose.Schema(
       default: "Active",
     },
 
-    // Created By
-
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
 
@@ -130,8 +110,6 @@ const departmentSchema = new mongoose.Schema(
       required: true,
     },
 
-    // Updated By
-
     updatedBy: {
       type: mongoose.Schema.Types.ObjectId,
 
@@ -139,8 +117,6 @@ const departmentSchema = new mongoose.Schema(
 
       default: null,
     },
-
-    // Soft Delete
 
     isDeleted: {
       type: Boolean,
@@ -168,19 +144,11 @@ const departmentSchema = new mongoose.Schema(
   }
 );
 
-// ========================================
-// DATABASE INDEXES
-// ========================================
-
 departmentSchema.index({
   isDeleted: 1,
   status: 1,
   name: 1,
 });
-
-// ========================================
-// REMOVE INTERNAL FIELDS
-// ========================================
 
 departmentSchema.set("toJSON", {
   transform: function (doc, ret) {
@@ -192,12 +160,6 @@ departmentSchema.set("toJSON", {
     return ret;
   },
 });
-
-// ========================================
-// CREATE MODEL
-// ========================================
-
-// Permanent Department Head and Color
 
 departmentSchema.add({
 
@@ -224,14 +186,10 @@ departmentSchema.add({
 
 });
 
-// Validate department preferences
-
 departmentSchema.statics.checkDetails =
   async function (body, name, session) {
 
     const fields = {};
-
-    // Color validation
 
     if (body.color !== undefined) {
 
@@ -251,8 +209,6 @@ departmentSchema.statics.checkDetails =
       fields.color = body.color;
 
     }
-
-    // Department head validation
 
     if (body.headId !== undefined) {
 

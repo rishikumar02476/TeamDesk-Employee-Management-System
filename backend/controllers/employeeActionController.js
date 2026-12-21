@@ -1,22 +1,14 @@
 const Employee = require("../models/Employee");
 
-// ========================================
-// EMPLOYEE ID FILTER
-// ========================================
-
 const getEmployeeFilter = (id) => {
 
   const cleanId = id.trim();
-
-  // MongoDB ObjectId
 
   if (/^[a-fA-F0-9]{24}$/.test(cleanId)) {
     return {
       _id: cleanId,
     };
   }
-
-  // Company Employee ID
 
   if (/^EMP[0-9]{3,}$/i.test(cleanId)) {
     return {
@@ -26,10 +18,6 @@ const getEmployeeFilter = (id) => {
 
   return null;
 };
-
-// ========================================
-// DATE VALIDATION
-// ========================================
 
 const isValidDate = (value) => {
 
@@ -47,12 +35,6 @@ const isValidDate = (value) => {
     date.toISOString().slice(0, 10) === value
   );
 };
-
-// ========================================
-// UPDATE EMPLOYEE
-// PATCH /api/employees/:id
-// ACCESS: ADMIN AND HR
-// ========================================
 
 const updateEmployee = async (req, res, next) => {
   try {
@@ -78,8 +60,6 @@ const updateEmployee = async (req, res, next) => {
       });
     }
 
-    // Validate request body
-
     const body = req.body;
 
     if (
@@ -93,8 +73,6 @@ const updateEmployee = async (req, res, next) => {
         message: "Please provide employee details",
       });
     }
-
-    // Allowed fields
 
     const allowedFields = [
       "name",
@@ -126,8 +104,6 @@ const updateEmployee = async (req, res, next) => {
       });
     }
 
-    // Salary update permission
-
     if (
       body.salary !== undefined &&
       req.user.role !== "admin"
@@ -139,8 +115,6 @@ const updateEmployee = async (req, res, next) => {
     }
 
     const updates = {};
-
-    // Text fields
 
     const textFields = [
       "name",
@@ -169,8 +143,6 @@ const updateEmployee = async (req, res, next) => {
         updates[field] = body[field].trim();
       }
     }
-
-    // Email validation
 
     if (updates.email !== undefined) {
 
@@ -201,8 +173,6 @@ const updateEmployee = async (req, res, next) => {
       }
     }
 
-    // Phone validation
-
     if (
       updates.phone !== undefined &&
       !/^[6-9]\d{9}$/.test(updates.phone)
@@ -212,8 +182,6 @@ const updateEmployee = async (req, res, next) => {
         message: "Invalid Indian mobile number",
       });
     }
-
-    // Salary validation
 
     if (body.salary !== undefined) {
 
@@ -247,8 +215,6 @@ const updateEmployee = async (req, res, next) => {
       updates.salary = salary;
     }
 
-    // Joining date validation
-
     if (body.joiningDate !== undefined) {
 
       if (!isValidDate(body.joiningDate)) {
@@ -262,8 +228,6 @@ const updateEmployee = async (req, res, next) => {
         body.joiningDate
       );
     }
-
-    // Date of birth validation
 
     if (body.dateOfBirth !== undefined) {
 
@@ -289,8 +253,6 @@ const updateEmployee = async (req, res, next) => {
       }
     }
 
-    // Compare joining date and birth date
-
     const finalJoiningDate =
       updates.joiningDate || employee.joiningDate;
 
@@ -308,8 +270,6 @@ const updateEmployee = async (req, res, next) => {
         message: "Date of birth must be before joining date",
       });
     }
-
-    // Address and emergency contact update
 
     const nestedFields = {
       address: [
@@ -371,11 +331,7 @@ const updateEmployee = async (req, res, next) => {
       });
     }
 
-    // Track who updated employee
-
     updates.updatedBy = req.user._id;
-
-    // Update employee
 
     const updateQuery = Employee.findOneAndUpdate(
       {
@@ -394,8 +350,6 @@ const updateEmployee = async (req, res, next) => {
         runValidators: true,
       }
     );
-
-    // Only admin can receive salary
 
     if (req.user.role === "admin") {
       updateQuery.select("+salary");
@@ -441,12 +395,6 @@ const updateEmployee = async (req, res, next) => {
     next(error);
   }
 };
-
-// ========================================
-// SOFT DELETE EMPLOYEE
-// DELETE /api/employees/:id
-// ACCESS: ADMIN ONLY
-// ========================================
 
 const deleteEmployee = async (req, res, next) => {
   try {
@@ -508,12 +456,6 @@ const deleteEmployee = async (req, res, next) => {
     next(error);
   }
 };
-
-// ========================================
-// GET DELETED EMPLOYEES
-// GET /api/employees/deleted
-// ACCESS: ADMIN ONLY
-// ========================================
 
 const getDeletedEmployees = async (req, res, next) => {
   try {
@@ -608,12 +550,6 @@ const getDeletedEmployees = async (req, res, next) => {
   }
 };
 
-// ========================================
-// RESTORE EMPLOYEE
-// PATCH /api/employees/:id/restore
-// ACCESS: ADMIN ONLY
-// ========================================
-
 const restoreEmployee = async (req, res, next) => {
   try {
 
@@ -672,10 +608,6 @@ const restoreEmployee = async (req, res, next) => {
     next(error);
   }
 };
-
-// ========================================
-// EXPORT CONTROLLERS
-// ========================================
 
 module.exports = {
   updateEmployee,

@@ -50,8 +50,6 @@ function ApplyLeaveModal({
 
   const currentYear = new Date().getFullYear();
 
-  // Open Modal
-
   useEffect(() => {
 
     const dialog = dialogRef.current;
@@ -66,23 +64,17 @@ function ApplyLeaveModal({
 
   }, []);
 
-  // Eligible Employees
-
   const eligibleEmployees = employees.filter(
 
     (employee) => employee.status !== "Inactive"
 
   );
 
-  // Selected Employee
-
   const selectedEmployee = eligibleEmployees.find(
 
     (employee) => employee.id === formData.employeeId
 
   );
-
-  // Automatic Leave Days Calculation
 
   const totalDays = calculateLeaveDays(
 
@@ -91,8 +83,6 @@ function ApplyLeaveModal({
     formData.endDate
 
   );
-
-  // Available Balance
 
   const balance =
 
@@ -106,8 +96,6 @@ function ApplyLeaveModal({
         )
 
       : null;
-
-  // Handle Form Changes
 
   function handleChange(e) {
 
@@ -124,8 +112,6 @@ function ApplyLeaveModal({
     setError("");
 
   }
-
-  // Submit Leave Request
 
   function handleSubmit(e) {
 
@@ -211,8 +197,6 @@ function ApplyLeaveModal({
 
     }
 
-    // Check Overlapping Leave Requests
-
     const overlappingLeave = leaves.some(
 
       (leave) =>
@@ -247,8 +231,6 @@ function ApplyLeaveModal({
 
     }
 
-    // Generate Leave ID
-
     const highestId = leaves.reduce(
 
       (max, leave) =>
@@ -265,8 +247,6 @@ function ApplyLeaveModal({
     const leaveId =
 
       "LV" + String(highestId + 1).padStart(3, "0");
-
-    // Create Leave Object
 
     const newLeave = {
 
@@ -319,8 +299,6 @@ function ApplyLeaveModal({
       className="m-auto w-[95%] max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
     >
 
-      {/* Modal Header */}
-
       <div className="flex items-center justify-between p-6 border-b border-slate-200 sticky top-0 bg-white z-10">
 
         <div className="flex items-center gap-4">
@@ -368,15 +346,11 @@ function ApplyLeaveModal({
 
       </div>
 
-      {/* Leave Form */}
-
       <form
         onSubmit={handleSubmit}
         className="p-6 space-y-5"
         noValidate
       >
-
-        {/* Error Message */}
 
         {error && (
 
@@ -392,8 +366,6 @@ function ApplyLeaveModal({
           </div>
 
         )}
-
-        {/* Employee Selection */}
 
         <div>
 
@@ -435,8 +407,6 @@ function ApplyLeaveModal({
 
         </div>
 
-        {/* Leave Type */}
-
         <div>
 
           <label htmlFor="leaveType" className={labelStyle}>
@@ -474,8 +444,6 @@ function ApplyLeaveModal({
 
         </div>
 
-        {/* Available Balance */}
-
         {balance && (
 
           <div className="flex items-center justify-between p-4 bg-emerald-50 border border-emerald-100 rounded-xl">
@@ -495,8 +463,6 @@ function ApplyLeaveModal({
           </div>
 
         )}
-
-        {/* Date Selection */}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
@@ -546,8 +512,6 @@ function ApplyLeaveModal({
 
         </div>
 
-        {/* Automatic Leave Calculation */}
-
         <div className="flex items-center justify-between bg-blue-50 border border-blue-100 p-4 rounded-xl">
 
           <div className="flex items-center gap-3">
@@ -569,8 +533,6 @@ function ApplyLeaveModal({
           </span>
 
         </div>
-
-        {/* Leave Reason */}
 
         <div>
 
@@ -599,8 +561,6 @@ function ApplyLeaveModal({
           </p>
 
         </div>
-
-        {/* Footer */}
 
         <div className="flex flex-wrap justify-end gap-3 pt-5 border-t border-slate-200">
 

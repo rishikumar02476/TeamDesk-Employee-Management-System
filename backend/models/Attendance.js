@@ -1,13 +1,7 @@
 const mongoose = require("mongoose");
 
-// ========================================
-// ATTENDANCE SCHEMA
-// ========================================
-
 const attendanceSchema = new mongoose.Schema(
   {
-    // Employee reference
-
     employee: {
       type: mongoose.Schema.Types.ObjectId,
 
@@ -19,8 +13,6 @@ const attendanceSchema = new mongoose.Schema(
       ],
     },
 
-    // Company Employee ID
-
     employeeId: {
       type: String,
 
@@ -30,8 +22,6 @@ const attendanceSchema = new mongoose.Schema(
 
       trim: true,
     },
-
-    // Attendance date in IST
 
     date: {
       type: String,
@@ -44,23 +34,17 @@ const attendanceSchema = new mongoose.Schema(
       ],
     },
 
-    // Check-in time
-
     checkIn: {
       type: Date,
 
       default: null,
     },
 
-    // Check-out time
-
     checkOut: {
       type: Date,
 
       default: null,
     },
-
-    // Attendance status
 
     status: {
       type: String,
@@ -77,8 +61,6 @@ const attendanceSchema = new mongoose.Schema(
       required: true,
     },
 
-    // Working minutes
-
     workingMinutes: {
       type: Number,
 
@@ -87,8 +69,6 @@ const attendanceSchema = new mongoose.Schema(
       min: 0,
     },
 
-    // Overtime minutes
-
     overtimeMinutes: {
       type: Number,
 
@@ -96,8 +76,6 @@ const attendanceSchema = new mongoose.Schema(
 
       min: 0,
     },
-
-    // Late arrival
 
     isLate: {
       type: Boolean,
@@ -113,8 +91,6 @@ const attendanceSchema = new mongoose.Schema(
       min: 0,
     },
 
-    // Work mode
-
     workMode: {
       type: String,
 
@@ -126,8 +102,6 @@ const attendanceSchema = new mongoose.Schema(
 
       default: "Onsite",
     },
-
-    // Remarks
 
     remarks: {
       type: String,
@@ -142,8 +116,6 @@ const attendanceSchema = new mongoose.Schema(
       ],
     },
 
-    // Check-in recorded by
-
     checkedInBy: {
       type: mongoose.Schema.Types.ObjectId,
 
@@ -151,8 +123,6 @@ const attendanceSchema = new mongoose.Schema(
 
       default: null,
     },
-
-    // Check-out recorded by
 
     checkedOutBy: {
       type: mongoose.Schema.Types.ObjectId,
@@ -168,10 +138,6 @@ const attendanceSchema = new mongoose.Schema(
   }
 );
 
-// ========================================
-// PREVENT DUPLICATE ATTENDANCE
-// ========================================
-
 attendanceSchema.index(
   {
     employee: 1,
@@ -183,10 +149,6 @@ attendanceSchema.index(
   }
 );
 
-// ========================================
-// ATTENDANCE QUERY INDEXES
-// ========================================
-
 attendanceSchema.index({
   date: 1,
   status: 1,
@@ -196,10 +158,6 @@ attendanceSchema.index({
   employeeId: 1,
   date: -1,
 });
-
-// ========================================
-// PREVENT MULTIPLE OPEN SHIFTS
-// ========================================
 
 attendanceSchema.index(
   {
@@ -215,10 +173,6 @@ attendanceSchema.index(
   }
 );
 
-// ========================================
-// REMOVE INTERNAL FIELDS
-// ========================================
-
 attendanceSchema.set("toJSON", {
   transform: function (doc, ret) {
 
@@ -227,10 +181,6 @@ attendanceSchema.set("toJSON", {
     return ret;
   },
 });
-
-// ========================================
-// CREATE ATTENDANCE MODEL
-// ========================================
 
 const Attendance = mongoose.model(
   "Attendance",

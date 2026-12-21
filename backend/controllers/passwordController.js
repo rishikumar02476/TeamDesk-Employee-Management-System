@@ -10,10 +10,6 @@ const User = require("../models/User");
 
 const Session = require("../models/Session");
 
-// ========================================
-// ERROR RESPONSE
-// ========================================
-
 function fail(res, message) {
 
   return res.status(400).json({
@@ -26,10 +22,6 @@ function fail(res, message) {
 
 }
 
-// ========================================
-// CLEAN EMAIL
-// ========================================
-
 function cleanEmail(value) {
 
   return typeof value === "string"
@@ -39,10 +31,6 @@ function cleanEmail(value) {
     : "";
 
 }
-
-// ========================================
-// SECURE OTP HASH
-// ========================================
 
 function hashOTP(email, code) {
 
@@ -66,15 +54,9 @@ function hashOTP(email, code) {
 
 }
 
-// ========================================
-// SEND PASSWORD RESET EMAIL
-// ========================================
-
 async function sendCode(email) {
 
   const now = Date.now();
-
-  // Generate 6-digit OTP
 
   const code = crypto
 
@@ -89,8 +71,6 @@ async function sendCode(email) {
     code
 
   );
-
-  // Find active user and check cooldown
 
   const user = await User.findOneAndUpdate(
 
@@ -148,15 +128,11 @@ async function sendCode(email) {
 
   );
 
-  // Do not reveal whether account exists
-
   if (!user) return;
 
   try {
 
     const transporter = mail;
-
-    // Send OTP email
 
     await transporter.sendMail({
 
@@ -305,8 +281,6 @@ async function sendCode(email) {
 
   } catch (error) {
 
-    // Invalidate undelivered OTP
-
     await User.updateOne(
 
       {
@@ -335,11 +309,6 @@ async function sendCode(email) {
 
 }
 
-// ========================================
-// FORGOT PASSWORD
-// POST /api/auth/forgot-password
-// ========================================
-
 function forgot(req, res) {
 
   const email = cleanEmail(
@@ -347,8 +316,6 @@ function forgot(req, res) {
     req.body?.email
 
   );
-
-  // Validate email
 
   if (
 
@@ -367,8 +334,6 @@ function forgot(req, res) {
     );
 
   }
-
-  // Check email configuration
 
   if (
 
@@ -391,9 +356,6 @@ function forgot(req, res) {
 
   }
 
-  // Same response for registered
-  // and unregistered email addresses
-
   res.status(202).json({
 
     success: true,
@@ -402,8 +364,6 @@ function forgot(req, res) {
       "If your account is active, check your email for a verification code.",
 
   });
-
-  // Send email in background
 
   setImmediate(() => {
 
@@ -422,11 +382,6 @@ function forgot(req, res) {
   });
 
 }
-
-// ========================================
-// VERIFY OTP AND RESET PASSWORD
-// POST /api/auth/reset-password
-// ========================================
 
 async function reset(req, res, next) {
 
@@ -458,8 +413,6 @@ async function reset(req, res, next) {
 
     );
 
-    // Validate OTP
-
     if (
 
       !email ||
@@ -473,8 +426,6 @@ async function reset(req, res, next) {
       return invalid();
 
     }
-
-    // Password validation
 
     if (
 
@@ -495,8 +446,6 @@ async function reset(req, res, next) {
       );
 
     }
-
-    // Check OTP expiry and attempts
 
     const user = await User.findOneAndUpdate(
 
@@ -550,8 +499,6 @@ async function reset(req, res, next) {
 
     }
 
-    // Hash entered OTP
-
     const enteredHash = hashOTP(
 
       email,
@@ -559,8 +506,6 @@ async function reset(req, res, next) {
       otp
 
     );
-
-    // Secure comparison
 
     const correctOTP = crypto.timingSafeEqual(
 
@@ -576,8 +521,6 @@ async function reset(req, res, next) {
 
     }
 
-    // Hash new password
-
     const passwordHash = await bcrypt.hash(
 
       password,
@@ -591,10 +534,6 @@ async function reset(req, res, next) {
       "OTP expired or already consumed"
 
     );
-
-    // ====================================
-    // UPDATE PASSWORD AND REVOKE SESSIONS
-    // ====================================
 
     try {
 
@@ -656,8 +595,6 @@ async function reset(req, res, next) {
 
           }
 
-          // Logout previous browser sessions
-
           await Session.deleteMany(
 
             {
@@ -702,10 +639,6 @@ async function reset(req, res, next) {
   }
 
 }
-
-// ========================================
-// EXPORT
-// ========================================
 
 module.exports = {
 

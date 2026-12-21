@@ -88,8 +88,6 @@ function calculateDays(start, end) {
   return count;
 }
 
-// Reusable Modal
-
 function Modal({ children, onClose, busy, title }) {
   const ref = useRef(null);
 
@@ -135,8 +133,6 @@ function Modal({ children, onClose, busy, title }) {
     </dialog>
   );
 }
-
-// Main Leave Page
 
 function Leave() {
   const { user } = useAuth();
@@ -189,8 +185,6 @@ function Leave() {
     (employee) => employee.id === selectedId
   );
 
-  // Leave List
-
   const requests = useApiData(getLeaves, {
     status,
     leaveType: type,
@@ -199,15 +193,11 @@ function Leave() {
     limit: 10,
   });
 
-  // Statistics
-
   const statistics = useApiData(
     getLeaveStats,
     { year },
     isManagement
   );
-
-  // Leave Balance
 
   const balance = useApiData(
     getLeaveBalance,
@@ -219,8 +209,6 @@ function Leave() {
     },
     !isManagement || Boolean(selectedId)
   );
-
-  // Application Balance
 
   const applicationBalance = useApiData(
     getLeaveBalance,
@@ -291,8 +279,6 @@ function Leave() {
 
     setError("");
   }
-
-  // Apply Leave
 
   async function handleApply(event) {
     event.preventDefault();
@@ -389,8 +375,6 @@ function Leave() {
       setBusy(false);
     }
   }
-
-  // Review and Cancel
 
   function openAction(leave, newStatus) {
     setAction({
@@ -490,8 +474,6 @@ function Leave() {
 
   return (
     <div className="p-4 md:p-6 lg:p-8">
-
-      {/* Apply Leave Modal */}
 
       {showApply && (
         <Modal
@@ -697,8 +679,6 @@ function Leave() {
         </Modal>
       )}
 
-      {/* Leave Action Modal */}
-
       {action && (
         <Modal
           title={
@@ -802,8 +782,6 @@ function Leave() {
         </Modal>
       )}
 
-      {/* Header */}
-
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-8">
 
         <div>
@@ -846,8 +824,6 @@ function Leave() {
         </div>
 
       </div>
-
-      {/* Statistics */}
 
       {isManagement && (
         <>
@@ -902,8 +878,6 @@ function Leave() {
 
         </>
       )}
-
-      {/* Leave Balance */}
 
       <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm mb-8">
 
@@ -1049,8 +1023,6 @@ function Leave() {
         )}
 
       </div>
-
-      {/* Leave Requests */}
 
       <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
 
@@ -1328,8 +1300,6 @@ function Leave() {
 
           </div>
         )}
-
-        {/* Pagination */}
 
         {pagination && (
           <div className="flex items-center justify-between flex-wrap gap-4 p-5 border-t border-slate-200">

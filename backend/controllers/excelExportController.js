@@ -20,17 +20,9 @@ const {
   getIndianDate,
 } = require("../utils/attendanceUtils");
 
-// ========================================
-// EXPORT CONFIGURATION
-// ========================================
-
 const PAGE_SIZE = 100;
 
 const MAX_EXPORT_RECORDS = 10000;
-
-// ========================================
-// DATE FORMAT HELPER
-// ========================================
 
 const formatDate = (date) => {
 
@@ -57,10 +49,6 @@ const formatDate = (date) => {
     }
   ).format(parsedDate);
 };
-
-// ========================================
-// EMPLOYEE REPORT COLUMNS
-// ========================================
 
 const employeeColumns = [
 
@@ -93,10 +81,6 @@ const employeeColumns = [
     status: true,
   },
 ];
-
-// ========================================
-// ATTENDANCE REPORT COLUMNS
-// ========================================
 
 const attendanceColumns = [
 
@@ -143,10 +127,6 @@ const attendanceColumns = [
   },
 ];
 
-// ========================================
-// LEAVE REPORT COLUMNS
-// ========================================
-
 const leaveColumns = [
 
   { header: "S.No", key: "serialNo" },
@@ -181,10 +161,6 @@ const leaveColumns = [
     status: true,
   },
 ];
-
-// ========================================
-// PAYROLL REPORT COLUMNS
-// ========================================
 
 const payrollColumns = [
 
@@ -255,10 +231,6 @@ const payrollColumns = [
   },
 ];
 
-// ========================================
-// DEPARTMENT REPORT COLUMNS
-// ========================================
-
 const departmentColumns = [
 
   { header: "S.No", key: "serialNo" },
@@ -300,11 +272,6 @@ const departmentColumns = [
     status: true,
   },
 ];
-
-// ========================================
-// READ ONE REPORT PAGE
-// REUSE STEP 44 REPORT CONTROLLERS
-// ========================================
 
 const readReportPage = async (
   controller,
@@ -387,10 +354,6 @@ const readReportPage = async (
   return result;
 };
 
-// ========================================
-// FETCH ALL FILTERED REPORT PAGES
-// ========================================
-
 const fetchCompleteReport = async (
   controller,
   dataKey,
@@ -414,8 +377,6 @@ const fetchCompleteReport = async (
     totalPages,
   } = firstPage.pagination;
 
-  // Protect server memory
-
   if (totalRecords > MAX_EXPORT_RECORDS) {
 
     const error = new Error(
@@ -430,8 +391,6 @@ const fetchCompleteReport = async (
   const records = [
     ...firstPage[dataKey],
   ];
-
-  // Fetch remaining pages
 
   for (
     let page = 2;
@@ -490,10 +449,6 @@ const fetchCompleteReport = async (
   };
 };
 
-// ========================================
-// SEND EXCEL FILE
-// ========================================
-
 const sendExcelFile = async ({
 
   req,
@@ -518,8 +473,6 @@ const sendExcelFile = async ({
 
   const query = {};
 
-  // Copy only supported filters
-
   for (const key of allowedFilters) {
 
     if (req.query[key] !== undefined) {
@@ -527,8 +480,6 @@ const sendExcelFile = async ({
       query[key] = req.query[key];
     }
   }
-
-  // Fetch complete filtered report
 
   const report = await fetchCompleteReport(
 
@@ -541,8 +492,6 @@ const sendExcelFile = async ({
     req.user
   );
 
-  // Prepare Excel rows
-
   const rows = report.records.map(
     (record, index) => ({
 
@@ -551,8 +500,6 @@ const sendExcelFile = async ({
       ...transform(record),
     })
   );
-
-  // Generate Excel file
 
   const buffer = await generateExcel({
 
@@ -612,10 +559,6 @@ const sendExcelFile = async ({
   return res.status(200).send(buffer);
 };
 
-// ========================================
-// EXPORT ERROR HANDLER
-// ========================================
-
 const handleExportError = (
   error,
   res,
@@ -636,10 +579,6 @@ const handleExportError = (
 
   next(error);
 };
-
-// ========================================
-// EXPORT EMPLOYEE REPORT
-// ========================================
 
 const exportEmployeesExcel = async (
   req,
@@ -718,10 +657,6 @@ const exportEmployeesExcel = async (
     );
   }
 };
-
-// ========================================
-// EXPORT ATTENDANCE REPORT
-// ========================================
 
 const exportAttendanceExcel = async (
   req,
@@ -807,10 +742,6 @@ const exportAttendanceExcel = async (
   }
 };
 
-// ========================================
-// EXPORT LEAVE REPORT
-// ========================================
-
 const exportLeavesExcel = async (
   req,
   res,
@@ -890,11 +821,6 @@ const exportLeavesExcel = async (
     );
   }
 };
-
-// ========================================
-// EXPORT PAYROLL REPORT
-// ADMIN ONLY
-// ========================================
 
 const exportPayrollExcel = async (
   req,
@@ -986,10 +912,6 @@ const exportPayrollExcel = async (
   }
 };
 
-// ========================================
-// EXPORT DEPARTMENT REPORT
-// ========================================
-
 const exportDepartmentsExcel = async (
   req,
   res,
@@ -1058,10 +980,6 @@ const exportDepartmentsExcel = async (
     );
   }
 };
-
-// ========================================
-// EXPORT CONTROLLERS
-// ========================================
 
 module.exports = {
 

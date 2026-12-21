@@ -29,8 +29,6 @@ function Sidebar() {
 
   const navigate = useNavigate();
 
-  // User Information
-
   const userName = user?.name?.trim() || "User";
 
   const role = user?.role?.toLowerCase();
@@ -49,8 +47,6 @@ function Sidebar() {
     .map((word) => word[0])
     .join("")
     .toUpperCase();
-
-  // Role Based Menu Items
 
   const menuItems = [
     {
@@ -114,8 +110,6 @@ function Sidebar() {
     item.roles.includes(role)
   );
 
-  // Logout
-
   function handleLogout() {
     logout();
 
@@ -132,8 +126,6 @@ function Sidebar() {
         transition-all duration-300
       `}
     >
-
-      {/* Logo Section */}
 
       <div
         className={`
@@ -192,8 +184,6 @@ function Sidebar() {
 
       </div>
 
-      {/* Menu Section */}
-
       <nav className="flex-1 overflow-y-auto px-3 py-5 space-y-2">
 
         {!collapsed && (
@@ -247,8 +237,6 @@ function Sidebar() {
 
       </nav>
 
-      {/* User Profile Section */}
-
       <div className="border-t border-slate-700 p-4">
 
         <div
@@ -288,8 +276,6 @@ function Sidebar() {
           )}
 
         </div>
-
-        {/* Working Logout Button */}
 
         <button
           type="button"

@@ -39,8 +39,6 @@ import {
   getAttendanceError,
 } from "../services/attendanceService";
 
-// India Date
-
 function getIndiaDate() {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata",
@@ -50,8 +48,6 @@ function getIndiaDate() {
   }).format(new Date());
 }
 
-// Monthly Report Request
-
 function monthlyRequest(params, signal) {
   return getMonthlyAttendance(
     params.employeeId,
@@ -59,8 +55,6 @@ function monthlyRequest(params, signal) {
     signal
   );
 }
-
-// History Request
 
 function historyRequest(params, signal) {
   return getAttendanceHistory(
@@ -129,8 +123,6 @@ function Attendance() {
   const [reportType, setReportType] =
     useState("monthly");
 
-  // Digital Clock
-
   useEffect(() => {
     const timer = setInterval(() => {
       setClock(new Date());
@@ -140,8 +132,6 @@ function Attendance() {
 
     return () => clearInterval(timer);
   }, []);
-
-  // Debounced Search
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -222,8 +212,6 @@ function Attendance() {
     ),
   ].filter(Boolean).sort();
 
-  // Refresh
-
   function refreshAttendance() {
     if (isManagement) {
       daily.reload();
@@ -239,8 +227,6 @@ function Attendance() {
       history.reload();
     }
   }
-
-  // Check In / Check Out
 
   async function handleAttendance(record, action) {
     if (busy) return;
@@ -367,8 +353,6 @@ function Attendance() {
   return (
     <div className="p-4 md:p-6 lg:p-8">
 
-      {/* Header */}
-
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-8">
 
         <div>
@@ -423,8 +407,6 @@ function Attendance() {
         </div>
 
       </div>
-
-      {/* Attendance Banner */}
 
       <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-blue-900 to-blue-600 p-7 lg:p-9 rounded-2xl mb-7 text-white">
 
@@ -505,8 +487,6 @@ function Attendance() {
 
       </div>
 
-      {/* Statistics */}
-
       {isManagement && (
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 mb-7">
 
@@ -542,8 +522,6 @@ function Attendance() {
         </p>
       )}
 
-      {/* Attendance Records */}
-
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
 
         <div className="p-6 border-b border-slate-200">
@@ -559,8 +537,6 @@ function Attendance() {
           </p>
 
         </div>
-
-        {/* Filters */}
 
         {isManagement && (
           <div className="flex flex-wrap gap-3 p-5 border-b border-slate-200">
@@ -642,8 +618,6 @@ function Attendance() {
 
           </div>
         )}
-
-        {/* Loading and Errors */}
 
         {currentRequest.loading ? (
           <div className="p-14 flex justify-center">
@@ -823,8 +797,6 @@ function Attendance() {
           </div>
         )}
 
-        {/* Pagination */}
-
         {isManagement && pagination && (
           <div className="flex items-center justify-between flex-wrap gap-4 p-5 border-t border-slate-200">
 
@@ -860,8 +832,6 @@ function Attendance() {
         )}
 
       </div>
-
-      {/* Employee Attendance Report */}
 
       {selectedEmployee && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">

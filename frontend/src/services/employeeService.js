@@ -1,14 +1,6 @@
 import api from "../config/api";
 
-// ==========================================
-// EMPLOYEE API BASE URL
-// ==========================================
-
 const BASE_URL = "/employees";
-
-// ==========================================
-// GET ALL EMPLOYEES
-// ==========================================
 
 export const getEmployees = async (
   params = {},
@@ -22,10 +14,6 @@ export const getEmployees = async (
   return response.data;
 };
 
-// ==========================================
-// GET SINGLE EMPLOYEE
-// ==========================================
-
 export const getEmployeeById = async (
   id,
   signal
@@ -38,10 +26,6 @@ export const getEmployeeById = async (
   return response.data;
 };
 
-// ==========================================
-// CREATE EMPLOYEE
-// ==========================================
-
 export const createEmployee = async (
   employeeData
 ) => {
@@ -52,10 +36,6 @@ export const createEmployee = async (
 
   return response.data;
 };
-
-// ==========================================
-// UPDATE EMPLOYEE
-// ==========================================
 
 export const updateEmployee = async (
   id,
@@ -69,10 +49,6 @@ export const updateEmployee = async (
   return response.data;
 };
 
-// ==========================================
-// SOFT DELETE EMPLOYEE
-// ==========================================
-
 export const deleteEmployee = async (id) => {
   const response = await api.delete(
     `${BASE_URL}/${encodeURIComponent(id)}`
@@ -80,10 +56,6 @@ export const deleteEmployee = async (id) => {
 
   return response.data;
 };
-
-// ==========================================
-// GET DELETED EMPLOYEES
-// ==========================================
 
 export const getDeletedEmployees = async (
   params = {},
@@ -100,10 +72,6 @@ export const getDeletedEmployees = async (
   return response.data;
 };
 
-// ==========================================
-// RESTORE EMPLOYEE
-// ==========================================
-
 export const restoreEmployee = async (id) => {
   const response = await api.patch(
     `${BASE_URL}/${encodeURIComponent(id)}/restore`
@@ -112,10 +80,6 @@ export const restoreEmployee = async (id) => {
   return response.data;
 };
 
-// ==========================================
-// GET EMPLOYEE STATISTICS
-// ==========================================
-
 export const getEmployeeStats = async () => {
   const response = await api.get(
     `${BASE_URL}/stats`
@@ -123,10 +87,6 @@ export const getEmployeeStats = async () => {
 
   return response.data;
 };
-
-// ==========================================
-// HANDLE BACKEND ERRORS
-// ==========================================
 
 export function errorMessage(error) {
   const response = error.response?.data;
@@ -159,10 +119,6 @@ export function errorMessage(error) {
   );
 }
 
-// ==========================================
-// FORMAT EMPLOYEE DATA FOR FRONTEND
-// ==========================================
-
 export function asEmployee(
   employee,
   isAdmin = false
@@ -180,16 +136,12 @@ export function asEmployee(
 
   const name = employee.name.trim();
 
-  // Generate Avatar
-
   const avatar = name
     .split(/\s+/)
     .slice(0, 2)
     .map((word) => word[0])
     .join("")
     .toUpperCase();
-
-  // Format Salary
 
   const salary =
     isAdmin &&
@@ -241,10 +193,6 @@ export function asEmployee(
   };
 }
 
-// ==========================================
-// LOAD SINGLE EMPLOYEE PROFILE
-// ==========================================
-
 export async function loadProfile(
   id,
   isAdmin = false,
@@ -263,10 +211,6 @@ export async function loadProfile(
 
   return asEmployee(employee, isAdmin);
 }
-
-// ==========================================
-// LOAD EMPLOYEE DIRECTORY
-// ==========================================
 
 export async function loadDirectory({
   deleted = false,
@@ -333,8 +277,6 @@ export async function loadDirectory({
 
     const previousSize = employeeMap.size;
 
-    // Format and store employees
-
     employees.forEach((employee) => {
       const formattedEmployee = asEmployee(
         employee,
@@ -347,8 +289,6 @@ export async function loadDirectory({
       );
     });
 
-    // Prevent repeated API pages
-
     if (
       employees.length > 0 &&
       employeeMap.size === previousSize
@@ -357,8 +297,6 @@ export async function loadDirectory({
         "Repeated employee page received."
       );
     }
-
-    // Check remaining pages
 
     let morePages;
 

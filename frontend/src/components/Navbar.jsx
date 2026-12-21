@@ -50,10 +50,6 @@ function Navbar({ employees = [] }) {
 
   const [search, setSearch] = useState("");
 
-  // ======================================
-  // USER INFORMATION
-  // ======================================
-
   const initials = user.name
 
     .trim()
@@ -78,10 +74,6 @@ function Navbar({ employees = [] }) {
 
   };
 
-  // ======================================
-  // CURRENT DATE
-  // ======================================
-
   const today = new Date().toLocaleDateString(
 
     "en-IN",
@@ -102,10 +94,6 @@ function Navbar({ employees = [] }) {
 
   );
 
-  // ======================================
-  // EMPLOYEE SEARCH
-  // ======================================
-
   const keyword = search.trim().toLowerCase();
 
   const matches = employees
@@ -123,10 +111,6 @@ function Navbar({ employees = [] }) {
 
     .slice(0, 6);
 
-  // ======================================
-  // ACTIVITIES
-  // ======================================
-
   const feed = useRead(
 
     isManagement && menu === "bell"
@@ -136,10 +120,6 @@ function Navbar({ employees = [] }) {
       : null
 
   );
-
-  // ======================================
-  // DROPDOWN DESIGN
-  // ======================================
 
   const dropdown = `
     absolute top-full mt-3
@@ -208,8 +188,6 @@ function Navbar({ employees = [] }) {
       }}
 
     >
-
-      {/* Employee Search */}
 
       {isManagement ? (
 
@@ -315,8 +293,6 @@ function Navbar({ employees = [] }) {
 
       )}
 
-      {/* Date */}
-
       <div className="ml-auto hidden xl:flex items-center gap-2 text-slate-700 whitespace-nowrap">
 
         <CalendarDays size={19} />
@@ -328,8 +304,6 @@ function Navbar({ employees = [] }) {
         </span>
 
       </div>
-
-      {/* Notification Bell */}
 
       {isManagement && (
 
@@ -352,8 +326,6 @@ function Navbar({ employees = [] }) {
         </button>
 
       )}
-
-      {/* Notification Dropdown */}
 
       {menu === "bell" && (
 
@@ -420,11 +392,7 @@ function Navbar({ employees = [] }) {
 
       )}
 
-      {/* Divider */}
-
       <div className="hidden md:block h-9 w-px bg-slate-200" />
-
-      {/* Profile Button */}
 
       <button
 
@@ -497,8 +465,6 @@ function Navbar({ employees = [] }) {
         />
 
       </button>
-
-      {/* Profile Dropdown */}
 
       {menu === "profile" && (
 

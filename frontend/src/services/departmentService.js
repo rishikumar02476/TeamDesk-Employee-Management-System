@@ -2,8 +2,6 @@ import api from "../config/api";
 
 const BASE_URL = "/departments";
 
-// Get Departments
-
 export async function getDepartments(
   params = {},
   signal
@@ -16,8 +14,6 @@ export async function getDepartments(
   return response.data;
 }
 
-// Get Single Department
-
 export async function getDepartmentById(id) {
   const response = await api.get(
     `${BASE_URL}/${encodeURIComponent(id)}`
@@ -25,8 +21,6 @@ export async function getDepartmentById(id) {
 
   return response.data;
 }
-
-// Create Department
 
 export async function createDepartment(data) {
   const response = await api.post(
@@ -37,8 +31,6 @@ export async function createDepartment(data) {
   return response.data;
 }
 
-// Update Department
-
 export async function updateDepartment(id, data) {
   const response = await api.patch(
     `${BASE_URL}/${encodeURIComponent(id)}`,
@@ -48,8 +40,6 @@ export async function updateDepartment(id, data) {
   return response.data;
 }
 
-// Delete Department
-
 export async function deleteDepartment(id) {
   const response = await api.delete(
     `${BASE_URL}/${encodeURIComponent(id)}`
@@ -57,8 +47,6 @@ export async function deleteDepartment(id) {
 
   return response.data;
 }
-
-// Deleted Departments
 
 export async function getDeletedDepartments(
   params = {},
@@ -75,8 +63,6 @@ export async function getDeletedDepartments(
   return response.data;
 }
 
-// Restore Department
-
 export async function restoreDepartment(id) {
   const response = await api.patch(
     `${BASE_URL}/${encodeURIComponent(id)}/restore`
@@ -84,8 +70,6 @@ export async function restoreDepartment(id) {
 
   return response.data;
 }
-
-// Department Statistics
 
 export async function getDepartmentStats(signal) {
   const response = await api.get(
@@ -95,8 +79,6 @@ export async function getDepartmentStats(signal) {
 
   return response.data;
 }
-
-// Load All Department Pages
 
 export async function loadDepartments(
   deleted = false,
@@ -150,8 +132,6 @@ export async function loadDepartments(
 
   throw new Error("Department page limit exceeded.");
 }
-
-// Error Handling
 
 export function getDepartmentError(error) {
   const response = error.response?.data;

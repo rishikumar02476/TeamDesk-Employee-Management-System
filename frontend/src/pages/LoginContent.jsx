@@ -180,7 +180,6 @@ function Login() {
           );
         }
       } catch {
-        // Login remains available if storage is disabled.
       }
 
       navigate(destination, {
@@ -228,8 +227,6 @@ function Login() {
 
   return (
     <div className="min-h-screen flex bg-white text-slate-900">
-
-      {/* Custom Animations */}
 
       <style>
         {`
@@ -309,10 +306,6 @@ function Login() {
         `}
       </style>
 
-      {/* ===================================== */}
-      {/* LEFT BRANDING SECTION */}
-      {/* ===================================== */}
-
       <section
         className="
           hidden lg:flex lg:w-[52%]
@@ -327,23 +320,15 @@ function Login() {
         }}
       >
 
-        {/* Background Grid */}
-
         <div className="absolute inset-0 teamdesk-grid" />
-
-        {/* Background Glow */}
 
         <div className="absolute -top-44 -right-40 w-[550px] h-[550px] bg-blue-500/20 blur-3xl rounded-full" />
 
         <div className="absolute -bottom-48 -left-44 w-[550px] h-[550px] bg-indigo-500/20 blur-3xl rounded-full" />
 
-        {/* Decorative Circles */}
-
         <div className="absolute right-[-240px] top-[10%] w-[650px] h-[650px] rounded-full border border-white/5" />
 
         <div className="absolute right-[-180px] top-[16%] w-[530px] h-[530px] rounded-full border border-white/5" />
-
-        {/* Brand Header */}
 
         <div className="relative z-10 flex items-center justify-between">
 
@@ -384,8 +369,6 @@ function Login() {
 
         </div>
 
-        {/* Main Branding Content */}
-
         <div className="relative z-10 py-10 teamdesk-fade">
 
           <div className="max-w-xl">
@@ -418,26 +401,16 @@ function Login() {
 
           </div>
 
-          {/* ===================================== */}
-          {/* MINI DASHBOARD ILLUSTRATION */}
-          {/* ===================================== */}
-
           <div
             aria-hidden="true"
             className="relative mt-10 max-w-[550px] mx-auto px-5"
           >
 
-            {/* Dashboard Glow */}
-
             <div className="absolute inset-4 bg-blue-400/20 rounded-3xl blur-3xl" />
-
-            {/* Dashboard Container */}
 
             <div className="relative rounded-2xl p-2 bg-white/10 border border-white/20 shadow-2xl backdrop-blur-md">
 
               <div className="bg-[#f5f7fb] rounded-xl overflow-hidden">
-
-                {/* Browser Header */}
 
                 <div className="flex items-center justify-between bg-white px-4 py-3 border-b border-slate-100">
 
@@ -482,11 +455,7 @@ function Login() {
 
                 </div>
 
-                {/* Mini Dashboard Layout */}
-
                 <div className="flex">
-
-                  {/* Mini Sidebar */}
 
                   <div className="w-12 bg-[#101828] flex flex-col items-center py-4 gap-4">
 
@@ -516,8 +485,6 @@ function Login() {
 
                   </div>
 
-                  {/* Mini Main Content */}
-
                   <div className="flex-1 min-w-0 p-4">
 
                     <div className="flex items-center justify-between mb-4">
@@ -545,8 +512,6 @@ function Login() {
                       </div>
 
                     </div>
-
-                    {/* Mini Statistics */}
 
                     <div className="grid grid-cols-3 gap-2">
 
@@ -610,8 +575,6 @@ function Login() {
                       })}
 
                     </div>
-
-                    {/* Mini Chart */}
 
                     <div className="bg-white border border-slate-100 rounded-xl mt-3 p-4">
 
@@ -693,8 +656,6 @@ function Login() {
 
             </div>
 
-            {/* Floating Attendance Card */}
-
             <div className="absolute -right-2 -top-5 bg-white rounded-2xl px-4 py-3 shadow-xl teamdesk-float">
 
               <div className="flex items-center gap-3">
@@ -727,8 +688,6 @@ function Login() {
               </div>
 
             </div>
-
-            {/* Floating Team Card */}
 
             <div className="absolute -bottom-5 left-0 bg-white rounded-2xl px-4 py-3 shadow-xl teamdesk-float-delay">
 
@@ -773,8 +732,6 @@ function Login() {
 
         </div>
 
-        {/* Left Footer */}
-
         <div className="relative z-10 flex items-center justify-between mt-5">
 
           <div className="flex items-center gap-2 text-slate-300">
@@ -797,13 +754,7 @@ function Login() {
 
       </section>
 
-      {/* ===================================== */}
-      {/* RIGHT LOGIN SECTION */}
-      {/* ===================================== */}
-
       <section className="w-full lg:w-[48%] bg-white flex flex-col justify-between px-6 sm:px-12 xl:px-20 py-8">
-
-        {/* Mobile Header */}
 
         <div className="flex items-center justify-between">
 
@@ -850,11 +801,7 @@ function Login() {
 
         </div>
 
-        {/* Login Form Container */}
-
         <div className="w-full max-w-md mx-auto py-10 teamdesk-fade">
-
-          {/* Login Icon */}
 
           <div className="w-16 h-16 bg-blue-50 border border-blue-100 rounded-2xl flex items-center justify-center mb-7">
 
@@ -864,8 +811,6 @@ function Login() {
             />
 
           </div>
-
-          {/* Heading */}
 
           <div className="mb-8">
 
@@ -882,8 +827,6 @@ function Login() {
             </p>
 
           </div>
-
-          {/* Error Message */}
 
           {error && (
             <div
@@ -905,8 +848,6 @@ function Login() {
             </div>
           )}
 
-          {/* Help Message */}
-
           {helpMessage && (
             <div
               role="status"
@@ -927,15 +868,11 @@ function Login() {
             </div>
           )}
 
-          {/* Login Form */}
-
           <form
             onSubmit={handleSubmit}
             className="space-y-5"
             noValidate
           >
-
-            {/* Email Address */}
 
             <div>
 
@@ -990,8 +927,6 @@ function Login() {
               </div>
 
             </div>
-
-            {/* Password */}
 
             <div>
 
@@ -1048,8 +983,6 @@ function Login() {
                   "
                 />
 
-                {/* Show Hide Password */}
-
                 <button
                   type="button"
                   onClick={() =>
@@ -1072,8 +1005,6 @@ function Login() {
                 </button>
 
               </div>
-
-              {/* Caps Lock Warning */}
 
               {capsLock && (
                 <div className="flex items-center gap-2 mt-2 text-orange-600 text-sm">
@@ -1102,8 +1033,6 @@ function Login() {
 
 </label>
 
-{/* Remember Email */}
-
             <div className="flex items-center justify-between gap-3 flex-wrap">
 
               <label className="flex items-center gap-2.5 cursor-pointer">
@@ -1123,7 +1052,6 @@ function Login() {
                           EMAIL_STORAGE_KEY
                         );
                       } catch {
-                        // Ignore unavailable browser storage.
                       }
                     }
                   }}
@@ -1137,8 +1065,6 @@ function Login() {
                 </span>
 
               </label>
-
-              {/* Forgot Password */}
 
               <button
                 type="button"
@@ -1155,8 +1081,6 @@ function Login() {
               </button>
 
             </div>
-
-            {/* Login Button */}
 
             <button
               type="submit"
@@ -1211,8 +1135,6 @@ function Login() {
 
           </form>
 
-          {/* Divider */}
-
           <div className="flex items-center gap-4 my-7">
 
             <div className="h-px bg-slate-200 flex-1" />
@@ -1226,8 +1148,6 @@ function Login() {
             <div className="h-px bg-slate-200 flex-1" />
 
           </div>
-
-          {/* OTP Login */}
 
           <button
             type="button"
@@ -1247,8 +1167,6 @@ function Login() {
             </span>
 
           </button>
-
-          {/* Create Account */}
 
           <div className="flex items-center justify-center flex-wrap gap-2 mt-7">
 
@@ -1275,8 +1193,6 @@ function Login() {
             </button>
 
           </div>
-
-          {/* Security Note */}
 
           <div className="mt-8 flex items-start gap-3 bg-slate-50 rounded-xl border border-slate-100 p-4">
 
@@ -1306,8 +1222,6 @@ function Login() {
 
         </div>
 
-        {/* Footer */}
-
         <footer className="text-center">
 
           <p className="text-xs text-slate-400 leading-5">
@@ -1328,8 +1242,6 @@ function Login() {
     </div>
   );
 }
-
-// Calendar icon for dashboard illustration
 
 function CalendarDaysIcon({ size = 20 }) {
   return <CalendarCheck size={size} />;

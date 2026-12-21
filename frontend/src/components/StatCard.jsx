@@ -17,8 +17,6 @@ function StatCard({
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
 
-      {/* Title and Icon */}
-
       <div className="flex items-center justify-between">
 
         <p className="text-slate-500 text-base font-medium">
@@ -39,8 +37,6 @@ function StatCard({
 
       </div>
 
-      {/* Total Value */}
-
       <div className="mt-5">
 
         <h2 className="text-4xl font-bold text-slate-900">
@@ -48,8 +44,6 @@ function StatCard({
         </h2>
 
       </div>
-
-      {/* Growth Percentage */}
 
       <div className="flex items-center gap-2 mt-5 flex-wrap">
 

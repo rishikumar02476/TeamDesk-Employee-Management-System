@@ -61,8 +61,6 @@ function RecentEmployees() {
 
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden h-full">
 
-      {/* Header */}
-
       <div className="flex items-center justify-between p-6 gap-3">
 
         <div className="flex items-center gap-3">
@@ -99,8 +97,6 @@ function RecentEmployees() {
         </Link>
 
       </div>
-
-      {/* Employee Table */}
 
       <div className="overflow-x-auto">
 
@@ -139,8 +135,6 @@ function RecentEmployees() {
                 className="hover:bg-slate-50 transition-colors"
               >
 
-                {/* Employee Details */}
-
                 <td className="px-6 py-4">
 
                   <div className="flex items-center gap-3">
@@ -174,23 +168,17 @@ function RecentEmployees() {
 
                 </td>
 
-                {/* Employee ID */}
-
                 <td className="px-4 py-4 text-sm text-slate-600 font-medium">
 
                   {employee.id}
 
                 </td>
 
-                {/* Department */}
-
                 <td className="px-4 py-4 text-sm text-slate-600">
 
                   {employee.department}
 
                 </td>
-
-                {/* Status */}
 
                 <td className="px-4 py-4">
 

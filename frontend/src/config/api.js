@@ -1,10 +1,6 @@
 
 import axios from "axios";
 
-// ========================================
-// AXIOS CONFIGURATION
-// ========================================
-
 const api = axios.create({
 
   baseURL:
@@ -25,14 +21,7 @@ const api = axios.create({
 
 });
 
-// ========================================
-// REFRESH REQUEST MANAGEMENT
-// ========================================
-
 let pendingRefresh = null;
-
-// Coordinate authentication requests
-// across supported browser tabs
 
 function locked(callback) {
 
@@ -51,10 +40,6 @@ function locked(callback) {
   return callback();
 
 }
-
-// ========================================
-// AUTOMATIC TOKEN REFRESH
-// ========================================
 
 async function renewSession() {
 
@@ -76,10 +61,6 @@ async function renewSession() {
 
 }
 
-// ========================================
-// LOGIN AND LOGOUT REQUESTS
-// ========================================
-
 export function authPost(url, body) {
 
   return locked(
@@ -90,10 +71,6 @@ export function authPost(url, body) {
 
 }
 
-// ========================================
-// SESSION EXPIRED EVENT
-// ========================================
-
 function sessionExpired() {
 
   window.dispatchEvent(
@@ -103,10 +80,6 @@ function sessionExpired() {
   );
 
 }
-
-// ========================================
-// RESPONSE INTERCEPTOR
-// ========================================
 
 api.interceptors.response.use(
 
@@ -144,8 +117,6 @@ api.interceptors.response.use(
 
     }
 
-    // Retry original request only once
-
     if (!config._retry) {
 
       config._retry = true;
@@ -171,8 +142,6 @@ api.interceptors.response.use(
         return Promise.reject(refreshError);
 
       }
-
-      // Repeat original API request
 
       return api(config);
 

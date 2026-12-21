@@ -8,10 +8,6 @@ const User = require("../models/User");
 
 const Session = require("../models/Session");
 
-// ========================================
-// ERROR RESPONSE
-// ========================================
-
 function fail(res, message, status = 400) {
 
   return res.status(status).json({
@@ -23,11 +19,6 @@ function fail(res, message, status = 400) {
   });
 
 }
-
-// ========================================
-// UPDATE USER PROFILE
-// PATCH /api/auth/profile
-// ========================================
 
 async function updateProfile(req, res, next) {
 
@@ -42,10 +33,6 @@ async function updateProfile(req, res, next) {
     } = req.body || {};
 
     const changes = {};
-
-    // ====================================
-    // VALIDATE USER NAME
-    // ====================================
 
     if (name !== undefined) {
 
@@ -75,19 +62,11 @@ async function updateProfile(req, res, next) {
 
     }
 
-    // ====================================
-    // REMOVE PROFILE IMAGE
-    // ====================================
-
     if (profileImage === "") {
 
       changes.profileImage = "";
 
     }
-
-    // ====================================
-    // UPDATE PROFILE IMAGE
-    // ====================================
 
     else if (profileImage !== undefined) {
 
@@ -123,8 +102,6 @@ async function updateProfile(req, res, next) {
 
         );
 
-        // Validate JPEG format
-
         if (
 
           input[0] !== 255 ||
@@ -142,8 +119,6 @@ async function updateProfile(req, res, next) {
           );
 
         }
-
-        // Resize and compress image
 
         const output = await sharp(
 
@@ -191,10 +166,6 @@ async function updateProfile(req, res, next) {
 
     }
 
-    // ====================================
-    // CHECK CHANGES
-    // ====================================
-
     if (!Object.keys(changes).length) {
 
       return fail(
@@ -206,10 +177,6 @@ async function updateProfile(req, res, next) {
       );
 
     }
-
-    // ====================================
-    // SAVE PROFILE IN MONGODB
-    // ====================================
 
     const user = await User.findOneAndUpdate(
 
@@ -267,11 +234,6 @@ async function updateProfile(req, res, next) {
 
 }
 
-// ========================================
-// CHANGE PASSWORD
-// PATCH /api/auth/change-password
-// ========================================
-
 async function changePassword(req, res, next) {
 
   try {
@@ -283,10 +245,6 @@ async function changePassword(req, res, next) {
       newPassword,
 
     } = req.body || {};
-
-    // ====================================
-    // CURRENT PASSWORD VALIDATION
-    // ====================================
 
     if (
 
@@ -308,10 +266,6 @@ async function changePassword(req, res, next) {
 
     }
 
-    // ====================================
-    // NEW PASSWORD VALIDATION
-    // ====================================
-
     if (
 
       typeof newPassword !== "string" ||
@@ -331,10 +285,6 @@ async function changePassword(req, res, next) {
       );
 
     }
-
-    // ====================================
-    // FIND LOGGED-IN USER
-    // ====================================
 
     const user = await User.findOne({
 
@@ -358,10 +308,6 @@ async function changePassword(req, res, next) {
 
     }
 
-    // ====================================
-    // VERIFY CURRENT PASSWORD
-    // ====================================
-
     const correctPassword =
 
       await bcrypt.compare(
@@ -384,10 +330,6 @@ async function changePassword(req, res, next) {
 
     }
 
-    // ====================================
-    // PREVENT SAME PASSWORD
-    // ====================================
-
     if (currentPassword === newPassword) {
 
       return fail(
@@ -399,10 +341,6 @@ async function changePassword(req, res, next) {
       );
 
     }
-
-    // ====================================
-    // HASH NEW PASSWORD
-    // ====================================
 
     const passwordHash = await bcrypt.hash(
 
@@ -417,10 +355,6 @@ async function changePassword(req, res, next) {
       "Account changed"
 
     );
-
-    // ====================================
-    // DATABASE TRANSACTION
-    // ====================================
 
     try {
 
@@ -474,8 +408,6 @@ async function changePassword(req, res, next) {
 
           }
 
-          // Delete previous browser sessions
-
           await Session.deleteMany(
 
             {
@@ -511,10 +443,6 @@ async function changePassword(req, res, next) {
       throw error;
 
     }
-
-    // ====================================
-    // CLEAR BROWSER COOKIES
-    // ====================================
 
     res.clearCookie(
 
@@ -557,10 +485,6 @@ async function changePassword(req, res, next) {
   }
 
 }
-
-// ========================================
-// EXPORT CONTROLLERS
-// ========================================
 
 module.exports = {
 

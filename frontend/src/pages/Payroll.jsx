@@ -16,10 +16,6 @@ import {
   monthNow,
 } from "../components/Workspace";
 
-// ========================================
-// SALARY BREAKDOWN
-// ========================================
-
 function Breakdown({ row }) {
 
   const amounts = {
@@ -51,8 +47,6 @@ function Breakdown({ row }) {
 
     <div className="my-5 rounded-2xl border border-slate-200 overflow-hidden">
 
-      {/* Company Header */}
-
       <div className="bg-linear-to-r from-slate-900 to-blue-700 text-white p-5">
 
         <h2 className="font-bold text-lg">
@@ -64,8 +58,6 @@ function Breakdown({ row }) {
         </p>
 
       </div>
-
-      {/* Employee Details */}
 
       <div className="p-5 bg-slate-50">
 
@@ -92,8 +84,6 @@ function Breakdown({ row }) {
         </p>
 
       </div>
-
-      {/* Salary Information */}
 
       <div className="p-5">
 
@@ -124,8 +114,6 @@ function Breakdown({ row }) {
 
       </div>
 
-      {/* Net Salary */}
-
       <div className="bg-blue-700 p-5 text-white">
 
         <p className="font-medium">
@@ -149,10 +137,6 @@ function Breakdown({ row }) {
   );
 }
 
-// ========================================
-// PAYROLL PAGE
-// ========================================
-
 function Payroll() {
 
   const directory = useOutletContext();
@@ -173,8 +157,6 @@ function Payroll() {
   const [method, setMethod] =
     useState("Bank Transfer");
 
-  // Payroll List API
-
   const list = useRead("/payroll", {
 
     month,
@@ -189,14 +171,10 @@ function Payroll() {
 
   });
 
-  // Payroll Statistics API
-
   const statistics = useRead(
     "/payroll/stats",
     { month }
   );
-
-  // Salary Preview API
 
   const preview = useRead(
 
@@ -211,10 +189,6 @@ function Payroll() {
   const stats = statistics.data?.stats;
 
   const salary = preview.data;
-
-  // ======================================
-  // PAYROLL ACTIONS
-  // ======================================
 
   async function handleAction(action, row) {
 
@@ -315,8 +289,6 @@ function Payroll() {
 
     <section className="td-page">
 
-      {/* Header */}
-
       <div className="td-row justify-between">
 
         <div>
@@ -355,16 +327,12 @@ function Payroll() {
 
       </div>
 
-      {/* Training Notice */}
-
       <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-4 text-sm">
 
         VividNex training payroll. No real bank
         transactions are performed.
 
       </div>
-
-      {/* Statistics */}
 
       <Notice query={statistics} />
 
@@ -389,8 +357,6 @@ function Payroll() {
         />
 
       )}
-
-      {/* Salary Preview */}
 
       <div className="td-box">
 
@@ -485,8 +451,6 @@ function Payroll() {
 
       </div>
 
-      {/* Payroll Filters */}
-
       <div className="td-box">
 
         <h2 className="td-head">
@@ -557,8 +521,6 @@ function Payroll() {
 
       </div>
 
-      {/* Records */}
-
       <Notice query={list} />
 
       {list.data?.payrolls.length === 0 && (
@@ -628,8 +590,6 @@ function Payroll() {
 
           </div>
 
-          {/* Saved Salary Breakdown */}
-
           <details className="my-5">
 
             <summary className="cursor-pointer text-blue-700 font-medium">
@@ -641,8 +601,6 @@ function Payroll() {
             <Breakdown row={record} />
 
           </details>
-
-          {/* Payroll Actions */}
 
           {record.paymentStatus === "Paid" ? (
 
@@ -689,8 +647,6 @@ function Payroll() {
         </article>
 
       ))}
-
-      {/* Pagination */}
 
       <Pager
         info={list.data?.pagination}

@@ -2,8 +2,6 @@ import api from "../config/api";
 
 const BASE_URL = "/leaves";
 
-// Apply Leave
-
 export async function applyLeave(data) {
   const response = await api.post(
     BASE_URL,
@@ -12,8 +10,6 @@ export async function applyLeave(data) {
 
   return response.data;
 }
-
-// Get Leave Requests
 
 export async function getLeaves(
   params = {},
@@ -26,8 +22,6 @@ export async function getLeaves(
 
   return response.data;
 }
-
-// Get Leave Balance
 
 export async function getLeaveBalance(
   params = {},
@@ -44,8 +38,6 @@ export async function getLeaveBalance(
   return response.data;
 }
 
-// Get Leave Statistics
-
 export async function getLeaveStats(
   params = {},
   signal
@@ -60,8 +52,6 @@ export async function getLeaveStats(
 
   return response.data;
 }
-
-// Approve or Reject Leave
 
 export async function reviewLeave(
   id,
@@ -79,8 +69,6 @@ export async function reviewLeave(
   return response.data;
 }
 
-// Cancel Leave
-
 export async function cancelLeave(id) {
   const response = await api.patch(
     `${BASE_URL}/${encodeURIComponent(id)}/cancel`
@@ -88,8 +76,6 @@ export async function cancelLeave(id) {
 
   return response.data;
 }
-
-// Error Message
 
 export function getLeaveError(error) {
   const data = error.response?.data;

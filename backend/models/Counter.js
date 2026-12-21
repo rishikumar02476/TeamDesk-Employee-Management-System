@@ -1,9 +1,5 @@
 const mongoose = require("mongoose");
 
-// ========================================
-// COUNTER SCHEMA
-// ========================================
-
 const counterSchema = new mongoose.Schema(
   {
     _id: {
@@ -22,10 +18,6 @@ const counterSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
-
-// ========================================
-// CREATE COUNTER MODEL
-// ========================================
 
 const Counter = mongoose.model(
   "Counter",

@@ -1,12 +1,6 @@
 const mongoose = require("mongoose");
 
-// ========================================
-// EMPLOYEE INVITATION SCHEMA
-// ========================================
-
 const inviteSchema = new mongoose.Schema({
-
-  // Employee reference
 
   _id: {
 
@@ -16,8 +10,6 @@ const inviteSchema = new mongoose.Schema({
 
   },
 
-  // Registered email
-
   email: {
 
     type: String,
@@ -25,8 +17,6 @@ const inviteSchema = new mongoose.Schema({
     required: true,
 
   },
-
-  // Hashed OTP
 
   digest: {
 
@@ -36,8 +26,6 @@ const inviteSchema = new mongoose.Schema({
 
   },
 
-  // OTP verification attempts
-
   attempts: {
 
     type: Number,
@@ -46,8 +34,6 @@ const inviteSchema = new mongoose.Schema({
 
   },
 
-  // Resend cooldown
-
   resendAt: {
 
     type: Date,
@@ -55,8 +41,6 @@ const inviteSchema = new mongoose.Schema({
     required: true,
 
   },
-
-  // OTP expiration
 
   expiresAt: {
 
@@ -69,10 +53,6 @@ const inviteSchema = new mongoose.Schema({
   },
 
 });
-
-// ========================================
-// CREATE MODEL
-// ========================================
 
 const Invite = mongoose.model(
 

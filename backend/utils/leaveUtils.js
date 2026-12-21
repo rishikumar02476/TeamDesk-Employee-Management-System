@@ -1,7 +1,3 @@
-// ========================================
-// LEAVE POLICY
-// ========================================
-
 const LEAVE_POLICY = {
 
   "Casual Leave": 12,
@@ -12,10 +8,6 @@ const LEAVE_POLICY = {
 
   "Unpaid Leave": null,
 };
-
-// ========================================
-// VALIDATE DATE
-// ========================================
 
 const isValidDate = (value) => {
 
@@ -34,20 +26,12 @@ const isValidDate = (value) => {
   );
 };
 
-// ========================================
-// CHECK WEEKEND
-// ========================================
-
 const isWeekend = (date) => {
 
   const day = new Date(date).getUTCDay();
 
   return day === 0 || day === 6;
 };
-
-// ========================================
-// CALCULATE LEAVE DATES
-// ========================================
 
 const calculateLeaveDates = (
   startDate,
@@ -66,8 +50,6 @@ const calculateLeaveDates = (
       .toISOString()
       .slice(0, 10);
 
-    // Exclude Saturday and Sunday
-
     if (!isWeekend(dateString)) {
 
       dates.push(dateString);
@@ -81,10 +63,6 @@ const calculateLeaveDates = (
   return dates;
 };
 
-// ========================================
-// CALCULATE LEAVE BALANCE
-// ========================================
-
 const calculateLeaveBalance = (
   leaveType,
   approvedDays,
@@ -92,8 +70,6 @@ const calculateLeaveBalance = (
 ) => {
 
   const totalAllowed = LEAVE_POLICY[leaveType];
-
-  // Unlimited unpaid leave
 
   if (totalAllowed === null) {
 
@@ -132,10 +108,6 @@ const calculateLeaveBalance = (
     ),
   };
 };
-
-// ========================================
-// EXPORT FUNCTIONS
-// ========================================
 
 module.exports = {
 

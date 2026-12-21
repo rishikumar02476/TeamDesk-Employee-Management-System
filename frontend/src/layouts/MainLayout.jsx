@@ -32,10 +32,6 @@ import "../theme.css";
 
 import "../phone.css";
 
-// ========================================
-// MAIN APPLICATION LAYOUT
-// ========================================
-
 function MainLayout() {
 
   const { user } = useAuth();
@@ -44,10 +40,6 @@ function MainLayout() {
 
   const drawer = useRef(null);
 
-  // ======================================
-  // USER ROLE
-  // ======================================
-
   const role = user?.role?.toLowerCase();
 
   const isAdmin = role === "admin";
@@ -55,19 +47,11 @@ function MainLayout() {
   const isManagement =
     isAdmin || role === "hr";
 
-  // ======================================
-  // EMPLOYEE DIRECTORY
-  // ======================================
-
   const directory = useDirectory(
     isManagement,
     isAdmin,
     false
   );
-
-  // ======================================
-  // THEME MANAGEMENT
-  // ======================================
 
   const themeKey =
     "teamdesk.theme." +
@@ -93,10 +77,6 @@ function MainLayout() {
 
   });
 
-  // ======================================
-  // CHANGE THEME
-  // ======================================
-
   function toggleTheme() {
 
     const nextMode = !darkMode;
@@ -112,15 +92,9 @@ function MainLayout() {
 
     } catch {
 
-      // Theme remains available in memory.
-
     }
 
   }
-
-  // ======================================
-  // OPEN MOBILE SIDEBAR
-  // ======================================
 
   function openSidebar() {
 
@@ -135,29 +109,17 @@ function MainLayout() {
 
   }
 
-  // ======================================
-  // CLOSE MOBILE SIDEBAR
-  // ======================================
-
   function closeSidebar() {
 
     drawer.current?.close();
 
   }
 
-  // ======================================
-  // CLOSE SIDEBAR ON PAGE CHANGE
-  // ======================================
-
   useEffect(() => {
 
     drawer.current?.close();
 
   }, [location.pathname]);
-
-  // ======================================
-  // HANDLE DESKTOP AND MOBILE RESIZE
-  // ======================================
 
   useEffect(() => {
 
@@ -204,15 +166,11 @@ function MainLayout() {
         "
       >
 
-        {/* Desktop Sidebar */}
-
         <div className="hidden lg:block">
 
           <Sidebar />
 
         </div>
-
-        {/* Mobile Sidebar */}
 
         <dialog
           ref={drawer}
@@ -236,8 +194,6 @@ function MainLayout() {
 
             <Sidebar />
 
-            {/* Close Sidebar Button */}
-
             <button
               type="button"
               onClick={closeSidebar}
@@ -260,16 +216,12 @@ function MainLayout() {
 
         </dialog>
 
-        {/* Main Application Content */}
-
         <main
           data-mode={
             darkMode ? "dark" : "light"
           }
           className="flex-1 min-w-0"
         >
-
-          {/* Top Navbar */}
 
           <header
             className="
@@ -283,8 +235,6 @@ function MainLayout() {
               lg:px-7 lg:py-3
             "
           >
-
-            {/* Mobile Hamburger Button */}
 
             <button
               type="button"
@@ -306,8 +256,6 @@ function MainLayout() {
 
             </button>
 
-            {/* Existing Navbar */}
-
             <div className="flex flex-1 min-w-0">
 
               <Navbar
@@ -315,8 +263,6 @@ function MainLayout() {
               />
 
             </div>
-
-            {/* Dark and Light Mode */}
 
             <button
               type="button"
@@ -358,8 +304,6 @@ function MainLayout() {
             </button>
 
           </header>
-
-          {/* Application Pages */}
 
           <Outlet context={directory} />
 

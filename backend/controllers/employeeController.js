@@ -2,10 +2,6 @@ const Employee = require("../models/Employee");
 
 const Counter = require("../models/Counter");
 
-// ========================================
-// GENERATE AUTOMATIC EMPLOYEE ID
-// ========================================
-
 const generateEmployeeId = async () => {
 
   const counter = await Counter.findByIdAndUpdate(
@@ -29,16 +25,8 @@ const generateEmployeeId = async () => {
   return employeeId;
 };
 
-// ========================================
-// ADD EMPLOYEE
-// POST /api/employees
-// ACCESS: ADMIN AND HR
-// ========================================
-
 const addEmployee = async (req, res, next) => {
   try {
-
-    // 1. Get employee information
 
     const {
       name,
@@ -57,8 +45,6 @@ const addEmployee = async (req, res, next) => {
       profileImage,
       emergencyContact,
     } = req.body || {};
-
-    // 2. Required fields validation
 
     const requiredTextFields = [
       name,
@@ -89,15 +75,11 @@ const addEmployee = async (req, res, next) => {
       });
     }
 
-    // 3. Clean input
-
     const cleanName = name.trim();
 
     const cleanEmail = email.trim().toLowerCase();
 
     const cleanPhone = phone.trim();
-
-    // 4. Name validation
 
     if (
       cleanName.length < 2 ||
@@ -109,8 +91,6 @@ const addEmployee = async (req, res, next) => {
       });
     }
 
-    // 5. Email validation
-
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(cleanEmail)) {
@@ -119,8 +99,6 @@ const addEmployee = async (req, res, next) => {
         message: "Please enter a valid email address",
       });
     }
-
-    // 6. Phone validation
 
     const phoneRegex = /^[6-9]\d{9}$/;
 
@@ -132,8 +110,6 @@ const addEmployee = async (req, res, next) => {
           "Please enter a valid 10-digit Indian mobile number",
       });
     }
-
-    // 7. Salary validation
 
     if (
       !["number", "string"].includes(typeof salary) ||
@@ -159,8 +135,6 @@ const addEmployee = async (req, res, next) => {
           "Salary must be a non-negative whole number",
       });
     }
-
-    // 8. Joining date validation
 
     const validDate = (value) => {
 
@@ -188,8 +162,6 @@ const addEmployee = async (req, res, next) => {
       });
     }
 
-    // 9. Date of birth validation
-
     if (
       dateOfBirth &&
       (
@@ -204,8 +176,6 @@ const addEmployee = async (req, res, next) => {
       });
     }
 
-    // 10. Check duplicate employee email
-
     const existingEmployee = await Employee.findOne({
       email: cleanEmail,
     });
@@ -219,11 +189,7 @@ const addEmployee = async (req, res, next) => {
       });
     }
 
-    // 11. Prepare employee information
-
     const employee = new Employee({
-
-      // Temporary value for schema validation
 
       employeeId: "EMP000",
 
@@ -270,24 +236,14 @@ const addEmployee = async (req, res, next) => {
         phone: emergencyContact?.phone,
       },
 
-      // Logged-in Admin or HR
-
       createdBy: req.user._id,
     });
 
-    // 12. Validate employee before generating ID
-
     await employee.validate();
-
-    // 13. Generate automatic employee ID
 
     employee.employeeId = await generateEmployeeId();
 
-    // 14. Save employee in MongoDB
-
     await employee.save();
-
-    // 15. Success response
 
     return res.status(201).json({
       success: true,
@@ -327,8 +283,6 @@ const addEmployee = async (req, res, next) => {
 
   } catch (error) {
 
-    // Duplicate database entry
-
     if (error.code === 11000) {
       return res.status(409).json({
         success: false,
@@ -337,8 +291,6 @@ const addEmployee = async (req, res, next) => {
           "Employee ID or email already exists",
       });
     }
-
-    // Schema validation error
 
     if (error.name === "ValidationError") {
 
@@ -355,15 +307,9 @@ const addEmployee = async (req, res, next) => {
       });
     }
 
-    // Other errors
-
     next(error);
   }
 };
-
-// ========================================
-// EXPORT CONTROLLERS
-// ========================================
 
 module.exports = {
   addEmployee,

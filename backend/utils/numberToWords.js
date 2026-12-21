@@ -1,8 +1,3 @@
-// ========================================
-// NUMBER TO WORDS
-// INDIAN NUMBER SYSTEM
-// ========================================
-
 const ones = [
   "",
   "One",
@@ -38,10 +33,6 @@ const tens = [
   "Eighty",
   "Ninety",
 ];
-
-// ========================================
-// CONVERT NUMBER
-// ========================================
 
 const convertNumber = (number) => {
 
@@ -112,10 +103,6 @@ const convertNumber = (number) => {
       : "")
   );
 };
-
-// ========================================
-// CONVERT AMOUNT TO WORDS
-// ========================================
 
 const numberToWords = (amount) => {
 

@@ -6,10 +6,6 @@ const dotenv = require("dotenv");
 
 const mongoose = require("mongoose");
 
-// ========================================
-// ENVIRONMENT CONFIGURATION
-// ========================================
-
 dotenv.config();
 const path = require("node:path");
 const fs = require("node:fs");
@@ -27,15 +23,7 @@ if (production) {
   if (!require("./utils/teamdeskMail").configured()) throw Error("Set MAIL_USER and BREVO_API_KEY");
 }
 
-// ========================================
-// DATABASE CONNECTION
-// ========================================
-
 const connectDB = require("./config/db");
-
-// ========================================
-// IMPORT MODELS
-// ========================================
 
 const User = require("./models/User");
 
@@ -50,10 +38,6 @@ const Attendance = require("./models/Attendance");
 const Leave = require("./models/Leave");
 
 const Payroll = require("./models/Payroll");
-
-// ========================================
-// IMPORT ROUTES
-// ========================================
 
 const authRoutes = require(
   "./routes/authRoutes"
@@ -87,22 +71,12 @@ const reportRoutes = require(
   "./routes/reportRoutes"
 );
 
-// ========================================
-// INITIALIZE EXPRESS
-// ========================================
-
 const app = express();
 
 const PORT = process.env.PORT || 5000;
 
 app.disable("x-powered-by");
 if (production && process.env.RENDER === "true") app.set("trust proxy", 1);
-
-// ========================================
-// MIDDLEWARE
-// ========================================
-
-// CORS
 
 app.use(
   cors({
@@ -111,15 +85,11 @@ app.use(
   })
 );
 
-// JSON Parser
-
 app.use(
   express.json({
     limit: "100kb",
   })
 );
-
-// URL Encoded Data
 
 app.use(
   express.urlencoded({
@@ -127,10 +97,6 @@ app.use(
     limit: "100kb",
   })
 );
-
-// ========================================
-// HOME API
-// ========================================
 
 if (!production) app.get("/", (req, res) => {
 
@@ -145,10 +111,6 @@ if (!production) app.get("/", (req, res) => {
     version: "1.0.0",
   });
 });
-
-// ========================================
-// HEALTH CHECK API
-// ========================================
 
 app.get("/api/health", (req, res) => {
 
@@ -175,81 +137,45 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// ========================================
-// AUTHENTICATION ROUTES
-// ========================================
-
 app.use(
   "/api/auth",
   authRoutes
 );
-
-// ========================================
-// EMPLOYEE ROUTES
-// ========================================
 
 app.use(
   "/api/employees",
   employeeRoutes
 );
 
-// ========================================
-// DEPARTMENT ROUTES
-// ========================================
-
 app.use(
   "/api/departments",
   departmentRoutes
 );
-
-// ========================================
-// ATTENDANCE ROUTES
-// ========================================
 
 app.use(
   "/api/attendance",
   attendanceRoutes
 );
 
-// ========================================
-// LEAVE ROUTES
-// ========================================
-
 app.use(
   "/api/leaves",
   leaveRoutes
 );
-
-// ========================================
-// PAYROLL ROUTES
-// ========================================
 
 app.use(
   "/api/payroll",
   payrollRoutes
 );
 
-// ========================================
-// DASHBOARD ROUTES
-// ========================================
-
 app.use(
   "/api/dashboard",
   dashboardRoutes
 );
 
-// ========================================
-// REPORT ROUTES
-// ========================================
-
 app.use(
   "/api/reports",
   reportRoutes
 );
-
-// ========================================
-// ROUTE NOT FOUND
-// ========================================
 
 if (production) {
   app.use("/api", (req, res) => res.status(404).json({
@@ -270,10 +196,6 @@ app.use((req, res) => {
     message: "API route not found",
   });
 });
-
-// ========================================
-// GLOBAL ERROR HANDLER
-// ========================================
 
 app.use((error, req, res, next) => {
 
@@ -337,19 +259,11 @@ app.use((error, req, res, next) => {
   });
 });
 
-// ========================================
-// START BACKEND SERVER
-// ========================================
-
 const startServer = async () => {
 
   try {
 
-    // Connect MongoDB
-
     await connectDB();
-
-    // Initialize database models
 
     await User.init();
 
@@ -364,8 +278,6 @@ const startServer = async () => {
     await Leave.init();
 
     await Payroll.init();
-
-    // Start Express server
 
     app.listen(PORT, "0.0.0.0", () => {
 

@@ -9,21 +9,15 @@ async function exportExcel({
   filterSummary,
 }) {
 
-  // Create Workbook
-
   const workbook = new ExcelJS.Workbook();
 
   workbook.creator = "TeamDesk Training Project";
 
   workbook.created = new Date();
 
-  // Create Worksheet
-
   const worksheet = workbook.addWorksheet("Report");
 
   const totalColumns = columns.length;
-
-  // Column Width
 
   columns.forEach((column, index) => {
 
@@ -31,8 +25,6 @@ async function exportExcel({
       column.width || 22;
 
   });
-
-  // Company Name
 
   worksheet.mergeCells(1, 1, 1, totalColumns);
 
@@ -73,8 +65,6 @@ async function exportExcel({
 
   worksheet.getRow(1).height = 42;
 
-  // Report Title
-
   worksheet.mergeCells(2, 1, 2, totalColumns);
 
   const titleCell = worksheet.getCell("A2");
@@ -111,8 +101,6 @@ async function exportExcel({
 
   worksheet.getRow(2).height = 32;
 
-  // Generated Date
-
   worksheet.mergeCells(3, 1, 3, totalColumns);
 
   const dateCell = worksheet.getCell("A3");
@@ -138,8 +126,6 @@ async function exportExcel({
 
   worksheet.getRow(3).height = 24;
 
-  // Report Filters
-
   worksheet.mergeCells(4, 1, 4, totalColumns);
 
   const filtersCell = worksheet.getCell("A4");
@@ -157,8 +143,6 @@ async function exportExcel({
   };
 
   worksheet.getRow(4).height = 32;
-
-  // Training Label
 
   worksheet.mergeCells(5, 1, 5, totalColumns);
 
@@ -186,8 +170,6 @@ async function exportExcel({
   };
 
   worksheet.getRow(5).height = 25;
-
-  // Table Header
 
   const headerRow = worksheet.getRow(7);
 
@@ -242,8 +224,6 @@ async function exportExcel({
     };
 
   });
-
-  // Add Report Data
 
   data.forEach((item, index) => {
 
@@ -303,15 +283,11 @@ async function exportExcel({
 
       };
 
-      // Salary Format
-
       if (column.currency) {
 
         cell.numFmt = '"INR" #,##0';
 
       }
-
-      // Status Colors
 
       if (
 
@@ -373,8 +349,6 @@ async function exportExcel({
 
   });
 
-  // Total Records
-
   const footerRow = data.length + 9;
 
   worksheet.mergeCells(
@@ -413,8 +387,6 @@ async function exportExcel({
 
   worksheet.getRow(footerRow).height = 30;
 
-  // Excel Filters
-
   worksheet.autoFilter = {
 
     from: {
@@ -429,8 +401,6 @@ async function exportExcel({
 
   };
 
-  // Freeze Header
-
   worksheet.views = [
 
     {
@@ -439,8 +409,6 @@ async function exportExcel({
     },
 
   ];
-
-  // Generate Excel File
 
   const buffer = await workbook.xlsx.writeBuffer();
 

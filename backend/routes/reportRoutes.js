@@ -2,10 +2,6 @@ const express = require("express");
 
 const router = express.Router();
 
-// ========================================
-// IMPORT REPORT CONTROLLERS
-// ========================================
-
 const {
 
   getEmployeeReport,
@@ -19,10 +15,6 @@ const {
   getDepartmentReport,
 
 } = require("../controllers/reportController");
-
-// ========================================
-// IMPORT EXCEL EXPORT CONTROLLERS
-// ========================================
 
 const {
 
@@ -38,10 +30,6 @@ const {
 
 } = require("../controllers/excelExportController");
 
-// ========================================
-// IMPORT AUTHENTICATION MIDDLEWARE
-// ========================================
-
 const {
 
   protect,
@@ -50,15 +38,7 @@ const {
 
 } = require("../middleware/authMiddleware");
 
-// ========================================
-// PROTECT ALL REPORT ROUTES
-// ========================================
-
 router.use(protect);
-
-// ========================================
-// EMPLOYEE REPORT
-// ========================================
 
 router.get(
   "/employees",
@@ -68,10 +48,6 @@ router.get(
   getEmployeeReport
 );
 
-// ========================================
-// ATTENDANCE REPORT
-// ========================================
-
 router.get(
   "/attendance",
 
@@ -79,10 +55,6 @@ router.get(
 
   getAttendanceReport
 );
-
-// ========================================
-// LEAVE REPORT
-// ========================================
 
 router.get(
   "/leaves",
@@ -92,10 +64,6 @@ router.get(
   getLeaveReport
 );
 
-// ========================================
-// PAYROLL REPORT
-// ========================================
-
 router.get(
   "/payroll",
 
@@ -103,10 +71,6 @@ router.get(
 
   getPayrollReport
 );
-
-// ========================================
-// DEPARTMENT REPORT
-// ========================================
 
 router.get(
   "/departments",
@@ -116,10 +80,6 @@ router.get(
   getDepartmentReport
 );
 
-// ========================================
-// EXPORT EMPLOYEE EXCEL
-// ========================================
-
 router.get(
   "/employees/export",
 
@@ -127,10 +87,6 @@ router.get(
 
   exportEmployeesExcel
 );
-
-// ========================================
-// EXPORT ATTENDANCE EXCEL
-// ========================================
 
 router.get(
   "/attendance/export",
@@ -140,10 +96,6 @@ router.get(
   exportAttendanceExcel
 );
 
-// ========================================
-// EXPORT LEAVE EXCEL
-// ========================================
-
 router.get(
   "/leaves/export",
 
@@ -151,10 +103,6 @@ router.get(
 
   exportLeavesExcel
 );
-
-// ========================================
-// EXPORT PAYROLL EXCEL
-// ========================================
 
 router.get(
   "/payroll/export",
@@ -164,10 +112,6 @@ router.get(
   exportPayrollExcel
 );
 
-// ========================================
-// EXPORT DEPARTMENT EXCEL
-// ========================================
-
 router.get(
   "/departments/export",
 
@@ -175,9 +119,5 @@ router.get(
 
   exportDepartmentsExcel
 );
-
-// ========================================
-// EXPORT ROUTER
-// ========================================
 
 module.exports = router;

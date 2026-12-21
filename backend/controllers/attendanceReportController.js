@@ -8,10 +8,6 @@ const {
   formatWorkingHours,
 } = require("../utils/attendanceUtils");
 
-// ========================================
-// VALIDATE DATE
-// ========================================
-
 const isValidDate = (value) => {
 
   if (
@@ -29,20 +25,12 @@ const isValidDate = (value) => {
   );
 };
 
-// ========================================
-// CHECK WEEKEND
-// ========================================
-
 const isWeekend = (date) => {
 
   const day = new Date(date).getUTCDay();
 
   return day === 0 || day === 6;
 };
-
-// ========================================
-// ESCAPE SEARCH CHARACTERS
-// ========================================
 
 const escapeRegex = (value) => {
 
@@ -51,10 +39,6 @@ const escapeRegex = (value) => {
     "\\$&"
   );
 };
-
-// ========================================
-// PAGINATION HELPER
-// ========================================
 
 const getPagination = (query) => {
 
@@ -87,42 +71,26 @@ const getPagination = (query) => {
   };
 };
 
-// ========================================
-// ATTENDANCE STATUS HELPER
-// ========================================
-
 const resolveAttendanceStatus = (
   record,
   date,
   today
 ) => {
 
-  // Actual attendance record
-
   if (record) {
     return record.status;
   }
-
-  // Weekend without attendance
 
   if (isWeekend(date)) {
     return "Weekend";
   }
 
-  // Today's attendance is still pending
-
   if (date === today) {
     return "Not Checked In";
   }
 
-  // Previous working day without attendance
-
   return "Absent";
 };
-
-// ========================================
-// EMPLOYEE FILTER HELPER
-// ========================================
 
 const buildEmployeeFilter = (
   date,
@@ -151,8 +119,6 @@ const buildEmployeeFilter = (
     },
   };
 
-  // Search employee
-
   if (search.trim()) {
 
     const searchRegex = new RegExp(
@@ -180,8 +146,6 @@ const buildEmployeeFilter = (
     ];
   }
 
-  // Department filter
-
   if (department.trim()) {
 
     filter.department = department.trim();
@@ -189,10 +153,6 @@ const buildEmployeeFilter = (
 
   return filter;
 };
-
-// ========================================
-// DAILY ATTENDANCE REPORT HELPER
-// ========================================
 
 const buildDailyReport = async (
   date,
@@ -207,8 +167,6 @@ const buildDailyReport = async (
     search,
     department
   );
-
-  // Fetch employees
 
   const employees = await Employee.find(
     employeeFilter
@@ -229,8 +187,6 @@ const buildDailyReport = async (
     (employee) => employee._id
   );
 
-  // Fetch attendance
-
   const attendanceRecords = await Attendance.find({
 
     employee: {
@@ -244,8 +200,6 @@ const buildDailyReport = async (
 
     .lean();
 
-  // Create attendance map
-
   const attendanceMap = new Map();
 
   for (const record of attendanceRecords) {
@@ -255,8 +209,6 @@ const buildDailyReport = async (
       record
     );
   }
-
-  // Combine employee and attendance
 
   const report = employees.map((employee) => {
 
@@ -324,11 +276,6 @@ const buildDailyReport = async (
   return report;
 };
 
-// ========================================
-// GET ALL ATTENDANCE
-// GET /api/attendance
-// ========================================
-
 const getAllAttendance = async (
   req,
   res,
@@ -344,8 +291,6 @@ const getAllAttendance = async (
       late = "",
     } = req.query;
 
-    // Validate query
-
     if (
       [date, search, department, status, late]
         .some((value) => typeof value !== "string")
@@ -355,8 +300,6 @@ const getAllAttendance = async (
         message: "Invalid query parameters",
       });
     }
-
-    // Validate date
 
     if (
       !isValidDate(date) ||
@@ -377,8 +320,6 @@ const getAllAttendance = async (
         message: "Search or department is too long",
       });
     }
-
-    // Validate attendance status
 
     const allowedStatuses = [
       "Present",
@@ -411,8 +352,6 @@ const getAllAttendance = async (
       });
     }
 
-    // Pagination
-
     const pagination = getPagination(req.query);
 
     if (!pagination) {
@@ -428,15 +367,11 @@ const getAllAttendance = async (
       skip,
     } = pagination;
 
-    // Fetch daily report
-
     let report = await buildDailyReport(
       date,
       search,
       department
     );
-
-    // Filter by status
 
     if (status) {
 
@@ -445,8 +380,6 @@ const getAllAttendance = async (
       );
     }
 
-    // Filter late arrivals
-
     if (late) {
 
       report = report.filter(
@@ -454,15 +387,11 @@ const getAllAttendance = async (
       );
     }
 
-    // Calculate total
-
     const totalRecords = report.length;
 
     const totalPages = Math.ceil(
       totalRecords / limitNumber
     );
-
-    // Apply pagination
 
     const attendance = report.slice(
       skip,
@@ -503,11 +432,6 @@ const getAllAttendance = async (
     next(error);
   }
 };
-
-// ========================================
-// GET ATTENDANCE STATISTICS
-// GET /api/attendance/stats
-// ========================================
 
 const getAttendanceStats = async (
   req,
@@ -566,8 +490,6 @@ const getAttendanceStats = async (
       totalOvertimeMinutes: 0,
     };
 
-    // Calculate statistics
-
     for (const record of report) {
 
       switch (record.status) {
@@ -616,22 +538,16 @@ const getAttendanceStats = async (
         record.overtimeMinutes;
     }
 
-    // Employees who have attended
-
     const attendedEmployees =
       stats.present +
       stats.checkedIn +
       stats.halfDay +
       stats.shortHours;
 
-    // Eligible employees
-
     const eligibleEmployees =
       stats.totalEmployees -
       stats.onLeave -
       stats.weekend;
-
-    // Attendance percentage
 
     const attendancePercentage =
       eligibleEmployees > 0
@@ -681,11 +597,6 @@ const getAttendanceStats = async (
   }
 };
 
-// ========================================
-// GET EMPLOYEE ATTENDANCE HISTORY
-// GET /api/attendance/history/:employeeId
-// ========================================
-
 const getEmployeeAttendanceHistory = async (
   req,
   res,
@@ -709,16 +620,12 @@ const getEmployeeAttendanceHistory = async (
       });
     }
 
-    // Find employee
-
     const employeeFilter = {
 
       employeeId: employeeId.toUpperCase(),
 
       isDeleted: false,
     };
-
-    // Employee can access only own history
 
     if (req.user.role === "employee") {
 
@@ -745,8 +652,6 @@ const getEmployeeAttendanceHistory = async (
       });
     }
 
-    // Validate dates
-
     if (
       (startDate !== undefined &&
         !isValidDate(startDate)) ||
@@ -770,8 +675,6 @@ const getEmployeeAttendanceHistory = async (
         message: "Start date cannot exceed end date",
       });
     }
-
-    // Pagination
 
     const pagination = getPagination(req.query);
 
@@ -805,8 +708,6 @@ const getEmployeeAttendanceHistory = async (
         filter.date.$lte = endDate;
       }
     }
-
-    // Fetch history
 
     const [
       records,
@@ -889,11 +790,6 @@ const getEmployeeAttendanceHistory = async (
   }
 };
 
-// ========================================
-// MONTHLY ATTENDANCE REPORT
-// GET /api/attendance/monthly/:employeeId
-// ========================================
-
 const getMonthlyAttendance = async (
   req,
   res,
@@ -909,8 +805,6 @@ const getMonthlyAttendance = async (
       month = today.slice(0, 7),
     } = req.query;
 
-    // Validate month
-
     if (
       typeof month !== "string" ||
       !/^20\d{2}-(0[1-9]|1[0-2])$/.test(month) ||
@@ -925,8 +819,6 @@ const getMonthlyAttendance = async (
       });
     }
 
-    // Validate employee ID
-
     if (!/^EMP[0-9]{3,}$/i.test(employeeId)) {
       return res.status(400).json({
 
@@ -935,8 +827,6 @@ const getMonthlyAttendance = async (
         message: "Invalid employee ID",
       });
     }
-
-    // Find employee
 
     const employeeFilter = {
 
@@ -970,8 +860,6 @@ const getMonthlyAttendance = async (
       });
     }
 
-    // Get year and month
-
     const [year, monthNumber] =
       month.split("-").map(Number);
 
@@ -988,8 +876,6 @@ const getMonthlyAttendance = async (
       employee.joiningDate
     );
 
-    // Get monthly attendance records
-
     const records = await Attendance.find({
 
       employee: employee._id,
@@ -1002,8 +888,6 @@ const getMonthlyAttendance = async (
       },
     }).lean();
 
-    // Create attendance map
-
     const attendanceMap = new Map();
 
     for (const record of records) {
@@ -1013,8 +897,6 @@ const getMonthlyAttendance = async (
         record
       );
     }
-
-    // Monthly summary
 
     const summary = {
 
@@ -1045,8 +927,6 @@ const getMonthlyAttendance = async (
 
     const attendance = [];
 
-    // Process each date
-
     for (
       let day = 1;
       day <= daysInMonth;
@@ -1056,13 +936,9 @@ const getMonthlyAttendance = async (
       const currentDate =
         `${month}-${String(day).padStart(2, "0")}`;
 
-      // Ignore future dates
-
       if (currentDate > today) {
         continue;
       }
-
-      // Ignore dates before joining
 
       if (currentDate < joiningDate) {
         continue;
@@ -1154,15 +1030,11 @@ const getMonthlyAttendance = async (
       });
     }
 
-    // Completed working days
-
     const workingDays =
       summary.presentDays +
       summary.absentDays +
       summary.halfDays +
       summary.shortHoursDays;
-
-    // Weighted attendance
 
     const creditedDays =
       summary.presentDays +
@@ -1218,11 +1090,6 @@ const getMonthlyAttendance = async (
     next(error);
   }
 };
-
-// ========================================
-// LATE ARRIVALS REPORT
-// GET /api/attendance/late
-// ========================================
 
 const getLateArrivals = async (
   req,
@@ -1280,11 +1147,6 @@ const getLateArrivals = async (
     next(error);
   }
 };
-
-// ========================================
-// ABSENT EMPLOYEES REPORT
-// GET /api/attendance/absent
-// ========================================
 
 const getAbsentEmployees = async (
   req,
@@ -1348,10 +1210,6 @@ const getAbsentEmployees = async (
     next(error);
   }
 };
-
-// ========================================
-// EXPORT CONTROLLERS
-// ========================================
 
 module.exports = {
 

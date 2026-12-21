@@ -4,23 +4,15 @@ const Department = require("../models/Department");
 
 const Employee = require("../models/Employee");
 
-// ========================================
-// DEPARTMENT ID FILTER
-// ========================================
-
 const getDepartmentFilter = (id) => {
 
   const cleanId = id.trim();
-
-  // MongoDB ObjectId
 
   if (/^[a-fA-F0-9]{24}$/.test(cleanId)) {
     return {
       _id: cleanId,
     };
   }
-
-  // Department ID
 
   if (/^DEP[0-9]{3,}$/i.test(cleanId)) {
     return {
@@ -31,10 +23,6 @@ const getDepartmentFilter = (id) => {
   return null;
 };
 
-// ========================================
-// NORMALIZE DEPARTMENT NAME
-// ========================================
-
 const normalizeName = (name) => {
 
   return name
@@ -43,10 +31,6 @@ const normalizeName = (name) => {
     .toLowerCase();
 };
 
-// ========================================
-// ESCAPE REGEX CHARACTERS
-// ========================================
-
 const escapeRegex = (value) => {
 
   return value.replace(
@@ -54,10 +38,6 @@ const escapeRegex = (value) => {
     "\\$&"
   );
 };
-
-// ========================================
-// EMPLOYEE DEPARTMENT MATCHING
-// ========================================
 
 const departmentNameRegex = (name) => {
 
@@ -73,10 +53,6 @@ const departmentNameRegex = (name) => {
   );
 };
 
-// ========================================
-// CUSTOM CONTROLLER ERROR
-// ========================================
-
 const createError = (
   statusCode,
   message,
@@ -91,10 +67,6 @@ const createError = (
 
   return error;
 };
-
-// ========================================
-// HANDLE CONTROLLER ERRORS
-// ========================================
 
 const handleError = (error, res, next) => {
 
@@ -136,12 +108,6 @@ const handleError = (error, res, next) => {
   next(error);
 };
 
-// ========================================
-// UPDATE DEPARTMENT
-// PATCH /api/departments/:id
-// ACCESS: ADMIN AND HR
-// ========================================
-
 const updateDepartment = async (req, res, next) => {
   try {
 
@@ -155,8 +121,6 @@ const updateDepartment = async (req, res, next) => {
         message: "Invalid department ID",
       });
     }
-
-    // Validate request body
 
     const body = req.body;
 
@@ -172,8 +136,6 @@ const updateDepartment = async (req, res, next) => {
         message: "Please provide department details",
       });
     }
-
-    // Allowed update fields
 
     const allowedFields = [
       "color",
@@ -199,8 +161,6 @@ const updateDepartment = async (req, res, next) => {
       });
     }
 
-    // Validate field types
-
     for (const field of Object.keys(body)) {
 
       if (typeof body[field] !== "string") {
@@ -212,11 +172,7 @@ const updateDepartment = async (req, res, next) => {
       }
     }
 
-    // Prepare updates
-
     const updates = {};
-
-    // Department name
 
     if (body.name !== undefined) {
 
@@ -242,8 +198,6 @@ const updateDepartment = async (req, res, next) => {
         normalizeName(cleanName);
     }
 
-    // Department code
-
     if (body.code !== undefined) {
 
       const cleanCode = body.code
@@ -262,22 +216,16 @@ const updateDepartment = async (req, res, next) => {
       updates.code = cleanCode;
     }
 
-    // Description
-
     if (body.description !== undefined) {
 
       updates.description =
         body.description.trim();
     }
 
-    // Location
-
     if (body.location !== undefined) {
 
       updates.location = body.location.trim();
     }
-
-    // Status
 
     if (body.status !== undefined) {
 
@@ -298,10 +246,6 @@ const updateDepartment = async (req, res, next) => {
 
     updates.updatedBy = req.user._id;
 
-    // ====================================
-    // START MONGODB TRANSACTION
-    // ====================================
-
     const result = await mongoose.connection.transaction(
       async (session) => {
 
@@ -321,8 +265,6 @@ const updateDepartment = async (req, res, next) => {
         }
 
         const oldName = department.name;
-
-        // Duplicate department check
 
         const duplicateConditions = [];
 
@@ -361,8 +303,6 @@ const updateDepartment = async (req, res, next) => {
           }
         }
 
-        // Update department
-
         const details =
           await Department.checkDetails(
             body,
@@ -389,8 +329,6 @@ const updateDepartment = async (req, res, next) => {
         });
 
         let updatedEmployees = 0;
-
-        // Update linked employee records
 
         if (
           updates.name !== undefined &&
@@ -434,10 +372,6 @@ const updateDepartment = async (req, res, next) => {
       }
     );
 
-    // ====================================
-    // SUCCESS RESPONSE
-    // ====================================
-
     return res.status(200).json({
 
       success: true,
@@ -454,12 +388,6 @@ const updateDepartment = async (req, res, next) => {
     return handleError(error, res, next);
   }
 };
-
-// ========================================
-// SOFT DELETE DEPARTMENT
-// DELETE /api/departments/:id
-// ACCESS: ADMIN ONLY
-// ========================================
 
 const deleteDepartment = async (req, res, next) => {
   try {
@@ -496,8 +424,6 @@ const deleteDepartment = async (req, res, next) => {
             );
           }
 
-          // Check linked employees
-
           const employeeCount =
             await Employee.countDocuments({
 
@@ -520,8 +446,6 @@ const deleteDepartment = async (req, res, next) => {
               }
             );
           }
-
-          // Soft delete department
 
           department.isDeleted = true;
 
@@ -560,12 +484,6 @@ const deleteDepartment = async (req, res, next) => {
   }
 };
 
-// ========================================
-// GET DELETED DEPARTMENTS
-// GET /api/departments/deleted
-// ACCESS: ADMIN ONLY
-// ========================================
-
 const getDeletedDepartments = async (
   req,
   res,
@@ -577,8 +495,6 @@ const getDeletedDepartments = async (
       page = "1",
       limit = "10",
     } = req.query;
-
-    // Pagination validation
 
     if (
       typeof page !== "string" ||
@@ -672,12 +588,6 @@ const getDeletedDepartments = async (
   }
 };
 
-// ========================================
-// RESTORE DEPARTMENT
-// PATCH /api/departments/:id/restore
-// ACCESS: ADMIN ONLY
-// ========================================
-
 const restoreDepartment = async (
   req,
   res,
@@ -754,10 +664,6 @@ const restoreDepartment = async (
     return handleError(error, res, next);
   }
 };
-
-// ========================================
-// EXPORT CONTROLLERS
-// ========================================
 
 module.exports = {
   updateDepartment,

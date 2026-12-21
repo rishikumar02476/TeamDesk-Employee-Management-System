@@ -13,10 +13,6 @@ const {
 
 } = require("../middleware/authMiddleware");
 
-// ========================================
-// ERROR RESPONSE
-// ========================================
-
 function fail(res, status, message) {
 
   return res.status(status).json({
@@ -28,10 +24,6 @@ function fail(res, status, message) {
   });
 
 }
-
-// ========================================
-// EMAIL VALIDATION
-// ========================================
 
 function validEmail(email) {
 
@@ -46,10 +38,6 @@ function validEmail(email) {
   );
 
 }
-
-// ========================================
-// USER PROFILE
-// ========================================
 
 function profile(user) {
 
@@ -76,10 +64,6 @@ function profile(user) {
   };
 
 }
-
-// ========================================
-// REGISTER USER
-// ========================================
 
 async function registerUser(req, res, next) {
 
@@ -232,10 +216,6 @@ async function registerUser(req, res, next) {
 
 }
 
-// ========================================
-// LOGIN USER
-// ========================================
-
 async function loginUser(req, res, next) {
 
   try {
@@ -270,8 +250,6 @@ async function loginUser(req, res, next) {
 
     }
 
-    // Browser request
-
     const webRequest =
 
       Boolean(req.get("Origin")) ||
@@ -291,8 +269,6 @@ async function loginUser(req, res, next) {
       );
 
     }
-
-    // Find user
 
     const user = await User.findOne({
 
@@ -320,8 +296,6 @@ async function loginUser(req, res, next) {
 
     }
 
-    // Verify password
-
     const correctPassword =
 
       await bcrypt.compare(
@@ -345,8 +319,6 @@ async function loginUser(req, res, next) {
       );
 
     }
-
-    // Active account check
 
     if (!user.isActive) {
 
@@ -378,13 +350,9 @@ async function loginUser(req, res, next) {
 
     if (webRequest) {
 
-      // Create browser session
-
       await start(req, res, user);
 
     } else {
-
-      // Existing Postman support
 
       result.token = generateToken(user._id);
 
@@ -400,10 +368,6 @@ async function loginUser(req, res, next) {
 
 }
 
-// ========================================
-// GET LOGGED-IN USER
-// ========================================
-
 function getProfile(req, res) {
 
   return res.status(200).json({
@@ -417,10 +381,6 @@ function getProfile(req, res) {
   });
 
 }
-
-// ========================================
-// EXPORT
-// ========================================
 
 module.exports = {
 

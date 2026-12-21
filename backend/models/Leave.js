@@ -1,9 +1,5 @@
 const mongoose = require("mongoose");
 
-// ========================================
-// LEAVE SCHEMA
-// ========================================
-
 const leaveSchema = new mongoose.Schema(
   {
     employee: {
@@ -120,10 +116,6 @@ const leaveSchema = new mongoose.Schema(
   }
 );
 
-// ========================================
-// DATABASE INDEXES
-// ========================================
-
 leaveSchema.index({
   employee: 1,
   year: 1,
@@ -142,10 +134,6 @@ leaveSchema.index({
   endDate: 1,
 });
 
-// ========================================
-// REMOVE INTERNAL FIELDS
-// ========================================
-
 leaveSchema.set("toJSON", {
   transform: function (doc, ret) {
     delete ret.__v;
@@ -153,10 +141,6 @@ leaveSchema.set("toJSON", {
     return ret;
   },
 });
-
-// ========================================
-// CREATE MODEL
-// ========================================
 
 const Leave = mongoose.model(
   "Leave",

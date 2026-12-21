@@ -12,10 +12,6 @@ const {
   getIndianDate,
 } = require("../utils/attendanceUtils");
 
-// ========================================
-// CALCULATE PERCENTAGE
-// ========================================
-
 const calculatePercentage = (value, total) => {
 
   if (total === 0) {
@@ -27,10 +23,6 @@ const calculatePercentage = (value, total) => {
   );
 };
 
-// ========================================
-// NORMALIZE DEPARTMENT NAME
-// ========================================
-
 const normalizeName = (name) => {
 
   return String(name || "")
@@ -38,10 +30,6 @@ const normalizeName = (name) => {
     .replace(/\s+/g, " ")
     .toLowerCase();
 };
-
-// ========================================
-// GET LAST SIX MONTHS
-// ========================================
 
 const getLastSixMonths = (today) => {
 
@@ -79,10 +67,6 @@ const getLastSixMonths = (today) => {
 
   return months;
 };
-
-// ========================================
-// GET EMPLOYEE STATISTICS
-// ========================================
 
 const getEmployeeStatistics = async (today) => {
 
@@ -177,8 +161,6 @@ const getEmployeeStatistics = async (today) => {
     }),
   ]);
 
-  // Approximate opening employee count
-
   const openingEmployeeCount = Math.max(
     totalEmployees - newEmployees,
     0
@@ -214,10 +196,6 @@ const getEmployeeStatistics = async (today) => {
   };
 };
 
-// ========================================
-// TODAY'S ATTENDANCE STATISTICS
-// ========================================
-
 const getTodayAttendanceStats = async (
   today
 ) => {
@@ -229,8 +207,6 @@ const getTodayAttendanceStats = async (
   tomorrow.setUTCDate(
     tomorrow.getUTCDate() + 1
   );
-
-  // Fetch eligible employees
 
   const employees = await Employee.find({
 
@@ -354,8 +330,6 @@ const getTodayAttendanceStats = async (
       record.overtimeMinutes || 0;
   }
 
-  // Employees without attendance records
-
   const missingRecords = Math.max(
     0,
     employees.length - attendance.length
@@ -373,8 +347,6 @@ const getTodayAttendanceStats = async (
 
     stats.notCheckedIn = missingRecords;
   }
-
-  // Calculate attendance percentage
 
   const eligibleForAttendance =
     employees.length -
@@ -397,10 +369,6 @@ const getTodayAttendanceStats = async (
   };
 };
 
-// ========================================
-// LAST SIX MONTHS ATTENDANCE CHART
-// ========================================
-
 const getAttendanceChart = async (today) => {
 
   const months = getLastSixMonths(today);
@@ -421,8 +389,6 @@ const getAttendanceChart = async (today) => {
         },
       },
     },
-
-    // Group records by date
 
     {
       $group: {
@@ -515,8 +481,6 @@ const getAttendanceChart = async (today) => {
       },
     },
 
-    // Calculate monthly averages
-
     {
       $group: {
 
@@ -601,10 +565,6 @@ const getAttendanceChart = async (today) => {
     };
   });
 };
-
-// ========================================
-// DEPARTMENT DISTRIBUTION CHART
-// ========================================
 
 const getDepartmentChart = async (today) => {
 
@@ -707,8 +667,6 @@ const getDepartmentChart = async (today) => {
     }
   );
 
-  // Handle employees without matching department
-
   const unmatchedEmployees = Array.from(
     countMap.values()
   ).reduce(
@@ -740,10 +698,6 @@ const getDepartmentChart = async (today) => {
     departments: chartData,
   };
 };
-
-// ========================================
-// RECENTLY JOINED EMPLOYEES
-// ========================================
 
 const getRecentEmployees = async (today) => {
 
@@ -784,10 +738,6 @@ const getRecentEmployees = async (today) => {
 
   return employees;
 };
-
-// ========================================
-// LEAVE STATISTICS
-// ========================================
 
 const getLeaveStatistics = async (today) => {
 
@@ -848,10 +798,6 @@ const getLeaveStatistics = async (today) => {
   };
 };
 
-// ========================================
-// PENDING LEAVE REQUESTS
-// ========================================
-
 const getPendingLeaves = async () => {
 
   const leaves = await Leave.find({
@@ -882,11 +828,6 @@ const getPendingLeaves = async () => {
 
   return leaves;
 };
-
-// ========================================
-// CURRENT MONTH PAYROLL SUMMARY
-// ADMIN ONLY
-// ========================================
 
 const getPayrollSummary = async (today) => {
 
@@ -1055,10 +996,6 @@ const getPayrollSummary = async (today) => {
   };
 };
 
-// ========================================
-// RECENT ACTIVITIES
-// ========================================
-
 const getRecentActivities = async (
   role
 ) => {
@@ -1173,8 +1110,6 @@ const getRecentActivities = async (
 
   const activities = [];
 
-  // Employee activities
-
   for (const employee of employees) {
 
     activities.push({
@@ -1191,8 +1126,6 @@ const getRecentActivities = async (
       timestamp: employee.createdAt,
     });
   }
-
-  // Leave activities
 
   for (const leave of leaves) {
 
@@ -1220,8 +1153,6 @@ const getRecentActivities = async (
     });
   }
 
-  // Attendance activities
-
   for (const item of attendance) {
 
     const name =
@@ -1247,8 +1178,6 @@ const getRecentActivities = async (
     });
   }
 
-  // Payroll activities
-
   for (const payroll of payrolls) {
 
     activities.push({
@@ -1265,8 +1194,6 @@ const getRecentActivities = async (
       timestamp: payroll.paymentDate,
     });
   }
-
-  // Department activities
 
   for (const department of departments) {
 
@@ -1285,8 +1212,6 @@ const getRecentActivities = async (
     });
   }
 
-  // Latest activities first
-
   return activities
 
     .filter((activity) => activity.timestamp)
@@ -1299,11 +1224,6 @@ const getRecentActivities = async (
 
     .slice(0, 10);
 };
-
-// ========================================
-// COMPLETE DASHBOARD OVERVIEW
-// GET /api/dashboard
-// ========================================
 
 const getDashboardOverview = async (
   req,
@@ -1381,8 +1301,6 @@ const getDashboardOverview = async (
       recentActivities,
     };
 
-    // Only admin receives payroll information
-
     if (req.user.role === "admin") {
 
       dashboard.payrollSummary =
@@ -1404,11 +1322,6 @@ const getDashboardOverview = async (
     next(error);
   }
 };
-
-// ========================================
-// DASHBOARD STATISTICS API
-// GET /api/dashboard/stats
-// ========================================
 
 const getDashboardStats = async (
   req,
@@ -1456,11 +1369,6 @@ const getDashboardStats = async (
   }
 };
 
-// ========================================
-// DASHBOARD CHARTS API
-// GET /api/dashboard/charts
-// ========================================
-
 const getDashboardCharts = async (
   req,
   res,
@@ -1502,11 +1410,6 @@ const getDashboardCharts = async (
   }
 };
 
-// ========================================
-// DASHBOARD ACTIVITIES API
-// GET /api/dashboard/activities
-// ========================================
-
 const getDashboardActivities = async (
   req,
   res,
@@ -1537,10 +1440,6 @@ const getDashboardActivities = async (
     next(error);
   }
 };
-
-// ========================================
-// EXPORT CONTROLLERS
-// ========================================
 
 module.exports = {
 

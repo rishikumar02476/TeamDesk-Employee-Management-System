@@ -2,10 +2,6 @@ const express = require("express");
 
 const router = express.Router();
 
-// ========================================
-// IMPORT LEAVE CONTROLLERS
-// ========================================
-
 const {
 
   applyLeave,
@@ -22,10 +18,6 @@ const {
 
 } = require("../controllers/leaveController");
 
-// ========================================
-// IMPORT AUTHENTICATION MIDDLEWARE
-// ========================================
-
 const {
 
   protect,
@@ -34,50 +26,26 @@ const {
 
 } = require("../middleware/authMiddleware");
 
-// ========================================
-// PROTECT ALL LEAVE ROUTES
-// ========================================
-
 router.use(protect);
 
 router.use(
   authorizeRoles("admin", "hr", "employee")
 );
 
-// ========================================
-// APPLY LEAVE
-// POST /api/leaves
-// ========================================
-
 router.post(
   "/",
   applyLeave
 );
-
-// ========================================
-// GET ALL LEAVES / OWN LEAVES
-// GET /api/leaves
-// ========================================
 
 router.get(
   "/",
   getAllLeaves
 );
 
-// ========================================
-// GET LEAVE BALANCE
-// GET /api/leaves/balance
-// ========================================
-
 router.get(
   "/balance",
   getLeaveBalance
 );
-
-// ========================================
-// GET LEAVE STATISTICS
-// GET /api/leaves/stats
-// ========================================
 
 router.get(
   "/stats",
@@ -87,11 +55,6 @@ router.get(
   getLeaveStats
 );
 
-// ========================================
-// APPROVE OR REJECT LEAVE
-// PATCH /api/leaves/:id/review
-// ========================================
-
 router.patch(
   "/:id/review",
 
@@ -100,19 +63,10 @@ router.patch(
   reviewLeave
 );
 
-// ========================================
-// CANCEL LEAVE
-// PATCH /api/leaves/:id/cancel
-// ========================================
-
 router.patch(
   "/:id/cancel",
 
   cancelLeave
 );
-
-// ========================================
-// EXPORT ROUTER
-// ========================================
 
 module.exports = router;

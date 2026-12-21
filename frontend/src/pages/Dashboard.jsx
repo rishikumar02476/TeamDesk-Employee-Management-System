@@ -11,19 +11,13 @@ function Dashboard() {
 
   const role = user?.role?.toLowerCase();
 
-  // Employee Dashboard
-
   if (role === "employee") {
     return <EmployeeDashboard />;
   }
 
-  // Admin and HR Dashboard
-
   if (role === "admin" || role === "hr") {
     return <ManagementDashboard />;
   }
-
-  // Invalid session
 
   return <Navigate to="/login" replace />;
 }

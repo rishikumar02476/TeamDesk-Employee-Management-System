@@ -30,15 +30,11 @@ function LiveClock({ currentTime }) {
 
     <div className="flex items-center gap-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-6 py-5">
 
-      {/* Clock Icon */}
-
       <div className="w-14 h-14 bg-white/15 rounded-2xl flex items-center justify-center shrink-0">
 
         <Clock3 size={30} className="text-white" />
 
       </div>
-
-      {/* Time and Date */}
 
       <div>
 

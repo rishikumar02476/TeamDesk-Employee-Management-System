@@ -1,7 +1,5 @@
 const jwt = require("jsonwebtoken");
 
-// Check JWT configuration
-
 if (
   !process.env.JWT_SECRET ||
   process.env.JWT_SECRET.length < 64
@@ -10,8 +8,6 @@ if (
     "Please configure a strong JWT_SECRET in .env"
   );
 }
-
-// Generate JWT Token
 
 const generateToken = (userId) => {
   return jwt.sign(

@@ -1,5 +1,3 @@
-// Annual Leave Policy
-
 export const leavePolicy = {
 
   "Casual Leave": 12,
@@ -9,8 +7,6 @@ export const leavePolicy = {
   "Earned Leave": 18,
 
 };
-
-// Calculate Total Leave Days
 
 export function calculateLeaveDays(startDate, endDate) {
 
@@ -44,8 +40,6 @@ export function calculateLeaveDays(startDate, endDate) {
 
 }
 
-// Format Leave Date
-
 export function formatLeaveDate(date) {
 
   if (!date) return "--";
@@ -63,8 +57,6 @@ export function formatLeaveDate(date) {
   });
 
 }
-
-// Employee Leave Balance
 
 export function getLeaveBalance(
   leaves,
@@ -115,8 +107,6 @@ export function getLeaveBalance(
   };
 
 }
-
-// Initial Leave Records
 
 const leaveData = [];
 

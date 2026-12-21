@@ -48,8 +48,6 @@ function NotFound() {
       "
     >
 
-      {/* Brand */}
-
       <div className="flex items-center gap-3 mb-10">
 
         <div className="p-3 bg-blue-600 rounded-2xl">
@@ -74,8 +72,6 @@ function NotFound() {
         </div>
 
       </div>
-
-      {/* Main Card */}
 
       <section
         className="
@@ -128,8 +124,6 @@ function NotFound() {
           been moved, removed or does not exist.
 
         </p>
-
-        {/* Action Buttons */}
 
         <div
           className="
@@ -202,8 +196,6 @@ function NotFound() {
         </div>
 
       </section>
-
-      {/* Footer */}
 
       <p className="text-sm text-slate-500 mt-8 text-center">
 

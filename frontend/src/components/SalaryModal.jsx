@@ -48,8 +48,6 @@ function SalaryModal({
 
   const isPaid = employee.paymentStatus === "Paid";
 
-  // Open Salary Modal
-
   useEffect(() => {
 
     const dialog = dialogRef.current;
@@ -64,8 +62,6 @@ function SalaryModal({
 
   }, []);
 
-  // PDF URL Cleanup
-
   useEffect(() => {
 
     return () => {
@@ -79,8 +75,6 @@ function SalaryModal({
     };
 
   }, [previewUrl]);
-
-  // Download Salary Slip
 
   function handleDownload() {
 
@@ -108,8 +102,6 @@ function SalaryModal({
 
   }
 
-  // Preview Salary Slip
-
   function handlePreview() {
 
     if (!isPaid) {
@@ -136,8 +128,6 @@ function SalaryModal({
 
   }
 
-  // Earnings
-
   const earnings = [
 
     {
@@ -156,8 +146,6 @@ function SalaryModal({
     },
 
   ];
-
-  // Deductions
 
   const deductions = [
 
@@ -193,8 +181,6 @@ function SalaryModal({
         }
       `}
     >
-
-      {/* Header */}
 
       <div className="flex items-center justify-between p-6 border-b border-slate-200 sticky top-0 bg-white z-10">
 
@@ -255,8 +241,6 @@ function SalaryModal({
 
       </div>
 
-      {/* PDF Preview Section */}
-
       {previewUrl ? (
 
         <div className="p-5">
@@ -287,8 +271,6 @@ function SalaryModal({
 
           </div>
 
-          {/* PDF Viewer */}
-
           <div className="bg-slate-100 rounded-xl overflow-hidden border border-slate-200">
 
             <iframe
@@ -310,8 +292,6 @@ function SalaryModal({
       ) : (
 
         <div className="p-6">
-
-          {/* Company Banner */}
 
           <div className="relative overflow-hidden bg-gradient-to-r from-slate-950 via-blue-900 to-blue-600 rounded-2xl p-5 mb-6">
 
@@ -353,8 +333,6 @@ function SalaryModal({
             </div>
 
           </div>
-
-          {/* Employee Details */}
 
           <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-50 rounded-2xl p-5">
 
@@ -416,11 +394,7 @@ function SalaryModal({
 
           </div>
 
-          {/* Earnings and Deductions */}
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
-
-            {/* Earnings */}
 
             <div className="rounded-2xl border border-emerald-100 p-5">
 
@@ -483,8 +457,6 @@ function SalaryModal({
               </div>
 
             </div>
-
-            {/* Deductions */}
 
             <div className="rounded-2xl border border-red-100 p-5">
 
@@ -550,8 +522,6 @@ function SalaryModal({
 
           </div>
 
-          {/* Net Salary */}
-
           <div className="bg-gradient-to-r from-blue-700 to-indigo-600 rounded-2xl p-6 mt-6">
 
             <div className="flex items-center justify-between">
@@ -591,8 +561,6 @@ function SalaryModal({
 
           </div>
 
-          {/* Payment Details */}
-
           {isPaid && (
 
             <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-xl mt-5">
@@ -625,8 +593,6 @@ function SalaryModal({
             </div>
 
           )}
-
-          {/* Payslip Section */}
 
           {isPaid && (
 
@@ -696,8 +662,6 @@ function SalaryModal({
             Training simulation only. No actual payment is made.
 
           </p>
-
-          {/* Footer Buttons */}
 
           <div className="flex flex-wrap justify-end gap-3 mt-6 pt-5 border-t border-slate-200">
 

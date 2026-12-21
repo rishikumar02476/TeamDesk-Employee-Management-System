@@ -11,10 +11,6 @@ import {
   monthNow,
 } from "../components/Workspace";
 
-// ========================================
-// REPORT CONFIGURATION
-// ========================================
-
 const reportTypes = {
 
   employees: [
@@ -93,10 +89,6 @@ const reportTypes = {
 
 };
 
-// ========================================
-// FORMAT LABELS
-// ========================================
-
 function formatLabel(key) {
 
   const text = key
@@ -113,10 +105,6 @@ function formatLabel(key) {
   );
 
 }
-
-// ========================================
-// FORMAT VALUES
-// ========================================
 
 function formatValue(row, key) {
 
@@ -145,10 +133,6 @@ function formatValue(row, key) {
 
 }
 
-// ========================================
-// REPORTS MAIN PAGE
-// ========================================
-
 function Reports() {
 
   const { user } = useAuth();
@@ -163,8 +147,6 @@ function Reports() {
 
     <section className="td-page">
 
-      {/* Header */}
-
       <div>
 
         <h1 className="td-title">
@@ -177,8 +159,6 @@ function Reports() {
         </p>
 
       </div>
-
-      {/* Report Tabs */}
 
       <div className="td-row">
 
@@ -206,8 +186,6 @@ function Reports() {
 
       </div>
 
-      {/* Selected Report */}
-
       <ReportContent
         key={type}
         type={type}
@@ -218,10 +196,6 @@ function Reports() {
   );
 
 }
-
-// ========================================
-// REPORT CONTENT
-// ========================================
 
 function ReportContent({ type }) {
 
@@ -264,8 +238,6 @@ function ReportContent({ type }) {
       : type
   ];
 
-  // Filter Handler
-
   function field(key) {
 
     return {
@@ -291,8 +263,6 @@ function ReportContent({ type }) {
 
   }
 
-  // Reset Filters
-
   function resetFilters() {
 
     setFilters(
@@ -314,8 +284,6 @@ function ReportContent({ type }) {
 
     <>
 
-      {/* Filter Section */}
-
       <div className="td-box space-y-5">
 
         <h2 className="td-head">
@@ -323,8 +291,6 @@ function ReportContent({ type }) {
         </h2>
 
         <div className="td-row">
-
-          {/* Search */}
 
           <input
             className="td-field"
@@ -338,8 +304,6 @@ function ReportContent({ type }) {
 
             <>
 
-              {/* Department */}
-
               <input
                 className="td-field"
                 aria-label="Department"
@@ -347,8 +311,6 @@ function ReportContent({ type }) {
                 maxLength={100}
                 {...field("department")}
               />
-
-              {/* Month */}
 
               <label className="text-sm text-slate-600">
 
@@ -369,8 +331,6 @@ function ReportContent({ type }) {
             </>
 
           )}
-
-          {/* Status */}
 
           <select
             className="td-field"
@@ -416,15 +376,11 @@ function ReportContent({ type }) {
 
         )}
 
-        {/* API Status */}
-
         <Notice query={query} />
 
         {data && (
 
           <>
-
-            {/* Export Section */}
 
             <div className="td-row justify-between">
 
@@ -458,8 +414,6 @@ function ReportContent({ type }) {
               )}
 
             </div>
-
-            {/* Summary Cards */}
 
             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3">
 
@@ -499,8 +453,6 @@ function ReportContent({ type }) {
 
       </div>
 
-      {/* Empty State */}
-
       {records?.length === 0 && (
 
         <div className="td-box text-center py-12">
@@ -516,8 +468,6 @@ function ReportContent({ type }) {
         </div>
 
       )}
-
-      {/* Responsive Report Cards */}
 
       <div className="grid gap-4 md:grid-cols-2">
 
@@ -556,8 +506,6 @@ function ReportContent({ type }) {
         ))}
 
       </div>
-
-      {/* Pagination */}
 
       <Pager
         info={data?.pagination}

@@ -12,10 +12,6 @@ const User = require("../models/User");
 
 const Invite = require("../models/Invite");
 
-// ========================================
-// ELIGIBLE EMPLOYEES
-// ========================================
-
 const eligible = {
 
   isDeleted: false,
@@ -30,10 +26,6 @@ const eligible = {
 
 };
 
-// ========================================
-// ERROR RESPONSE
-// ========================================
-
 function fail(res, status, message) {
 
   return res.status(status).json({
@@ -45,10 +37,6 @@ function fail(res, status, message) {
   });
 
 }
-
-// ========================================
-// HASH OTP
-// ========================================
 
 function digest(employeeId, email, code) {
 
@@ -72,29 +60,17 @@ function digest(employeeId, email, code) {
 
 }
 
-// ========================================
-// CHECK OTP CONFIGURATION
-// ========================================
-
 function ready() {
 
   return process.env.OTP_SECRET?.length >= 32;
 
 }
 
-// ========================================
-// SEND EMPLOYEE INVITATION
-// POST /api/auth/invite
-// ADMIN ONLY
-// ========================================
-
 async function invite(req, res, next) {
 
   try {
 
     const { employeeId } = req.body || {};
-
-    // Validate Employee ID
 
     if (
 
@@ -115,8 +91,6 @@ async function invite(req, res, next) {
       );
 
     }
-
-    // Email configuration
 
     const {
 
@@ -152,8 +126,6 @@ async function invite(req, res, next) {
 
     }
 
-    // Find employee
-
     const employee = await Employee.findOne({
 
       ...eligible,
@@ -177,8 +149,6 @@ async function invite(req, res, next) {
 
     }
 
-    // Check existing account
-
     const existingUser = await User.exists({
 
       email: employee.email,
@@ -199,15 +169,11 @@ async function invite(req, res, next) {
 
     }
 
-    // Generate secure six-digit OTP
-
     const code = crypto
 
       .randomInt(100000, 1000000)
 
       .toString();
-
-    // Hash OTP
 
     const hash = digest(
 
@@ -220,8 +186,6 @@ async function invite(req, res, next) {
     );
 
     const now = Date.now();
-
-    // Save invitation with cooldown
 
     await Invite.findOneAndUpdate(
 
@@ -273,10 +237,6 @@ async function invite(req, res, next) {
 
     );
 
-    // ====================================
-    // SEND EMAIL
-    // ====================================
-
     try {
 
       const transporter = mail;
@@ -317,8 +277,6 @@ async function invite(req, res, next) {
 
     } catch {
 
-      // Remove unusable invitation
-
       await Invite.deleteOne({
 
         _id: employee._id,
@@ -339,8 +297,6 @@ async function invite(req, res, next) {
 
     }
 
-    // Success
-
     return res.status(200).json({
 
       success: true,
@@ -352,8 +308,6 @@ async function invite(req, res, next) {
     });
 
   } catch (error) {
-
-    // Prevent repeated invitations
 
     if (error.code === 11000) {
 
@@ -374,11 +328,6 @@ async function invite(req, res, next) {
   }
 
 }
-
-// ========================================
-// VERIFY OTP AND CREATE EMPLOYEE ACCOUNT
-// POST /api/auth/activate
-// ========================================
 
 async function activate(req, res, next) {
 
@@ -408,8 +357,6 @@ async function activate(req, res, next) {
 
     } = req.body || {};
 
-    // Generic error response
-
     function invalid() {
 
       return fail(
@@ -424,8 +371,6 @@ async function activate(req, res, next) {
 
     }
 
-    // Validate email and OTP
-
     if (
 
       typeof email !== "string" ||
@@ -439,8 +384,6 @@ async function activate(req, res, next) {
       return invalid();
 
     }
-
-    // Validate password
 
     if (
 
@@ -467,8 +410,6 @@ async function activate(req, res, next) {
     const cleanEmail =
       email.trim().toLowerCase();
 
-    // Find eligible employee
-
     const employee = await Employee.findOne({
 
       ...eligible,
@@ -482,8 +423,6 @@ async function activate(req, res, next) {
       return invalid();
 
     }
-
-    // Check OTP attempts and expiration
 
     const ticket =
       await Invite.findOneAndUpdate(
@@ -532,8 +471,6 @@ async function activate(req, res, next) {
 
     }
 
-    // Hash entered OTP
-
     const enteredHash = digest(
 
       employee._id,
@@ -543,8 +480,6 @@ async function activate(req, res, next) {
       otp
 
     );
-
-    // Compare OTP hashes
 
     const correctOTP = crypto.timingSafeEqual(
 
@@ -560,8 +495,6 @@ async function activate(req, res, next) {
 
     }
 
-    // Hash employee password
-
     const passwordHash = await bcrypt.hash(
 
       password,
@@ -569,10 +502,6 @@ async function activate(req, res, next) {
       12
 
     );
-
-    // ====================================
-    // CREATE ACCOUNT AND LINK EMPLOYEE
-    // ====================================
 
     const stale = new Error(
       "Invitation expired or already used"
@@ -583,8 +512,6 @@ async function activate(req, res, next) {
       await mongoose.connection.transaction(
 
         async (session) => {
-
-          // Consume invitation once
 
           const used = await Invite.deleteOne(
 
@@ -612,8 +539,6 @@ async function activate(req, res, next) {
 
           }
 
-          // Create user account
-
           const [user] = await User.create(
 
             [
@@ -637,8 +562,6 @@ async function activate(req, res, next) {
             { session }
 
           );
-
-          // Link account to employee profile
 
           const linked =
             await Employee.updateOne(

@@ -4,10 +4,6 @@ const userSchema = new mongoose.Schema(
 
   {
 
-    // ====================================
-    // USER NAME
-    // ====================================
-
     name: {
 
       type: String,
@@ -24,10 +20,6 @@ const userSchema = new mongoose.Schema(
       maxlength: 100,
 
     },
-
-    // ====================================
-    // EMAIL ADDRESS
-    // ====================================
 
     email: {
 
@@ -54,10 +46,6 @@ const userSchema = new mongoose.Schema(
 
     },
 
-    // ====================================
-    // HASHED PASSWORD
-    // ====================================
-
     passwordHash: {
 
       type: String,
@@ -67,10 +55,6 @@ const userSchema = new mongoose.Schema(
       select: false,
 
     },
-
-    // ====================================
-    // USER ROLE
-    // ====================================
 
     role: {
 
@@ -90,10 +74,6 @@ const userSchema = new mongoose.Schema(
 
     },
 
-    // ====================================
-    // ACCOUNT STATUS
-    // ====================================
-
     isActive: {
 
       type: Boolean,
@@ -101,10 +81,6 @@ const userSchema = new mongoose.Schema(
       default: true,
 
     },
-
-    // ====================================
-    // PROFILE IMAGE
-    // ====================================
 
     profileImage: {
 
@@ -114,10 +90,6 @@ const userSchema = new mongoose.Schema(
 
     },
 
-    // ====================================
-    // LAST LOGIN
-    // ====================================
-
     lastLogin: {
 
       type: Date,
@@ -126,19 +98,11 @@ const userSchema = new mongoose.Schema(
 
     },
 
-    // ====================================
-    // PASSWORD CHANGE TIME
-    // ====================================
-
     passwordChangedAt: {
 
       type: Date,
 
     },
-
-    // ====================================
-    // PASSWORD RESET OTP HASH
-    // ====================================
 
     resetHash: {
 
@@ -148,10 +112,6 @@ const userSchema = new mongoose.Schema(
 
     },
 
-    // ====================================
-    // OTP EXPIRATION
-    // ====================================
-
     resetExpires: {
 
       type: Date,
@@ -160,10 +120,6 @@ const userSchema = new mongoose.Schema(
 
     },
 
-    // ====================================
-    // OTP RESEND TIME
-    // ====================================
-
     resetNext: {
 
       type: Date,
@@ -171,10 +127,6 @@ const userSchema = new mongoose.Schema(
       select: false,
 
     },
-
-    // ====================================
-    // OTP VERIFICATION ATTEMPTS
-    // ====================================
 
     resetAttempts: {
 
@@ -193,10 +145,6 @@ const userSchema = new mongoose.Schema(
   }
 
 );
-
-// ========================================
-// REMOVE SENSITIVE INFORMATION
-// ========================================
 
 userSchema.set("toJSON", {
 
@@ -219,10 +167,6 @@ userSchema.set("toJSON", {
   },
 
 });
-
-// ========================================
-// CREATE MODEL
-// ========================================
 
 const User = mongoose.model(
 

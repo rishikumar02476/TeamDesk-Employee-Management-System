@@ -32,15 +32,7 @@ import {
 
 } from "../services/authService";
 
-// ========================================
-// CREATE CONTEXT
-// ========================================
-
 const AuthContext = createContext(null);
-
-// ========================================
-// AUTH PROVIDER
-// ========================================
 
 export function AuthProvider({ children }) {
 
@@ -51,10 +43,6 @@ export function AuthProvider({ children }) {
 
   const [loading, setLoading] =
     useState(false);
-
-  // ======================================
-  // RESTORE SESSION
-  // ======================================
 
   useEffect(() => {
 
@@ -116,10 +104,6 @@ export function AuthProvider({ children }) {
 
   }, [phase]);
 
-  // ======================================
-  // HANDLE EXPIRED SESSION
-  // ======================================
-
   useEffect(() => {
 
     function handleExpiredSession() {
@@ -161,10 +145,6 @@ export function AuthProvider({ children }) {
     };
 
   }, []);
-
-  // ======================================
-  // LOGIN
-  // ======================================
 
   async function login(
 
@@ -219,10 +199,6 @@ export function AuthProvider({ children }) {
 
   }
 
-  // ======================================
-  // LOGOUT
-  // ======================================
-
   async function logout() {
 
     setUser(null);
@@ -246,10 +222,6 @@ export function AuthProvider({ children }) {
     }
 
   }
-
-  // ======================================
-  // SESSION LOADING SCREEN
-  // ======================================
 
   if (phase !== "ready") {
 
@@ -383,10 +355,6 @@ export function AuthProvider({ children }) {
 
   }
 
-  // ======================================
-  // CONTEXT VALUE
-  // ======================================
-
   return (
 
     <AuthContext.Provider
@@ -414,10 +382,6 @@ export function AuthProvider({ children }) {
   );
 
 }
-
-// ========================================
-// CUSTOM AUTH HOOK
-// ========================================
 
 export function useAuth() {
 

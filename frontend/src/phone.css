@@ -1,16 +1,6 @@
-/* ========================================
-   TEAMDESK RESPONSIVE DESIGN
-======================================== */
-
-/* Sidebar Height */
-
 .td-shell aside {
   height: 100dvh;
 }
-
-/* ========================================
-   MOBILE SIDEBAR
-======================================== */
 
 .td-drawer {
   margin: 0;
@@ -39,15 +29,9 @@
   overscroll-behavior: contain;
 }
 
-/* Prevent background scrolling */
-
 body:has(.td-drawer[open]) {
   overflow: hidden;
 }
-
-/* ========================================
-   RESPONSIVE TABLES
-======================================== */
 
 .td-shell main .overflow-x-auto {
   max-width: 100%;
@@ -59,19 +43,11 @@ body:has(.td-drawer[open]) {
   -webkit-overflow-scrolling: touch;
 }
 
-/* ========================================
-   TABLET AND MOBILE
-======================================== */
-
 @media (max-width: 767px) {
-
-  /* Employee and leave tables */
 
   .td-shell main .overflow-x-auto > table {
     min-width: 46rem;
   }
-
-  /* Modal responsiveness */
 
   .td-shell main dialog {
     max-width: calc(100vw - 24px);
@@ -80,8 +56,6 @@ body:has(.td-drawer[open]) {
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-
-  /* Form fields */
 
   .td-shell main :is(
     input,
@@ -93,8 +67,6 @@ body:has(.td-drawer[open]) {
     max-width: 100%;
   }
 
-  /* Dashboard cards */
-
   .td-shell main :is(
     .td-box,
     .td-row,
@@ -103,8 +75,6 @@ body:has(.td-drawer[open]) {
   ) {
     min-width: 0;
   }
-
-  /* Prevent long text overflow */
 
   .td-shell main :is(
     h1,
@@ -115,24 +85,16 @@ body:has(.td-drawer[open]) {
     overflow-wrap: anywhere;
   }
 
-  /* Touch-friendly navbar */
-
   .td-shell .td-top button {
     min-height: 44px;
     min-width: 44px;
   }
-
-  /* Touch-friendly buttons */
 
   .td-shell main .td-btn {
     min-height: 44px;
   }
 
 }
-
-/* ========================================
-   SMALL MOBILE SCREENS
-======================================== */
 
 @media (max-width: 479px) {
 
@@ -145,10 +107,6 @@ body:has(.td-drawer[open]) {
   }
 
 }
-
-/* ========================================
-   MOBILE LANDSCAPE MODE
-======================================== */
 
 @media (max-height: 480px) {
 

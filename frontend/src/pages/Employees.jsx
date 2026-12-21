@@ -65,8 +65,6 @@ function Employees() {
 
   const employees = directory.rows;
 
-  // Modal States
-
   const [showModal, setShowModal] = useState(false);
 
   const [editEmployee, setEditEmployee] =
@@ -79,8 +77,6 @@ function Employees() {
 
   const [deleteError, setDeleteError] = useState("");
 
-  // Search and Filters
-
   const [search, setSearch] = useState("");
 
   const [department, setDepartment] =
@@ -89,8 +85,6 @@ function Employees() {
   const [status, setStatus] = useState("All");
 
   const [sortBy, setSortBy] = useState("default");
-
-  // Pagination
 
   const [currentPage, setCurrentPage] =
     useState(1);
@@ -104,8 +98,6 @@ function Employees() {
       employee.salary != null
     );
 
-  // Clear Filters
-
   function clearFilters() {
     setSearch("");
     setDepartment("All");
@@ -113,8 +105,6 @@ function Employees() {
     setSortBy("default");
     setCurrentPage(1);
   }
-
-  // Create Employee
 
   async function handleAddEmployee(data) {
     await service.createEmployee(data);
@@ -126,13 +116,9 @@ function Employees() {
     toast.success("Employee added successfully!");
   }
 
-  // View Employee
-
   function handleViewEmployee(id) {
     navigate(`/employees/${encodeURIComponent(id)}`);
   }
-
-  // Load Employee for Editing
 
   async function handleEditEmployee(id) {
     if (busy) return;
@@ -155,8 +141,6 @@ function Employees() {
     }
   }
 
-  // Update Employee
-
   async function handleUpdateEmployee(data) {
     await service.updateEmployee(
       editEmployee.id,
@@ -167,8 +151,6 @@ function Employees() {
 
     toast.success("Employee updated successfully!");
   }
-
-  // Delete Employee
 
   async function handleDeleteEmployee(id) {
     if (busy || !isAdmin) return;
@@ -193,8 +175,6 @@ function Employees() {
       setBusy(false);
     }
   }
-
-  // Restore Employee
 
   async function handleRestoreEmployee(employee) {
     if (busy || !isAdmin) return;
@@ -223,8 +203,6 @@ function Employees() {
       setBusy(false);
     }
   }
-
-  // Statistics
 
   const stats = [
     {
@@ -275,8 +253,6 @@ function Employees() {
     ),
   ].sort();
 
-  // Search
-
   const searchText = search.trim().toLowerCase();
 
   const filteredEmployees = employees.filter(
@@ -309,8 +285,6 @@ function Employees() {
       );
     }
   );
-
-  // Sorting
 
   const sortedEmployees = [...filteredEmployees];
 
@@ -357,8 +331,6 @@ function Employees() {
         new Date(b.joiningDate)
     );
   }
-
-  // Pagination
 
   const totalPages = Math.max(
     1,
@@ -416,8 +388,6 @@ function Employees() {
   return (
     <div className="p-4 md:p-6 lg:p-8">
 
-      {/* Add Modal */}
-
       {showModal && (
         <EmployeeFormModal
           employee={null}
@@ -426,8 +396,6 @@ function Employees() {
           onSave={handleAddEmployee}
         />
       )}
-
-      {/* Edit Modal */}
 
       {editEmployee && (
         <EmployeeFormModal
@@ -438,8 +406,6 @@ function Employees() {
         />
       )}
 
-      {/* Delete Modal */}
-
       {deleteEmployee && isAdmin && (
         <DeleteEmployeeModal
           employee={deleteEmployee}
@@ -449,8 +415,6 @@ function Employees() {
           onDelete={handleDeleteEmployee}
         />
       )}
-
-      {/* Header */}
 
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-8">
 
@@ -524,8 +488,6 @@ function Employees() {
 
       </div>
 
-      {/* Loading */}
-
       {directory.loading ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-16 flex flex-col items-center gap-4">
 
@@ -565,8 +527,6 @@ function Employees() {
         </div>
       ) : (
         <>
-
-          {/* Statistics */}
 
           {!showDeleted && (
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
@@ -609,8 +569,6 @@ function Employees() {
             </div>
           )}
 
-          {/* Employee Directory */}
-
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
 
             <div className="flex items-center justify-between flex-wrap gap-4 p-6 border-b border-slate-200">
@@ -646,8 +604,6 @@ function Employees() {
               </div>
 
             </div>
-
-            {/* Filters */}
 
             <div className="p-5 border-b border-slate-200">
 
@@ -782,8 +738,6 @@ function Employees() {
 
             </div>
 
-            {/* Employee Table */}
-
             <div className="overflow-x-auto">
 
               <table className="w-full text-left whitespace-nowrap">
@@ -834,8 +788,6 @@ function Employees() {
                       className="hover:bg-slate-50 transition"
                     >
 
-                      {/* Employee */}
-
                       <td className="px-6 py-5">
 
                         <button
@@ -868,8 +820,6 @@ function Employees() {
 
                       </td>
 
-                      {/* Contact */}
-
                       <td className="px-5 py-5">
 
                         <div className="flex items-center gap-2 text-sm text-slate-700">
@@ -890,8 +840,6 @@ function Employees() {
 
                       </td>
 
-                      {/* Department */}
-
                       <td className="px-5 py-5">
 
                         <p className="font-medium text-slate-800">
@@ -904,21 +852,15 @@ function Employees() {
 
                       </td>
 
-                      {/* Joining Date */}
-
                       <td className="px-5 py-5 text-sm text-slate-700">
                         {formatDate(employee.joiningDate)}
                       </td>
-
-                      {/* Salary */}
 
                       {showSalary && (
                         <td className="px-5 py-5 font-semibold text-slate-900">
                           {formatSalary(employee.salary)}
                         </td>
                       )}
-
-                      {/* Status */}
 
                       <td className="px-5 py-5">
 
@@ -935,8 +877,6 @@ function Employees() {
                         </span>
 
                       </td>
-
-                      {/* Actions */}
 
                       <td className="px-5 py-5">
 
@@ -1008,8 +948,6 @@ function Employees() {
 
             </div>
 
-            {/* Empty State */}
-
             {currentEmployees.length === 0 && (
               <div className="flex flex-col items-center justify-center text-center p-14">
 
@@ -1044,8 +982,6 @@ function Employees() {
 
               </div>
             )}
-
-            {/* Pagination */}
 
             {sortedEmployees.length > 0 && (
               <div className="flex items-center justify-between flex-wrap gap-5 p-5 border-t border-slate-200">

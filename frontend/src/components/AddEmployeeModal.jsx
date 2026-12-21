@@ -30,8 +30,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
 
   }, []);
 
-  // Handle Input Changes
-
   function handleChange(e) {
 
     const { name, value } = e.target;
@@ -43,8 +41,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
 
     setError("");
   }
-
-  // Handle Form Submission
 
   function handleSubmit(e) {
 
@@ -66,8 +62,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
       return;
     }
 
-    // Generate Employee ID
-
     const highestId = employees.reduce(
       (max, employee) =>
         Math.max(max, Number(employee.id.replace("EMP", ""))),
@@ -77,8 +71,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
     const employeeId =
       "EMP" + String(highestId + 1).padStart(3, "0");
 
-    // Generate Avatar
-
     const avatar = formData.name
       .trim()
       .split(/\s+/)
@@ -86,8 +78,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
       .slice(0, 2)
       .join("")
       .toUpperCase();
-
-    // Create Employee Object
 
     const newEmployee = {
       ...formData,
@@ -119,8 +109,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
       aria-labelledby="modal-title"
       className="m-auto w-[95%] max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
     >
-
-      {/* Modal Header */}
 
       <div className="flex items-center justify-between p-6 border-b border-slate-200">
 
@@ -165,8 +153,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
 
       </div>
 
-      {/* Employee Form */}
-
       <form onSubmit={handleSubmit} className="p-6">
 
         {error && (
@@ -185,8 +171,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-          {/* Full Name */}
 
           <div>
 
@@ -207,8 +191,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
 
           </div>
 
-          {/* Email */}
-
           <div>
 
             <label htmlFor="email" className={labelStyle}>
@@ -227,8 +209,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
             />
 
           </div>
-
-          {/* Phone */}
 
           <div>
 
@@ -251,8 +231,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
 
           </div>
 
-          {/* Joining Date */}
-
           <div>
 
             <label htmlFor="joiningDate" className={labelStyle}>
@@ -273,15 +251,11 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
 
         </div>
 
-        {/* Professional Details */}
-
         <h3 className="text-lg font-semibold text-slate-900 mt-8 mb-5">
           Employment Information
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-          {/* Department */}
 
           <div>
 
@@ -310,8 +284,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
 
           </div>
 
-          {/* Designation */}
-
           <div>
 
             <label htmlFor="designation" className={labelStyle}>
@@ -330,8 +302,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
             />
 
           </div>
-
-          {/* Salary */}
 
           <div>
 
@@ -353,8 +323,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
             />
 
           </div>
-
-          {/* Status */}
 
           <div>
 
@@ -380,8 +348,6 @@ function AddEmployeeModal({ onClose, onAdd, employees }) {
           </div>
 
         </div>
-
-        {/* Footer Buttons */}
 
         <div className="flex justify-end gap-4 mt-8 pt-5 border-t border-slate-200">
 
